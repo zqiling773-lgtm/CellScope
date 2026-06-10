@@ -3,3 +3,8 @@ web_server/static/geolite/GeoLite2-City.mmdb filter=lfs diff=lfs merge=lfs -text
 web_server/utils/trained_scPROTEIN/scPROTEIN_stage1.pkl filter=lfs diff=lfs merge=lfs -text
 web_server/static/dataset_file/SCoPE2_Specht.csv filter=lfs diff=lfs merge=lfs -text
 web_store/upload/SCoPE2_Specht.csv filter=lfs diff=lfs merge=lfs -text
+# 忽略上传文件和大数据
+web_server/static/dataset_file/
+web_server/static/geolite/
+web_server/utils/trained_scPROTEIN/
+web_store/upload/

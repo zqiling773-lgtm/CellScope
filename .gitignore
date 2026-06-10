@@ -1,1 +1,10 @@
 
+web_server/static/dataset_file/
+web_server/static/geolite/
+web_server/utils/trained_scPROTEIN/
+web_store/upload/
+*.h5ad
+*.mmdb
+*.pkl
+*.npy
+*.zip
