@@ -1,0 +1,11 @@
+[2025-12-17 08:29:29] INFO: Task created - File: N2.csv, Method: BBKNN, Hand: Fill Missing Values with Zero
+[2025-12-17 08:29:29] INFO: Starting analysis task - File: N2.csv, Method: BBKNN, Hand: Fill Missing Values with Zero
+[2025-12-17 08:29:29] INFO: Task configuration - Has email: True, Email: ***
+[2025-12-17 08:29:29] INFO: Task status updated to 'processing'
+[2025-12-17 08:29:29] INFO: Starting CSV processing and feature extraction
+[2025-12-17 08:29:29] INFO: CSV processing completed successfully
+[2025-12-17 08:29:29] INFO: Starting method processing with method: BBKNN
+[2025-12-17 08:29:31] INFO: Method processing completed - Result path: /data/singlecell/web_store/result/b9bafaa6-fda2-465a-824d-1aba40e876d0.npy
+[2025-12-17 08:29:31] INFO: Task status updated to 'completed'
+[2025-12-17 08:29:31] INFO: Attempting to send result email
+[2025-12-17 08:29:32] INFO: Success email sent successfully

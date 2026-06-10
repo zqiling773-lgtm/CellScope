@@ -1,0 +1,8 @@
+[2026-06-03 00:24:20] INFO: Spatial analysis from annotation - File: annotated_c0d110e0-6a32-4380-af9b-6763486b5a2c.csv
+[2026-06-03 00:24:20] INFO: Starting spatial analysis - File: annotated_c0d110e0-6a32-4380-af9b-6763486b5a2c.csv
+[2026-06-03 00:24:20] INFO: Status updated: Loading data file
+[2026-06-03 00:24:21] INFO: Status updated: Running spatial analysis
+[2026-06-03 00:24:21] INFO: Starting spatial data processing
+[2026-06-03 00:24:35] INFO: Spatial data processing completed successfully
+[2026-06-03 00:24:47] INFO: Results saved successfully - Result ID: 66b1f10a-57d6-4ecd-86ba-9e530ee1080b
+[2026-06-03 00:24:47] INFO: Task completed successfully

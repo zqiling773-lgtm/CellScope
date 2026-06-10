@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CellScope - Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3b8680; 
+            --secondary-color: #cff09e; 
+            --hover-color: #a8dba8; 
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, #3b8680, #79bd9a, #b8d940) !important;
+            padding: 1rem 2rem; 
+            height: 90px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .navbar-nav {
+            justify-content: flex-end;
+            margin-right: 3rem;
+            width: 100%; 
+        }
+
+        .navbar-brand {
+            color:white !important;
+            font-weight: bold; 
+            font-size: 5rem; 
+            transition: color 0.3s ease; 
+            margin-left: 10px;
+        }
+        @font-face {
+        font-family: 'Moghul';
+        src:url('/static/fonts/Moghul.ttf')format('truetype');
+        }
+
+        #title {
+        font-family: 'Moghul'; 
+        font-size: 40px;
+        color: #00ffcc;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5); 
+        letter-spacing: 4px;
+        }    
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            transition: transform 0.3s, color 0.3s;
+            color: white !important; 
+            font-size: 1.23rem; 
+            margin-top: 0.8rem !important; 
+        }
+
+        .nav-item {
+            padding: 0 2px; 
+        }
+
+        .nav-link:hover {
+            background-color: rgb(253, 253, 250); 
+            color: var(--hover-color) !important; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            border-radius: 18px;
+        }
+
+        .nav-link.active {
+            background-color:rgb(253, 253, 250);
+            color: var(--hover-color) !important; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            border-radius: 18px;
+        }
+
+        .nav-tracker {
+            position: absolute;
+            bottom: 0;
+            height: 3px;
+            background-color: var(--hover-color);
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .waiting-container{
+		  display: flex;
+		  flex-direction: column;
+		  align-items: center;
+		  justify-content: center;
+		  height: 70vh;
+		}
+
+		@keyframes fadeIn {
+			0% { opacity: 0; transform: scale(0.8); }
+			100% { opacity: 1; transform: scale(1); }
+		}
+
+        .page-wrapper {
+            display: flex;
+            min-height: calc(100vh - 90px);
+            margin-top: 90px;
+        }
+
+        .workflow-sidebar {
+            width: 20%;
+            background: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+            padding: 20px;
+            position: fixed;
+            height: calc(100vh - 90px);
+            overflow-y: auto;
+            top: 90px;
+        }
+
+        .workflow-steps {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .workflow-step {
+            position: relative;
+            padding: 20px 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .workflow-step:hover {
+            background-color: rgba(59, 134, 128, 0.1);
+            color: var(--primary-color);
+            transform: translateX(3px);
+        }
+
+        .workflow-step:before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 24px;
+            width: 13px;
+            height: 13px;
+            background: #fff;
+            border: 2px solid #dee2e6;
+            border-radius: 50%;
+        }
+
+        .workflow-step.active {
+            border-left-color: var(--primary-color);
+            background-color: rgba(59, 134, 128, 0.1);
+        }
+
+        .workflow-step.active:before {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .workflow-step.completed:before {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .workflow-step-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .workflow-step-description {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+
+        .workflow-content {
+            display: none;
+        }
+
+        .workflow-content.active {
+            display: block;
+        }
+
+        .main-content {
+            max-width: 76%;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+            margin-left: 22%;
+        }
+        .application-card {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .application-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background-color: rgba(59, 134, 128, 0.1);
+        }
+
+        .application-card.selected {
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background-color: rgba(59, 134, 128, 0.1);
+        }
+
+
+        .feature-description {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .intro-paragraph {
+            font-size: 1em;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .intro-paragraph ul {
+            margin-left: 20px;
+            padding-left: 10px;
+        }
+
+        .intro-paragraph strong {
+            font-weight: bold;
+            color: #333;
+        }
+        .intro-title {
+            text-indent: 2em; 
+            font-size: 1.25rem;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        .workflow-heading {
+            font-family: 'Namaku', sans-serif;
+            color: #547a76; 
+            font-size: 1.15rem;
+            font-weight: 400;
+            margin: 0 0 1.5rem 0;
+            padding-left: 12px;
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+
+        .workflow-heading::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #88c7b5; 
+            font-size: 1.8rem;
+            line-height: 1;
+            top: -3px;
+        }
+
+        .num-tag {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #fff;
+            font-weight: 600;
+            font-size: 13px;     
+            padding: 1px 6px;    
+            border-radius: 5px;  
+            min-width: 20px;     
+            text-align: center;
+            line-height: 1.3;    
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+          <a class="navbar-brand" href="#" id="title"> CellScope 1.0</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/"><i class="fas fa-home"></i> Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="/upload"><i class="fas fa-chart-bar"></i> SCP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/spatial"><i class="fas fa-map-marked-alt"></i> SCPP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/dataset"><i class="fas fa-database"></i> Dataset</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/method"><i class="fas fa-question-circle"></i> Method</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link " href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+              </li>
+            </ul>
+            <div class="nav-tracker" id="navTracker"></div>
+          </div>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <aside class="workflow-sidebar">
+            <h5 class="workflow-heading">Workflow Steps</h5>
+            <ul class="workflow-steps">
+                <li class="workflow-step" data-step="embeddings" onclick="window.location.href='/upload'">
+                    <div class="workflow-step-title">
+                        <!-- <i class="fas fa-file-upload mr-2"></i> -->
+						<span class="num-tag mr-2">1</span>
+						Generate Embeddings
+                    </div>
+                    <div class="workflow-step-description">
+                        Upload data and select processing method
+                    </div>
+                </li>
+                <li class="workflow-step" data-step="clustering" onclick="ClusterAnalysis()">
+                    <div class="workflow-step-title">
+                        <!-- <i class="fas fa-project-diagram mr-2"></i>  -->
+						<span class="num-tag mr-2">2</span>
+						Clustering Analysis
+                    </div>
+                    <div class="workflow-step-description">
+                        Process and analyze NPY file
+                    </div>
+                </li>
+                <li class="workflow-step" data-step="application">
+                    <div class="workflow-step-title"  onclick="ChooseToType()">
+                        <!-- <i class="fas fa-microscope mr-2"></i>  -->
+						<span class="num-tag mr-2">3</span>
+						Cell Type Annotation
+                    </div>
+                    <div class="workflow-step-description">
+                        Cell type annotation using large models
+                    </div>
+                </li>
+                <li class="workflow-step active" data-step="application">
+                    <div class="workflow-step-title"  onclick="ChooseToAnalysis()">
+                        <!-- <i class="fas fa-tools mr-2"></i>  -->
+						<span class="num-tag mr-2">4</span>
+						Choose Application
+                    </div>
+                    <div class="workflow-step-description">
+                        Select analysis type for results
+                    </div>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="application-selection">
+                <h3 class="intro-title">Choose the next part of the analysis application you want to know, we offer two analysis applications: differential feature analysis and trajectory analysis.</h3>
+                <div class="feature-description">
+                    <h5><strong>1. Differential Feature Analysis</strong></h5>
+                    <p>We combined <span style="text-decoration: underline;">Welch's t-test and Benjamini-Hochberg FDR correction</span>  methods to provide<span style="text-decoration: underline;"> volcano plots, boxplots, and heatmaps</span> that fully display the differential expression analysis results between cell clusters, supporting intuitive interpretation and in-depth exploration of cellular heterogeneity.</p>
+                    <p class="intro-paragraph"><strong>Main functions:</strong>
+                        <ul>
+                            <li>Identify Significant Differentially Expressed Proteins: discover proteins with statistically significant expression differences;</li>
+                            <li>Provide detailed statistical analysis and visual results;</li>
+                            <li>Precise calculation of mean expression levels in target and control clusters.</li>
+                        </ul>
+                        <strong>Use case:</strong> When you need to understand the molecular signatures that distinguish specific cell types;
+                        When searching for biomarkers that uniquely identify cell populations;
+                        When exploring the functional differences between cell clusters based on protein expression patterns.
+                    </p>
+                </div>
+                <div class="row justify-content-center" onclick="ChooseToDiff()">
+                    <div class="col-md-6" >
+                        <div class="application-card">
+                            <i class="fas fa-chart-bar fa-3x mb-3"></i>
+                            <h5>Differential Feature Analysis</h5>
+                            <p>Analyze and visualize differential features between clusters</p>
+                            <div class="method-diagram">
+                                <svg viewBox="0 0 400 150" width="100%" height="150">
+                                    <circle cx="100" cy="75" r="40" fill="#79bd9a" opacity="0.6"/>
+                                    <circle cx="300" cy="75" r="40" fill="#3b8680" opacity="0.6"/>
+                                    
+                                    <path d="M150 75 L250 75" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+                                    
+                                    <defs>
+                                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                            <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+                                        </marker>
+                                    </defs>
+                                    
+                                    <text x="100" y="75" text-anchor="middle" dy="0.3em" fill="#333">Cluster A</text>
+                                    <text x="300" y="75" text-anchor="middle" dy="0.3em" fill="#333">Cluster B</text>
+                                    <text x="200" y="60" text-anchor="middle" fill="#666">Compare</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-description">
+                    <h5><strong>2. Trajectory Inference Analysis</strong></h5>
+                    <p>Trajectory analysis helps identify developmental paths and lineage relationships between cell clusters.    This tool provides two complementary methods: <span style="text-decoration: underline;">PAGA (Partition-based Graph Abstraction)</span> , dentifies connections between cell clusters and infers pseudotemporal ordering.<span style="text-decoration: underline;">Velocity Analysis </span> Estimates the future state of cells, showing directionality of cell development.</p>
+                    <p class="intro-paragraph"><strong>Main functions:</strong>
+                        <ul>
+                            <li>Construct pseudo-time series of protein structure changes;</li>
+                            <li>Identify key intermediate state conformations;</li>
+                            <li>Analyze the paths and branching points of conformational change;</li>
+                            <li>Visualize the complete structural evolution process.</li>
+                        </ul>
+                        <strong>Use case:</strong> When you need to study the progressive change of a protein from its initial conformation to its final conformation, or when you are looking for an important intermediate state conformation.
+                    </p>
+                </div>
+                <div class="row justify-content-center" onclick="ChooseToTrace()">
+                    <div class="col-md-6">
+                        <div class="application-card">
+                            <i class="fas fa-project-diagram fa-3x mb-3"></i>
+                            <h5>Trajectory Inference Analysis</h5>
+                            <p>Reconstruct developmental trajectories from your data</p>
+                            <div class="method-diagram">
+                                <svg viewBox="0 0 400 150" width="100%" height="150">
+                                    <path d="M50 75 C100 75, 150 125, 200 75 C250 25, 300 75, 350 75" 
+                                          stroke="#3b8680" 
+                                          fill="none" 
+                                          stroke-width="3"/>
+                                    
+                                    <circle cx="50" cy="75" r="8" fill="#79bd9a"/>
+                                    <circle cx="150" cy="125" r="8" fill="#79bd9a"/>
+                                    <circle cx="250" cy="25" r="8" fill="#79bd9a"/>
+                                    <circle cx="350" cy="75" r="8" fill="#79bd9a"/>
+                                    
+                                    <path d="M150 75 L170 75" stroke="#666" stroke-width="2" marker-end="url(#arrowhead2)"/>
+                                    <path d="M250 75 L270 75" stroke="#666" stroke-width="2" marker-end="url(#arrowhead2)"/>
+                                    
+                                    <defs>
+                                        <marker id="arrowhead2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                            <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+                                        </marker>
+                                    </defs>
+                                    
+                                    <text x="50" y="60" text-anchor="middle" fill="#333">Start</text>
+                                    <text x="350" y="60" text-anchor="middle" fill="#333">End</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const uuid = urlParams.get('uuid');
+        console.log("UUID from URL:", uuid);  
+        document.addEventListener("DOMContentLoaded", function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navTracker = document.getElementById('navTracker');
+            const updateTrackerPosition = (link) => {
+                const position = link.parentElement.getBoundingClientRect();
+                navTracker.style.width = `${position.width}px`;
+                navTracker.style.left = `${position.left}px`;
+                navTracker.style.opacity = 1;
+            };
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    updateTrackerPosition(link);
+                });
+                link.addEventListener('mouseover', () => {
+                    updateTrackerPosition(link);
+                });
+                link.addEventListener('mouseout', () => {
+                    navTracker.style.opacity = 0; 
+                });
+            });
+
+            updateTrackerPosition(navLinks[0]);
+        });
+
+        // Add click handlers for application cards
+        document.querySelectorAll('.application-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.application-card').forEach(c => 
+                    c.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+        function ClusterAnalysis() {
+            if (uuid) {
+                    window.location.href = `/result?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+        function ChooseToAnalysis() {
+            if (uuid) {
+                    window.location.href = `/application?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+        function ChooseToType() {
+            if (uuid) {
+                    window.location.href = `/type?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+        function ChooseToDiff() {
+            if (uuid) {
+                    window.location.href = `/application1?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+        function ChooseToTrace() {
+            if (uuid) {
+                    window.location.href = `/application2?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+    </script>
+</body>
+</html>

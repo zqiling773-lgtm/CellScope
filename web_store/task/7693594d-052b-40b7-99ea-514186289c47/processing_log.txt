@@ -1,0 +1,8 @@
+[2025-12-19 16:56:45] INFO: Spatial analysis task created - File: data_example_spatial.csv
+[2025-12-19 16:56:45] INFO: Starting spatial analysis - File: data_example_spatial.csv
+[2025-12-19 16:56:45] INFO: Status updated: Loading data file
+[2025-12-19 16:56:46] INFO: Status updated: Running spatial analysis
+[2025-12-19 16:56:46] INFO: Starting spatial data processing
+[2025-12-19 16:57:43] INFO: Spatial data processing completed successfully
+[2025-12-19 16:57:53] INFO: Results saved successfully - Result ID: 4a7ebf21-53cc-4d87-843e-87316b1e6fbf
+[2025-12-19 16:58:58] INFO: Task completed successfully

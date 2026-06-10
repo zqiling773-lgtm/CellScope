@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CellScope - Method</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3b8680; 
+            --secondary-color: #cff09e; 
+            --hover-color: #79bd9a; 
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, #3b8680, #79bd9a, #b8d940) !important;
+            padding: 1rem 2rem; 
+            height: 90px;
+        }
+
+        .navbar-nav {
+            justify-content: flex-end; 
+            margin-right: 3rem;
+            width: 100%; 
+        }
+
+        .navbar-brand {
+            color:white !important;
+            font-weight: bold; 
+            font-size: 5rem; 
+            transition: color 0.3s ease; 
+            margin-left: 10px;
+        }
+        @font-face {
+        font-family: 'Moghul';
+        src:url('/static/fonts/Moghul.ttf')format('truetype');
+        }
+
+        #title {
+        font-family: 'Moghul'; 
+        font-size: 40px;
+        color: #00ffcc;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5); 
+        letter-spacing: 4px;
+        }
+
+        @keyframes maskedAnimation {
+            0% {
+            background-position: 0 0;
+            }
+            100% {
+                background-position: -100% 0;
+            }
+        }
+        
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            transition: transform 0.3s, color 0.3s;
+            color: white !important;
+            font-size: 1.1rem; 
+            margin-top: 0.8rem !important; 
+        }
+
+        .nav-item {
+            padding: 0 2px; 
+        }
+
+        .nav-link:hover {
+            background-color: rgb(253, 253, 250); 
+            color: var(--hover-color) !important; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            border-radius: 18px;
+        }
+
+        .nav-link.active {
+            background-color:rgb(253, 253, 250);
+            color: var(--hover-color) !important; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 18px;
+        }
+
+        .nav-tracker {
+            position: absolute;
+            bottom: 0;
+            height: 3px;
+            background-color: var(--hover-color);
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/api/placeholder/1920/1080');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem; 
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .btn-custom {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-custom:hover {
+            background-color: #79bd9a;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .updates-section {
+            padding: 4rem 0;
+            background-color: var(--secondary-color);
+        }
+
+        .update-card {
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .update-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .update-badge {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 2rem 0;
+        }
+
+        .method-card {
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            padding: 20px;
+            /* min-height: 650px; */
+
+            height: 700px; 
+            display: flex;
+            flex-direction: column;
+
+        }
+
+        .carousel-image {
+            height: 400px;
+            object-fit: contain;
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            background: none; 
+            border: none; 
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: var(--primary-color);
+            color: var(--primary-color); 
+        }
+
+        .carousel-control-prev:hover .carousel-control-prev-icon,
+        .carousel-control-next:hover .carousel-control-next-icon {
+            color: var(--primary-color); 
+            transform: scale(1.2); 
+            filter: drop-shadow(0 0 10px var(--primary-color)); 
+        }
+
+        .text{
+			font-weight: 600;
+		}
+
+        .intro-paragraph {
+            text-indent: 2em; 
+            font-size: 1.15rem;
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+        .separator {
+            width: 100%; 
+            height: 2px; 
+            background: linear-gradient(to right, transparent, var(--primary-color), transparent);
+            margin: 0 0 5px 0; 
+        }
+        .intro-text {
+            text-indent: 2em;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+          <a class="navbar-brand" href="#" id="title"> CellScope 1.0</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/"><i class="fas fa-home"></i> Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/upload"><i class="fas fa-chart-bar"></i> SCP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/spatial"><i class="fas fa-map-marked-alt"></i> SCPP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/dataset"><i class="fas fa-database"></i> Dataset</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="/method"><i class="fas fa-question-circle"></i> Method</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+              </li>
+            </ul>
+            <div class="nav-tracker" id="navTracker"></div>
+          </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h2 class="mb-4 text">Method Descriptions</h2>
+            <div class="separator"></div>
+            <p class="intro-paragraph">The seven methods used by CellScope are briefly introduced and the related working flow chart or experimental result chart is provided, so that you can quickly understand the working flow of the method. The images provided are from the articles corresponding to each method. If you want to learn more about a method, you can follow the hyperlink to the corresponding method's GitHub home page.</p>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="method-card">
+                    <h4><a href="https://github.com/TencentAILabHealthcare/scPROTEIN">scPROTEIN</a></h4>
+                    <p class="intro-text">scPROTEIN consists of peptide uncertainty estimation based on a multitask heteroscedastic regression model and cell embedding generation based on graph contrastive learning. scPROTEIN can estimate the uncertainty of peptide quantification, denoise protein data, remove batch effects and encode single-cell proteomic-specific embeddings in a unified framework. </p>
+                    <div id="scproteinCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="{{ url_for('static', filename='workflow_image/scprotein_a.jpg') }}" class="d-block w-100 carousel-image" alt="SCPROTEIN 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="{{ url_for('static', filename='workflow_image/scprotein_b.jpg') }}" class="d-block w-100 carousel-image" alt="SCPROTEIN 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="{{ url_for('static', filename='workflow_image/scprotein_c.jpg') }}" class="d-block w-100 carousel-image" alt="SCPROTEIN 3">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#scproteinCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#scproteinCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">
+                        Figures imported from <a href="https://www.nature.com/articles/s41592-024-02214-9" target="_blank">Wei Li, et al. scPROTEIN: a versatile deep graph contrastive learning framework for single-cell proteomics embedding, Nature Methods, 2024.</a>
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="method-card">
+                    <h4><a href="https://github.com/KrishnaswamyLab/MAGIC">MAGIC</a></h4>
+                    <p class="intro-text">MAGIC takes an observed count matrix and recovers an imputed count matrix representing the likely expression for each individual cell, based on data diffusion between similar cells. For a given cell, MAGIC first identifies the cells that are most similar and aggregates gene expression across these highly similar cells to impute gene expression that corrects for dropout and other sources of noise. </p>
+                    <div id="magicCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="{{ url_for('static', filename='workflow_image/MAGIC_1.jpg') }}" class="d-block w-100 carousel-image" alt="MAGIC 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="{{ url_for('static', filename='workflow_image/MAGIC_2.jpg') }}" class="d-block w-100 carousel-image" alt="MAGIC 2">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#magicCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#magicCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">
+                        Figures imported from <a href="https://www.cell.com/cell/abstract/S0092-8674(18)30724-4" target="_blank">David van Dijk, et al. Recovering Gene Interactions from Single-Cell Data Using Data Diffusion, Cell 174, 2018.</a>
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="method-card">
+                    <h4><a href="https://github.com/Teichlab/bbknn">BBKNN</a></h4>
+                    <p class="intro-text">BBKNN is a fast and intuitive batch effect removal tool , which actively combats this effect by taking each cell and identifying a (smaller) k nearest neighbours in each batch separately, rather than the dataset as a whole. These nearest neighbours for each batch are then merged into a final neighbour list for the cell. </p>
+                    <div id="BBKNNCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="{{ url_for('static', filename='workflow_image/BBKNN_1.jpg') }}" class="d-block w-100 carousel-image" alt="BBKNN 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="{{ url_for('static', filename='workflow_image/BBKNN_2.jpg') }}" class="d-block w-100 carousel-image" alt="BBKNN 2">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#BBKNNCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#BBKNNCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">
+                        Figures imported from <a href="https://doi.org/10.1093/bioinformatics/btz625" target="_blank">Krzysztof Polański, et al. BBKNN: fast batch alignment of single cell transcriptomes, Bioinformatics 36, 2020.</a>
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="method-card">
+                    <h4><a href="https://github.com/datapplab/AutoClass">AutoClass</a></h4>
+                    <p class="intro-text">A deep learning-based method AutoClass for thorough cleaning of scRNA-Seq data, which integrates two neural network components, an
+                        autoencoder, and a classifier. This composite network architecture is essential for filtering out noise and retaining signal
+                        effectively. Unlike many other scRNA-Seq imputation methods,
+                        AutoClass does not rely on any distribution assumption,
+                        and fully counts the non-linear interactions between genes.</p>
+                    <div id="AutoClassCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="{{ url_for('static', filename='workflow_image/AutoClass_1.jpg') }}" class="d-block w-100 carousel-image" alt="AutoClass 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="{{ url_for('static', filename='workflow_image/AutoClass_2.jpg') }}" class="d-block w-100 carousel-image" alt="AutoClass 2">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#AutoClassCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#AutoClassCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">
+                        Figures imported from <a href="https://doi.org/10.1038/s41467-022-29576-y" target="_blank">Hui Li, et al. A universal deep neural network for in-depth cleaning of single-cell RNA-Seq data, Nature Communications 13, 2022.</a>
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="method-card">
+                    <h4><a href="https://github.com/immunogenomics/harmony">Harmony</a></h4>
+                    <p class="intro-text">Harmony, an algorithm for robust, scalable 
+                        and flexible multi-dataset integration to meet four key challenges of 
+                        unsupervised scRNAseq joint embedding: scaling to large datasets, 
+                        identification of both broad populations and fine-grained subpopulations, flexibility to accommodate complex experimental design, 
+                        and the power to integrate across modalities. </p>
+                    <div id="HarmonyCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="{{ url_for('static', filename='workflow_image/Harmony_1.jpg') }}" class="d-block w-100 carousel-image" alt="Harmony 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="{{ url_for('static', filename='workflow_image/Harmony_2.jpg') }}" class="d-block w-100 carousel-image" alt="Harmony 2">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#HarmonyCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#HarmonyCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">
+                        Figures imported from <a href="https://www.nature.com/articles/s41592-019-0619-0" target="_blank">Ilya Korsunsky, et al. Fast, sensitive and accurate integration of single-cell data with Harmony, Nature Methods 16, 2019.</a>
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="method-card">
+                    <h4><a href="https://github.com/brianhie/scanorama">Scanorama</a></h4>
+                    <p class="intro-text">Scanorama is an effective tool for combining multiple scRNA-seq datasets, addressing technical 
+                        variation introduced by differences in sample preparation, sequencing depth, and experimental 
+                        batches that can confound the analysis of diverse datasets.</p>
+                    <div id="ScanoramaCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="{{ url_for('static', filename='workflow_image/Scanorama_a.jpg') }}" class="d-block w-100 carousel-image" alt="Scanorama 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="{{ url_for('static', filename='workflow_image/Scanorama_b.jpg') }}" class="d-block w-100 carousel-image" alt="Scanorama 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="{{ url_for('static', filename='workflow_image/Scanorama_c.jpg') }}" class="d-block w-100 carousel-image" alt="Scanorama 3">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#ScanoramaCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#ScanoramaCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">
+                        Figures imported from <a href="https://www.nature.com/articles/s41587-019-0113-3" target="_blank">Brian Hie, et al. Efficient integration of heterogeneous single-cell transcriptomes using Scanorama, Nature Biotechnology 37, 2019.</a>
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="method-card">
+                    <h4>KNN-combat</h4>
+                    <p class="intro-text">KNN-combat is a combined method addressing missing values and batch effects in data. It uses K-nearest neighbor (KNN) interpolation first to fill missing values and ensure data matrix integrity. Secondly, the ComBat method is applied to the complete data to correct systematic errors introduced by the experimental batch, preserving biological differences in the samples.</p>
+                    <div id="knnCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="{{ url_for('static', filename='workflow_image/KNN-combat.jpg') }}" class="d-block w-100 carousel-image" alt="Knn-combat">
+                            </div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">
+                       Figures adapted from the combined workflow principles of ComBat and KNN imputation literature. 
+                        <!-- <a href="https://doi.org/10.1093/biostatistics/kxm005" target="_blank"> ComBat (Johnson et al., 2007)</a> and KNN imputation literature. -->
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="method-card">
+                    <h4><a href="https://github.com/scverse/squidpy/tree/main">Squidpy</a></h4>
+                    <div class="intro-text-container"> 
+                        <p class="intro-text">Squidpy is an open-source Python library designed for the analysis and visualization of spatial omics data, built upon the Scanpy ecosystem. It enables the integration of molecular profiles with spatial coordinates to construct spatial neighborhood graphs and extract image features. Squidpy provides a comprehensive suite of spatial statistics, including Moran’s I, neighborhood enrichment, co-occurrence, and ligand–receptor interaction analysis, allowing systematic characterization of cellular spatial organization.</p>  </div>
+                    
+                    <div id="SquidpyCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="{{ url_for('static', filename='workflow_image/Squidpy_1.png') }}" class="d-block w-100 carousel-image" alt="Squidpy 1">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#SquidpyCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#SquidpyCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+
+                    <p style="font-size: 0.9rem; margin-top: 10px;">
+                        Figure imported from <a href="https://www.nature.com/articles/s41592-021-01358-2" target="_blank"> Palla, G., et al. Squidpy: a scalable framework for spatial omics analysis, Nature Methods 19, 2022.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        //nav tracker
+        document.addEventListener("DOMContentLoaded", function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navTracker = document.getElementById('navTracker');
+            const updateTrackerPosition = (link) => {
+                const position = link.parentElement.getBoundingClientRect();
+                navTracker.style.width = `${position.width}px`;
+                navTracker.style.left = `${position.left}px`;
+                navTracker.style.opacity = 1;
+            };
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    updateTrackerPosition(link);
+                });
+                link.addEventListener('mouseover', () => {
+                    updateTrackerPosition(link);
+                });
+                link.addEventListener('mouseout', () => {
+                    navTracker.style.opacity = 0; 
+                });
+            });
+
+            updateTrackerPosition(navLinks[0]);
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

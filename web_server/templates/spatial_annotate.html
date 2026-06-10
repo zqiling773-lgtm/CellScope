@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CellScope - Cell Type Annotation</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3b8680;
+            --secondary-color: #cff09e;
+            --hover-color: #a8dba8;
+        }
+
+        .navbar {
+            background: linear-gradient(to right, #3b8680, #79bd9a, #b8d940) !important;
+            padding: 1rem 2rem;
+            height: 90px;
+        }
+
+        .navbar-nav {
+            justify-content: flex-end;
+            margin-right: 3rem;
+            width: 100%;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+            font-size: 5rem;
+            transition: color 0.3s ease;
+            margin-left: 10px;
+        }
+
+        @font-face {
+            font-family: 'Moghul';
+            src: url('/static/fonts/Moghul.ttf') format('truetype');
+        }
+
+        #title {
+            font-family: 'Moghul';
+            font-size: 40px;
+            color: #00ffcc;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+            letter-spacing: 4px;
+        }
+
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            transition: transform 0.3s, color 0.3s;
+            color: white !important;
+            font-size: 1.1rem;
+            margin-top: 0.8rem !important;
+        }
+
+        .nav-item { padding: 0 2px; }
+
+        .nav-link:hover {
+            background-color: rgb(253,253,250);
+            color: var(--hover-color) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border-radius: 18px;
+        }
+
+        .nav-link.active {
+            background-color: rgb(253,253,250);
+            color: var(--hover-color) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border-radius: 18px;
+        }
+
+        .nav-tracker {
+            position: absolute;
+            bottom: 0;
+            height: 3px;
+            background-color: var(--hover-color);
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        /* ── Page layout ── */
+        .analysis-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+            overflow: hidden;
+        }
+
+        .step-header {
+            background: linear-gradient(to right, #3b8680, #79bd9a, #b8d940) !important;
+            color: white;
+            padding: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .step-content { padding: 2rem; }
+
+        .step-title { margin-top: 2rem; }
+
+        .intro-paragraph {
+            text-indent: 2em;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ── File upload ── */
+        .custom-file-upload {
+            border: 2px dashed #ddd;
+            border-radius: 4px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .custom-file-upload i {
+            font-size: 48px;
+            color: #f55423;
+            margin-bottom: 10px;
+        }
+
+        .custom-file-upload:hover {
+            border-color: #f55423;
+            background-color: rgba(255,87,34,0.05);
+        }
+
+        .custom-file-upload.drag-over {
+            border-color: #f55423;
+            background-color: rgba(255,87,34,0.05);
+        }
+
+        .preview-area {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 1rem;
+            min-height: 200px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        /* ── Status indicators ── */
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+
+        .status-indicator.warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+
+        .status-indicator.success {
+            color: #fff;
+            background-color: #4caf50;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .status-indicator.error {
+            color: #fff;
+            background-color: #f44336;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        /* ── Validation chips ── */
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .chip {
+            font-size: 0.75rem;
+            padding: 2px 10px;
+            border-radius: 20px;
+            border: 1px solid;
+        }
+
+        .chip.ok   { border-color: #4caf50; color: #2e7d32; background: #f1f8e9; }
+        .chip.err  { border-color: #f44336; color: #c62828; background: #ffebee; }
+        .chip.warn { border-color: #ff9800; color: #e65100; background: #fff8e1; }
+
+        /* ── Prompt textarea ── */
+        .prompt-textarea {
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            min-height: 90px;
+            resize: vertical;
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+
+        .prompt-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* ── Generate button ── */
+        .generate-btn {
+            margin-left: 40%;
+            position: relative;
+            padding: 15px 30px;
+            font-size: 18px;
+            color: white;
+            background: linear-gradient(45deg, #ff5722, #ff9800);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255,87,34,0.3);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,87,34,0.4);
+        }
+
+        .generate-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .generate-btn:before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: all 0.6s;
+        }
+
+        .generate-btn:hover:before { left: 100%; }
+
+        .submission-success {
+            display: none;
+            background-color: #dff0d8;
+            color: #3c763d;
+            border: 1px solid #d6e9c6;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .submission-success .spinner-border {
+            width: 1.5rem;
+            height: 1.5rem;
+            margin-right: 10px;
+        }
+
+        /* ── Progress panel ── */
+        #progress-panel { display: none; }
+
+        .progress-step-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0;
+        }
+
+        .progress-step-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0;
+            font-size: 0.9rem;
+            color: #aaa;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .progress-step-list li:last-child { border-bottom: none; }
+        .progress-step-list li.active { color: var(--primary-color); font-weight: 600; }
+        .progress-step-list li.done   { color: #4caf50; }
+        .progress-step-list li.error  { color: #f44336; }
+
+        .step-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: #ddd;
+            flex-shrink: 0;
+        }
+
+        .progress-step-list li.active .step-dot { background: var(--primary-color); }
+        .progress-step-list li.done   .step-dot { background: #4caf50; }
+        .progress-step-list li.error  .step-dot { background: #f44336; }
+
+        /* ── Results panel ── */
+        #results-panel { display: none; }
+
+        .stats-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            flex: 1;
+            min-width: 120px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 4px;
+        }
+
+        /* Cluster→CellType table */
+        .map-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .map-table th {
+            /* background: linear-gradient(to right, #3b8680, #79bd9a); */
+            background: linear-gradient(to right, #f0f8f7, #d9f0e5);
+            color: #225c50;
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .map-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .map-table tr:hover td { background: #f8fff8; }
+
+        .cluster-badge {
+            background: #e8f4f8;
+            color: #3b8680;
+            border: 1px solid #b8dde0;
+            border-radius: 4px;
+            padding: 1px 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .celltype-tag {
+            color: #2e7d32;
+            font-weight: 500;
+        }
+
+        .marker-pill {
+            display: inline-block;
+            background: #f3e5f5;
+            color: #7b1fa2;
+            border: 1px solid #e1bee7;
+            border-radius: 3px;
+            padding: 0px 6px;
+            font-size: 0.72rem;
+            margin: 1px 2px;
+        }
+
+        /* Figure grid */
+        .fig-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 1rem;
+        }
+
+        .fig-card {
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+
+        .fig-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+        .fig-card img {
+            width: 100%;
+            height: 360px;
+            object-fit: contain;
+            object-position: center center;
+            background: white;
+            display: block;
+        }
+
+        .fig-caption {
+            background: #f8f9fa;
+            font-size: 0.75rem;
+            color: #6c757d;
+            padding: 6px 10px;
+            text-align: center;
+        }
+
+        /* Download btn */
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 24px;
+            height: 38px;                                          
+            background: linear-gradient(45deg, #1a73e8, #4a90e2);  
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            line-height: 1;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.35);      
+            color: white;
+            text-decoration: none;
+        }
+
+        #proceed-spatial-btn {
+            height: 38px;                                         
+            padding: 0 16px;
+            background: linear-gradient(45deg, #1a73e8, #4a90e2);  
+            color: white;
+            border: none;
+            font-weight: 500;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(26, 115, 232, 0.3);
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        #new-run-btn {
+            height: 38px;
+            padding: 0 16px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* Error box */
+        #error-box {
+            display: none;
+            background: #ffebee;
+            border: 1px solid #ffcdd2;
+            color: #c62828;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin-top: 14px;
+            font-size: 0.88rem;
+            white-space: pre-wrap;
+        }
+
+        /* Lightbox */
+        #lightbox {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #lightbox.open { display: flex; }
+
+        #lightbox img {
+            max-width: 90vw;
+            max-height: 88vh;
+            border-radius: 6px;
+            border: 2px solid #fff;
+        }
+
+        #lightbox-close {
+            position: absolute; top: 20px; right: 28px;
+            background: none; border: none;
+            color: white; font-size: 2rem;
+            cursor: pointer; line-height: 1;
+        }
+
+        .text { 
+            font-weight: 600; 
+        }
+
+        @media (max-width: 600px) {
+            .fig-grid { grid-template-columns: 1fr; }
+            .generate-btn { margin-left: 0; width: 100%; }
+        }
+
+        /* #progress-message { 
+            display: none; 
+        } */
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="#" id="title"> CellScope 1.0</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/upload"><i class="fas fa-chart-bar"></i> SCP data analysis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/spatial"><i class="fas fa-map-marked-alt"></i> SCPP data analysis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dataset"><i class="fas fa-database"></i> Dataset</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/method"><i class="fas fa-question-circle"></i> Method</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+                    </li>
+                </ul>
+                <div class="nav-tracker" id="navTracker"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="analysis-container">
+
+        <!-- ── Step 1: Upload ── -->
+        <div class="step-card" id="upload-section">
+            <div class="step-header">
+                <i class="fas fa-dna mr-2"></i>
+                AI Cell Type Annotation
+            </div>
+            <div class="step-content">
+
+                <h5 class="mb-3 step-title">
+                    <i class="fas fa-chevron-right mr-2" style="font-size:0.8em;color:#3b8686;"></i>
+                    Step 1: Upload Spatial File
+                </h5>
+                <p class="intro-paragraph">
+                    Upload a spatial single-cell proteomics CSV file <strong>without</strong> a celltype column.
+                    The required columns are: <span class="text">id</span>, <span class="text">X</span>, <span class="text">Y</span>, followed by protein expression columns.
+                    The pipeline will normalize, cluster, identify marker proteins, and use AI to automatically annotate cell types.
+                    If a celltype column is detected, it will be automatically removed before processing.
+                </p>
+
+                <input type="file" id="fileInput" accept=".csv" style="display:none;">
+                <div class="custom-file-upload" id="drop-zone" onclick="document.getElementById('fileInput').click()">
+                    <i class="fas fa-cloud-upload-alt fs-1 mb-3"></i>
+                    <p>Click or drag file to this area to upload</p>
+                </div>
+
+                <div class="chip-row" id="validation-box" style="display:none;"></div>
+
+                <div class="status-indicator warning" id="status-indicator">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>&nbsp; Tip: Please upload a CSV file ≤ 10 MB.
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h6>Preview your input:</h6>
+                        <div class="preview-area" id="preview-content">No file selected</div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Don't know the file format?</h6>
+                        <a href="/download_example_spatial_withoutcelltype" class="btn btn-outline-primary">
+                            <i class="fas fa-download"></i> Download Example
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Step 2: Prompt -->
+                <h5 class="mb-2 mt-4 step-title">
+                    <i class="fas fa-chevron-right mr-2" style="font-size:0.8em;color:#3b8686;"></i>
+                    Step 2: Provide Tissue / Cell Type Hints
+                </h5>
+                <p style="font-size:0.92rem;color:#555;margin-bottom:8px;">
+                    Describe the tissue origin, disease context, or expected cell types to guide AI annotation. More specific hints lead to better results.
+                </p>
+                <textarea class="prompt-textarea" id="prompt-input"
+                    placeholder="e.g. This is a breast cancer tumor microenvironment sample. Expected cell types include: Tumor cells, T cells, B cells, Macrophages, CAFs, Endothelial cells."></textarea>
+
+                <div id="error-box"></div>
+
+                <button id="generateButton" class="btn btn-primary w-45 mt-4 generate-btn" disabled>
+                    Start Annotating <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+
+                <div class="submission-success" id="submissionSuccess">
+                    <div class="spinner-border text-success" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <span>File submitted. Processing in background…</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ── Progress panel ── -->
+        <div class="step-card" id="progress-panel">
+            <div class="step-header">
+                <i class="fas fa-cogs mr-2"></i> Processing
+            </div>
+            <div class="step-content">
+                <div class="progress mb-3" style="height:20px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated"
+                         id="progress-fill"
+                         role="progressbar"
+                         style="width:0%;background-color:#3b8680;"
+                         aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+                </div>
+                <p id="progress-message" style="font-size:0.9rem;color:#555;margin-bottom:8px;"></p>
+                <ul class="progress-step-list" id="steps-list">
+                    <li data-step="1"><span class="step-dot"></span> Preprocessing</li>
+                    <li data-step="2"><span class="step-dot"></span> Cell Type Annotation</li>
+                    <li data-step="3"><span class="step-dot"></span> Result Visualization</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="results-panel">
+            <!-- Merged: Summary + Cluster Mapping -->
+            <div class="step-card">
+                <div class="step-header">
+                    <i class="fas fa-check-circle mr-2"></i> Annotation Complete
+                </div>
+                <div class="step-content">
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <div class="stat-value" id="stat-cells">—</div>
+                            <div class="stat-label">Total Cells</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="stat-clusters">—</div>
+                            <div class="stat-label">Clusters</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="stat-types">—</div>
+                            <div class="stat-label">Cell Types</div>
+                        </div>
+                    </div>
+
+                    <hr style="margin: 1.2rem 0; border-color: #e8f4f2;">
+
+                    <h6 style="color:#3b8680; font-weight:600; margin-bottom:0.8rem;">
+                        <i class="fas fa-table mr-1"></i> Cluster → Cell Type Mapping
+                    </h6>
+                    <table class="map-table" id="map-table">
+                        <thead>
+                            <tr>
+                                <th>Cluster</th>
+                                <th>Cell Type</th>
+                                <th>Top Marker Proteins</th>
+                            </tr>
+                        </thead>
+                        <tbody id="map-tbody"></tbody>
+                    </table>
+                    <!-- <div style="margin-top:1.5rem; display:flex; justify-content:flex-end; gap:8px;">
+                        <button id="new-run-btn" class="btn btn-outline-secondary btn-sm">
+                            <i class="fas fa-redo"></i> Start Over
+                        </button>
+                        <a id="download-btn" href="#" class="download-btn">
+                            <i class="fas fa-download"></i> Download Annotated CSV
+                        </a>
+                    </div> -->
+                    <div style="margin-top:1.5rem; display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; align-items:center;">
+                        <button id="new-run-btn" class="btn btn-outline-secondary btn-sm">
+                            <i class="fas fa-redo"></i> Start Over
+                        </button>
+                        <a id="download-btn" href="#" class="download-btn">
+                            <i class="fas fa-download"></i> Download Annotated CSV
+                        </a>
+                        <button id="proceed-spatial-btn" class="btn btn-sm">
+                            <i class="fas fa-map-marked-alt me-1"></i> Go to Spatial Analysis
+                        </button>
+                        <!-- 进行中提示 -->
+                        <span id="proceed-spinner" style="display:none;font-size:0.85rem;color:#3b8680;">
+                            <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                            Start spatial analysis…
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualizations -->
+            <div class="step-card">
+                <div class="step-header">
+                    <i class="fas fa-images mr-2"></i>  Visualizations
+                    <!-- <small style="font-size:0.8rem;font-weight:400;margin-left:8px;">Click any figure to enlarge</small> -->
+                </div>
+                <div class="step-content">
+                    <div class="fig-grid" id="fig-grid"></div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /analysis-container -->
+
+    <!-- Lightbox -->
+    <div id="lightbox">
+        <button id="lightbox-close">&#x2715;</button>
+        <img id="lightbox-img" src="" alt="" />
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+    /* ── State ── */
+    let taskId    = null;
+    let pollTimer = null;
+    let fileReady = false;
+
+    /* ── Elements ── */
+    const fileInput      = document.getElementById('fileInput');
+    const dropZone       = document.getElementById('drop-zone');
+    const statusIndicator= document.getElementById('status-indicator');
+    const previewContent = document.getElementById('preview-content');
+    const validationBox  = document.getElementById('validation-box');
+    const promptInput    = document.getElementById('prompt-input');
+    const generateButton = document.getElementById('generateButton');
+    const submissionSuccess = document.getElementById('submissionSuccess');
+    const errorBox       = document.getElementById('error-box');
+
+    /* ── Drag & drop ── */
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', e => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        if (e.dataTransfer.files.length) {
+            fileInput.files = e.dataTransfer.files;
+            fileInput.dispatchEvent(new Event('change'));
+        }
+    });
+
+    /* ── File change ── */
+    fileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        // Size check
+        if (file.size > 10 * 1024 * 1024) {
+            setStatus('error', 'File too large. Maximum size is 10 MB.');
+            fileReady = false;
+            checkSubmit();
+            return;
+        }
+
+        setStatus('warning', 'Validating file format…');
+        const reader = new FileReader();
+        reader.onload = ev => {
+            const text = ev.target.result;
+            validateAndPreview(text, file.name);
+        };
+        reader.readAsText(file);
+    });
+
+    function validateAndPreview(text, filename) {
+        validationBox.innerHTML = '';
+        validationBox.style.display = 'flex';
+
+        const lines   = text.trim().split('\n');
+        const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+
+        const hasId      = headers.includes('id');
+        const hasX       = headers.includes('x');
+        const hasY       = headers.includes('y');
+        const hasCT      = headers.includes('celltype');
+        const proteins   = headers.filter(h => !['id','x','y','celltype'].includes(h));
+        const rowCount   = lines.length - 1;
+
+        addChip(hasId,            'col: id');
+        addChip(hasX,             'col: X');
+        addChip(hasY,             'col: Y');
+        if (hasCT) addChip(null,  'celltype detected (will be removed)', 'warn');
+        addChip(proteins.length > 0, `${proteins.length} protein column(s)`);
+        addChip(rowCount > 0,     `${rowCount} rows`);
+
+        const valid = hasId && hasX && hasY && proteins.length > 0;
+
+        if (valid) {
+            // setStatus('success', `Upload completed successfully! File: ${filename} (${rowCount} cells, ${proteins.length} proteins)`);
+            setStatus('success', `Upload completed successfully! File: ${filename} `);
+            fileReady = true;
+        } else {
+            setStatus('error', 'Validation failed: missing required columns (id / X / Y).');
+            fileReady = false;
+        }
+
+        // Preview first 8 rows
+        const previewLines = lines.slice(0, 9);
+        previewContent.textContent = previewLines.join('\n');
+
+        checkSubmit();
+    }
+
+    function addChip(ok, label, forceType) {
+        const el = document.createElement('span');
+        const type = forceType || (ok ? 'ok' : 'err');
+        el.className = 'chip ' + type;
+        el.textContent = (type === 'warn' ? '⚠ ' : ok ? '✓ ' : '✗ ') + label;
+        validationBox.appendChild(el);
+    }
+
+    function setStatus(type, msg) {
+        statusIndicator.className = 'status-indicator ' + type;
+        statusIndicator.innerHTML = msg;
+        statusIndicator.style.display = 'flex';
+    }
+
+    /* ── Submit gate ── */
+    promptInput.addEventListener('input', checkSubmit);
+
+    function checkSubmit() {
+        generateButton.disabled = !(fileReady && promptInput.value.trim().length > 0);
+    }
+
+    /* ── Generate ── */
+    generateButton.addEventListener('click', async function() {
+        if (!fileInput.files.length) {
+            showError('Please upload a file first.');
+            return;
+        }
+        if (!promptInput.value.trim()) {
+            showError('Please provide a tissue / cell type hint.');
+            return;
+        }
+
+        hideError();
+        submissionSuccess.style.display = 'block';
+        generateButton.disabled = true;
+
+        const fd = new FormData();
+        fd.append('file',   fileInput.files[0]);
+        fd.append('prompt', promptInput.value.trim());
+
+        try {
+            const res  = await fetch('/annotate_celltype', { method: 'POST', body: fd });
+            const data = await res.json();
+            if (!res.ok) {
+                showError(data.error || 'Request failed.');
+                submissionSuccess.style.display = 'none';
+                generateButton.disabled = false;
+                return;
+            }
+            taskId = data.taskId;
+            showProgress();
+            pollStatus();
+        } catch(e) {
+            showError('Network error: ' + e.message);
+            submissionSuccess.style.display = 'none';
+            generateButton.disabled = false;
+        }
+    });
+
+    /* ── Polling ── */
+    function pollStatus() {
+        clearTimeout(pollTimer);
+        pollTimer = setTimeout(async () => {
+            try {
+                const res  = await fetch(`/check_annotation_status?taskId=${taskId}`);
+                const data = await res.json();
+                updateProgress(data);
+                if (data.status === 'running') {
+                    pollStatus();
+                } else if (data.status === 'done') {
+                    await loadResults();
+                } else {
+                    showError('Processing error: ' + (data.message || 'unknown'));
+                    hideProgress();
+                    document.getElementById('upload-section').style.display = 'block';
+                    generateButton.disabled = false;
+                }
+            } catch(e) {
+                showError('Polling error: ' + e.message);
+                hideProgress();
+                generateButton.disabled = false;
+            }
+        }, 1200);
+    }
+
+    function updateProgress(data) {
+        const fill = document.getElementById('progress-fill');
+        fill.style.width = data.pct + '%';
+        fill.textContent = data.pct + '%';
+        fill.setAttribute('aria-valuenow', data.pct);
+
+        document.getElementById('progress-message').textContent = data.message || '';
+
+        // Map backend step (1-7) to frontend step (1-3)
+        let frontendStep;
+        if (data.step <= 3) frontendStep = 1;
+        else if (data.step <= 5) frontendStep = 2;
+        else frontendStep = 3;
+
+        document.querySelectorAll('#steps-list li').forEach(li => {
+            const s = parseInt(li.dataset.step);
+            li.classList.remove('active', 'done', 'error');
+            if (s < frontendStep)  li.classList.add('done');
+            if (s === frontendStep) li.classList.add('active');
+        });
+    }
+
+    /* ── Load results ── */
+    async function loadResults() {
+        const res  = await fetch(`/get_annotation_results?uuid=${taskId}`);
+        const data = await res.json();
+
+        document.getElementById('stat-cells').textContent    = data.n_cells.toLocaleString();
+        document.getElementById('stat-clusters').textContent = data.n_clusters;
+        document.getElementById('stat-types').textContent    = Object.keys(data.cluster_celltype).length;
+
+        document.getElementById('download-btn').href = `/download_annotated_csv/${taskId}`;
+
+        // Table
+        const tbody = document.getElementById('map-tbody');
+        tbody.innerHTML = '';
+        for (const [cl, ct] of Object.entries(data.cluster_celltype)) {
+            const markers = (data.markers[cl] || []).slice(0, 6);
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><span class="cluster-badge">Cluster ${cl}</span></td>
+                <td><span class="celltype-tag">${ct}</span></td>
+                <td>${markers.map(m => `<span class="marker-pill">${m}</span>`).join('')}</td>
+            `;
+            tbody.appendChild(tr);
+        }
+
+        // Figures
+        const figGrid = document.getElementById('fig-grid');
+        figGrid.innerHTML = '';
+        const figLabels = {
+            spatial_cluster:  'Spatial — Leiden Clusters',
+            spatial_celltype: 'Spatial — Cell Types (AI Annotated)',
+            umap:             'UMAP — Cell Types',
+            composition:      'Cell Type Composition',
+        };
+        for (const [key, label] of Object.entries(figLabels)) {
+            if (!data.figs[key]) continue;
+            const div = document.createElement('div');
+            div.className = 'fig-card';
+            div.innerHTML = `
+                <img src="data:image/png;base64,${data.figs[key]}" alt="${label}" />
+                <div class="fig-caption" style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px;">
+                    <span>${label}</span>
+                    <a href="data:image/png;base64,${data.figs[key]}"
+                    download="${key}.png"
+                    title="Download image"
+                    onclick="event.stopPropagation()"
+                    style="color:#3b8680;font-size:0.85rem;text-decoration:none;">
+                        <i class="fas fa-download"></i>
+                    </a>
+                </div>`;
+            div.addEventListener('click', () => openLightbox(data.figs[key]));
+            figGrid.appendChild(div);
+        }
+
+        hideProgress();
+        showResults();
+    }
+
+    /* ── UI helpers ── */
+    function showProgress() {
+        document.getElementById('upload-section').style.display = 'none';
+        document.getElementById('progress-panel').style.display = 'block';
+        document.getElementById('results-panel').style.display  = 'none';
+    }
+
+    function hideProgress() {
+        document.getElementById('progress-panel').style.display = 'none';
+    }
+
+    function showResults() {
+        document.getElementById('results-panel').style.display = 'block';
+    }
+
+    function showError(msg) {
+        errorBox.textContent = '⚠ ' + msg;
+        errorBox.style.display = 'block';
+    }
+
+    function hideError() {
+        errorBox.style.display = 'none';
+    }
+
+    /* ── Proceed to Spatial Analysis ── */
+    document.getElementById('proceed-spatial-btn').addEventListener('click', async function () {
+        if (!taskId) {
+            alert('No annotation task found. Please annotate first.');
+            return;
+        }
+
+        const btn = this;
+        btn.disabled = true;
+        document.getElementById('proceed-spinner').style.display = 'inline-flex';
+
+        try {
+            // 调用后端接口：用已缓存的 annotated CSV 直接启动空间分析
+            const res  = await fetch('/proceed_to_spatial', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ annotation_task_id: taskId })
+            });
+            const data = await res.json();
+
+            if (!res.ok || data.error) {
+                throw new Error(data.error || 'Server error');
+            }
+
+            // 跳转到 spatial_result 页面，与正常上传流程完全一致
+            window.location.href = `/spatial_result?taskId=${data.taskId}`;
+
+        } catch (e) {
+            alert('Failed to start spatial analysis: ' + e.message);
+            btn.disabled = false;
+            document.getElementById('proceed-spinner').style.display = 'none';
+        }
+    });
+
+    /* ── New run ── */
+    document.getElementById('new-run-btn').addEventListener('click', () => {
+        taskId = null;
+        clearTimeout(pollTimer);
+        fileInput.value     = '';
+        fileReady           = false;
+        promptInput.value   = '';
+        validationBox.style.display = 'none';
+        validationBox.innerHTML = '';
+        previewContent.textContent = 'No file selected';
+        setStatus('warning', 'Tip: Please upload a CSV file ≤ 10 MB.');
+        submissionSuccess.style.display = 'none';
+        generateButton.disabled = true;
+        hideError();
+
+        document.getElementById('progress-fill').style.width = '0%';
+        document.getElementById('progress-fill').textContent = '0%';
+        document.querySelectorAll('#steps-list li').forEach(li => li.classList.remove('active','done','error'));
+
+        document.getElementById('results-panel').style.display  = 'none';
+        document.getElementById('upload-section').style.display = 'block';
+    });
+
+    /* ── Lightbox ── */
+    function openLightbox(b64) {
+        document.getElementById('lightbox-img').src = 'data:image/png;base64,' + b64;
+        document.getElementById('lightbox').classList.add('open');
+    }
+    document.getElementById('lightbox-close').addEventListener('click', () => {
+        document.getElementById('lightbox').classList.remove('open');
+    });
+    document.getElementById('lightbox').addEventListener('click', e => {
+        if (e.target === document.getElementById('lightbox'))
+            document.getElementById('lightbox').classList.remove('open');
+    });
+
+    /* ── Nav tracker ── */
+    document.addEventListener('DOMContentLoaded', function() {
+        const navLinks   = document.querySelectorAll('.nav-link');
+        const navTracker = document.getElementById('navTracker');
+        const update = link => {
+            const pos = link.parentElement.getBoundingClientRect();
+            navTracker.style.width   = pos.width + 'px';
+            navTracker.style.left    = pos.left + 'px';
+            navTracker.style.opacity = 1;
+        };
+        navLinks.forEach(link => {
+            link.addEventListener('click',     () => update(link));
+            link.addEventListener('mouseover', () => update(link));
+            link.addEventListener('mouseout',  () => { navTracker.style.opacity = 0; });
+        });
+    });
+    </script>
+</body>
+</html>

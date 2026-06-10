@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CellScope - Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3b8680; 
+            --secondary-color: #cff09e; 
+            --hover-color: #a8dba8; 
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, #3b8680, #79bd9a, #b8d940) !important;
+            padding: 1rem 2rem; 
+            height: 90px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .navbar-nav {
+            justify-content: flex-end; 
+            margin-right: 3rem;
+            width: 100%; 
+        }
+
+        .navbar-brand {
+            color:white !important;
+            font-weight: bold; 
+            font-size: 5rem; 
+            transition: color 0.3s ease; 
+            margin-left: 10px;
+        }
+        @font-face {
+        font-family: 'Moghul';
+        src:url('/static/fonts/Moghul.ttf')format('truetype');
+        }
+
+        #title {
+        font-family: 'Moghul'; 
+        font-size: 40px;
+        color: #00ffcc;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5); 
+        letter-spacing: 4px;
+        }    
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            transition: transform 0.3s, color 0.3s;
+            color: white !important; 
+            font-size: 1.23rem;
+            margin-top: 0.8rem !important; 
+        }
+
+        .nav-item {
+            padding: 0 2px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active  {
+            background-color: rgb(253, 253, 250); 
+            color: var(--hover-color) !important; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            border-radius: 18px;
+        }
+
+        .nav-tracker {
+            position: absolute;
+            bottom: 0;
+            height: 3px;
+            background-color: var(--hover-color);
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .waiting-container{
+		  display: flex;
+		  flex-direction: column;
+		  align-items: center;
+		  justify-content: center;
+		  height: 70vh;
+		}
+
+		@keyframes fadeIn {
+			0% { opacity: 0; transform: scale(0.8); }
+			100% { opacity: 1; transform: scale(1); }
+		}
+
+        .page-wrapper {
+            display: flex;
+            min-height: calc(100vh - 90px);
+            margin-top: 90px;
+        }
+
+        .workflow-sidebar {
+            width: 20%;
+            background: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+            padding: 20px;
+            position: fixed;
+            height: calc(100vh - 90px);
+            overflow-y: auto;
+            top: 90px;
+        }
+
+        .workflow-steps {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .workflow-step {
+            position: relative;
+            padding: 20px 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .workflow-step:hover {
+            background-color: rgba(59, 134, 128, 0.1);
+            color: var(--primary-color);
+            transform: translateX(3px);
+        }
+
+        .workflow-step:before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 24px;
+            width: 13px;
+            height: 13px;
+            background: #fff;
+            border: 2px solid #dee2e6;
+            border-radius: 50%;
+        }
+
+        .workflow-step.active {
+            border-left-color: var(--primary-color);
+            background-color: rgba(59, 134, 128, 0.1);
+        }
+
+        .workflow-step.active:before {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .workflow-step.completed:before {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .workflow-step-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .workflow-step-description {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+
+        /* Main content area */
+        .content-container,.main-content {
+            max-width: 76%;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+            margin-left: 22%;
+        }
+
+        .workflow-content {
+            display: none;
+        }
+
+        .workflow-content.active {
+            display: block;
+        }
+
+        .control-panel {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .form-select, .form-control {
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 8px 12px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--hover-color);
+            border-color: var(--hover-color);
+        }
+
+
+        .analysis-section {
+            margin-bottom: 30px;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .card {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            border-bottom: 1px solid rgba(0,0,0,0.125);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .form-check-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(59, 134, 128, 0.25);
+        }
+
+        .peptide-checkbox:hover + .form-check-label {
+            color: var(--primary-color);
+        }
+
+        .analysis-results {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .analysis-results .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            background-color: #fff;
+            border-left: 4px solid #3b8680;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3b8680;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        .workflow-heading {
+            font-family: 'Namaku', sans-serif;
+            color: #547a76; 
+            font-size: 1.15rem;
+            font-weight: 400;
+            margin: 0 0 1.5rem 0;
+            padding-left: 12px;
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+
+        .workflow-heading::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #88c7b5;
+            font-size: 1.8rem;
+            line-height: 1;
+            top: -3px;
+        }
+        .analysis-tabs {
+            margin-bottom: 20px;
+        }
+
+        .analysis-tabs button {
+            padding: 8px 15px;
+            margin-right: 5px;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            background-color: #f8f9fa;
+            color: #495057;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .analysis-tabs button:hover {
+            background-color: #e9ecef;
+        }
+
+        .analysis-tabs button.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .tab-icon {
+            margin-right: 5px;
+        }
+
+        .stats-table {
+            font-size: 0.9rem;
+        }
+        
+        .summary-card {
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+
+        .volcano-container,
+        #protein-expression-plot,
+        #heatmap-plot,
+        #cluster-plot,
+        #pathway-enrichment-plot {
+            height: 600px;
+            width: 100% !important;
+            margin: 0 auto 30px;
+        }
+
+        .enrichment-container,
+        #go-enrichment-plot {
+            height: 500px;
+            width: 90% !important;
+            margin: 0 auto 30px;
+        }
+
+        .js-plotly-plot, .plot-container {
+            width: 100% !important;
+        }
+        
+        .main-svg, .svg-container {
+            width: 100% !important;
+        }
+        .card-title {
+            margin-bottom: 20px;
+        }
+        .num-tag {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #fff;
+            font-weight: 600;
+            font-size: 13px;     
+            padding: 1px 6px;    
+            border-radius: 5px;  
+            min-width: 20px;     
+            text-align: center;
+            line-height: 1.3;    
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+          <a class="navbar-brand" href="#" id="title"> CellScope 1.0</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/"><i class="fas fa-home"></i> Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="/upload"><i class="fas fa-chart-bar"></i> SCP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/spatial"><i class="fas fa-map-marked-alt"></i> SCPP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/dataset"><i class="fas fa-database"></i> Dataset</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/method"><i class="fas fa-question-circle"></i> Method</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link " href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+              </li>
+            </ul>
+            <div class="nav-tracker" id="navTracker"></div>
+          </div>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <aside class="workflow-sidebar">
+            <h5 class="workflow-heading">Workflow Steps</h5>
+            <ul class="workflow-steps">
+                <li class="workflow-step" data-step="embeddings" onclick="window.location.href='/upload'">
+                    <div class="workflow-step-title">
+                        <!-- <i class="fas fa-file-upload mr-2"></i> -->
+						<span class="num-tag mr-2">1</span>
+						Generate Embeddings
+                    </div>
+                    <div class="workflow-step-description">
+                        Upload data and select processing method
+                    </div>
+                </li>
+                <li class="workflow-step" data-step="clustering" onclick="ClusterAnalysis()">
+                    <div class="workflow-step-title">
+                        <!-- <i class="fas fa-project-diagram mr-2"></i>  -->
+						<span class="num-tag mr-2">2</span>
+						Clustering Analysis
+                    </div>
+                    <div class="workflow-step-description">
+                        Process and analyze NPY file
+                    </div>
+                </li>
+                <li class="workflow-step" data-step="application">
+                    <div class="workflow-step-title"  onclick="ChooseToType()">
+                        <!-- <i class="fas fa-microscope mr-2"></i>  -->
+						<span class="num-tag mr-2">3</span>
+						Cell Type Annotation
+                    </div>
+                    <div class="workflow-step-description">
+                        Cell type annotation using large models
+                    </div>
+                </li>
+                <li class="workflow-step active" data-step="application">
+                    <div class="workflow-step-title"  onclick="ChooseToAnalysis()">
+                        <!-- <i class="fas fa-tools mr-2"></i>  -->
+						<span class="num-tag mr-2">4</span>
+						Choose Application
+                    </div>
+                    <div class="workflow-step-description">
+                        Select analysis type for results
+                    </div>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3>Differential Protein Analysis</h3>
+                <div class="btn-group">
+                    <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#helpModal">
+                        <i class="fas fa-question-circle me-1"></i> Help
+                    </button>
+                    <button id="download-pdf-btn" class="btn btn-outline-primary btn-sm ms-2" onclick="downloadPdfReport()" disabled>
+                        <i class="fas fa-file-pdf me-1"></i> Download Report
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="row">
+                    <div class="col-md-5">
+                        <label>Select Target Cluster:</label>
+                        <select class="form-select" id="target-cluster-select">
+                            <!-- Will be populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <label>Compare Against:</label>
+                        <select class="form-select" id="compare-method">
+                            <option value="all">All Other Clusters</option>
+                            <!-- Add specific cluster options dynamically -->
+                        </select>
+                    </div>
+                    
+                    <div class="col-md-2">
+                        <label>&nbsp;</label>
+                        <button class="btn btn-primary w-100" onclick="runDifferentialAnalysis()">
+                            Run Analysis
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Analysis Tabs -->
+            <ul class="nav nav-tabs analysis-tabs" id="analysis-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview" type="button" role="tab">
+                        <i class="fas fa-eye tab-icon"></i>Overview
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button id="volcano-tab" data-bs-toggle="tab" data-bs-target="#volcano" type="button" role="tab">
+                        <i class="fas fa-mountain tab-icon"></i>Volcano Plot
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button id="expression-tab" data-bs-toggle="tab" data-bs-target="#expression" type="button" role="tab">
+                        <i class="fas fa-chart-bar tab-icon"></i>Box Plots
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button id="heatmap-tab" data-bs-toggle="tab" data-bs-target="#heatmap" type="button" role="tab">
+                        <i class="fas fa-th tab-icon"></i>Heatmap
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button id="enrichment-tab" data-bs-toggle="tab" data-bs-target="#enrichment" type="button" role="tab">
+                        <i class="fas fa-project-diagram tab-icon"></i>Enrichment
+                    </button>
+                </li>
+            </ul>
+
+            
+            <!-- Tab Content -->
+            <div class="tab-content" id="analysis-content">
+                <!-- Overview Tab -->
+                <div class="tab-pane fade show active" id="overview" role="tabpanel">
+                    <div class="row mt-4 ">
+                        <div class="col-md-6 summary-card">
+                            <h5 class="card-title"><i class="fas fa-info-circle"></i> Analysis Summary</h5>
+                            <div id="analysis-summary">
+                                <!-- Will be populated dynamically -->
+                                <p>Select clusters and run analysis to see results.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4 ">
+                        <div class="col-md-6 summary-card">
+                            <div class="plot-container">
+                                <h5>Cluster Distribution</h5>
+                                <div id="cluster-plot"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="plot-container mt-3">
+                        <h5>Partial differential expression statistics</h5>
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover stats-table" id="stats-table">
+                                <thead>
+                                    <tr>
+                                        <th>Protein</th>
+                                        <th>Gene</th>
+                                        <th>Mean in Target</th>
+                                        <th>Mean in Control</th>
+                                        <th>Log2 Fold Change</th>
+                                        <th>p-value</th>
+                                        <th>Adjusted p-value</th>
+                                        <th>Significant</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Will be populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Volcano Plot Tab -->
+                <div class="tab-pane fade" id="volcano" role="tabpanel">
+                    <div class="plot-container mt-4">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <h5>Volcano Plot: Statistical Significance vs Fold Change</h5>
+                            </div>
+                        </div>
+                        <div class="volcano-container" id="volcano-plot"></div>
+                    </div>
+                </div>
+                
+                <!-- Expression Plots Tab -->
+                <div class="tab-pane fade" id="expression" role="tabpanel">
+                    <div class="control-panel mt-4">
+                        <div class="row">
+                            <div class="col-md-10">
+                                <label>Select Protein:</label>
+                                <select class="form-select" id="protein-select">
+                                    <!-- Will be populated dynamically -->
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label>&nbsp;</label>
+                                <button class="btn btn-outline-primary w-100" onclick="showProteinExpression()">
+                                    Show Expression
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="plot-container">
+                        <h5 id="protein-expression-title">Protein Expression in Clusters</h5>
+                        <div id="protein-expression-plot"></div>
+                    </div>
+                </div>
+                
+                <!-- Heatmap Tab -->
+                <div class="tab-pane fade" id="heatmap" role="tabpanel">
+                    <div class="plot-container mt-4">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <h5>Heatmap of Top Differentially Expressed Proteins</h5>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="heatmap-proteins-count">Number of proteins:</label>
+                                <select class="form-select form-select-sm" id="heatmap-proteins-count" onchange="updateHeatmap()">
+                                    <option value="10">Top 10</option>
+                                    <option value="20" selected>Top 20</option>
+                                    <option value="50">Top 50</option>
+                                    <option value="100">Top 100</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="heatmap-plot"></div>
+                    </div>
+                </div>
+                
+                <!-- Enrichment Tab -->
+                <div class="tab-pane fade" id="enrichment" role="tabpanel">
+                    <div class="plot-container mt-4">
+                        <h5>Functional Enrichment Analysis</h5>
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> Showing enriched biological processes for differentially expressed proteins.
+                        </div>
+                        <div class="enrichment-container" id="go-enrichment-plot"></div>
+                    </div>
+                    <div class="plot-container">
+                        <h5>Pathway Enrichment Analysis</h5>
+                        <div class="enrichment-container" id="pathway-enrichment-plot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="modal fade" id="helpModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-question-circle me-2"></i> Differential Protein Analysis Help</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>What is Differential Protein Analysis?</h6>
+                    <p>This analysis helps identify proteins that are differentially expressed between clusters. It compares protein levels in a target cluster against other clusters or a specific control cluster to identify significant changes.</p>
+                    
+                    <h6>Steps in Differential Protein Analysis</h6>
+                    <p>The workflow consists of the following steps:</p>
+                    <ul>
+                        <li><strong>Generate Embeddings</strong>: Upload data and choose the processing method to generate embeddings.</li>
+                        <li><strong>Clustering Analysis</strong>: Process and analyze NPY files to identify clusters.</li>
+                        <li><strong>Cell Type Annotation</strong>: Assign cell types to clusters based on large models.</li>
+                        <li><strong>Choose Application</strong>: Select an analysis type for generating results such as Volcano plots, Heatmaps, etc.</li>
+                    </ul>
+                    
+                    <h6>Comparing Clusters</h6>
+                    <p>The analysis can be performed in two modes:</p>
+                    <ul>
+                        <li><strong>All Other Clusters</strong>: The selected target cluster is compared against all other clusters.</li>
+                        <li><strong>Specific Cluster</strong>: The selected target cluster is compared to a specific cluster you choose as the control.</li>
+                    </ul>
+                    
+                    <h6>Interpreting the Results</h6>
+                    <p>The analysis generates several outputs that help interpret the differential expression of proteins:</p>
+                    <ul>
+                        <li><strong>Volcano Plot</strong>: This plot shows the relationship between fold-change and p-value for proteins.</li>
+                        <li><strong>Expression Plots</strong>: These plots display the expression levels of selected proteins across clusters.</li>
+                        <li><strong>Heatmap</strong>: A heatmap of top differentially expressed proteins helps visualize the differences across clusters.</li>
+                        <li><strong>Enrichment Analysis</strong>: Functional enrichment analysis can help identify biological processes or pathways enriched in differentially expressed proteins.</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.24.1/plotly.min.js"></script> -->
+    <script src="https://cdn.plot.ly/plotly-3.0.0.min.js"></script> 
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const uuid = urlParams.get('uuid');
+        console.log("UUID from URL:", uuid);
+        
+        let clusterData = {};
+        let analysisResults = null;
+        let allProteins = [];
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchClusterData();
+            document.querySelectorAll('[data-bs-toggle="tab"]').forEach(tab => {
+                tab.addEventListener('shown.bs.tab', function (event) {
+                    resizeAllPlots();
+                });
+            });
+            setupTabListeners();
+            
+            setTimeout(resizeAllPlots, 500);
+        });
+        
+        async function fetchClusterData() {
+            try {
+                showLoading();
+                const response = await fetch(`/load_cluster?uuid=${uuid}`);
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    clusterData = data.cluster_metadata;
+                    populateClusterSelects(data.cluster_metadata);
+                    
+                    const proteinSelect = document.getElementById('protein-select');
+                    proteinSelect.innerHTML = '<option value="">Run analysis first to see proteins</option>';
+                }
+            } catch (error) {
+                console.error('Error fetching cluster data:', error);
+                alert('Error loading cluster data');
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        function populateClusterSelects(clusterMetadata) {
+            const targetSelect = document.getElementById('target-cluster-select');
+            const compareSelect = document.getElementById('compare-method');
+            
+            targetSelect.innerHTML = '';
+            
+            compareSelect.innerHTML = '<option value="all">All Other Clusters</option>';
+            
+            Object.entries(clusterMetadata).forEach(([clusterId, data]) => {
+                const optionText = `Cluster ${clusterId} - ${data.cell_type}`;
+                
+                targetSelect.add(new Option(optionText, clusterId));
+                
+                compareSelect.add(new Option(optionText, `specific_${clusterId}`));
+            });
+        }
+
+        
+        async function runDifferentialAnalysis() {
+            const targetCluster = document.getElementById('target-cluster-select').value;
+            const compareMethod = document.getElementById('compare-method').value;
+            
+            if (!targetCluster) {
+                alert('Please select a target cluster');
+                return;
+            }
+            
+            let controlCluster = 'all';
+            if (compareMethod.startsWith('specific_')) {
+                controlCluster = compareMethod.replace('specific_', '');
+                
+                if (controlCluster === targetCluster) {
+                    alert('Please select a different control cluster');
+                    return;
+                }
+            }
+                    
+            showLoading();
+            
+            try {
+                const response = await fetch('/diff_analysis', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        uuid: uuid,
+                        target_cluster: targetCluster,
+                        control_cluster: controlCluster
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    analysisResults = data.results;
+                    
+                    populateProteinSelect(data.results.proteins);
+                    
+                    displayResults(data.results);
+                }
+            } catch (error) {
+                console.error('Error performing differential analysis:', error);
+                alert('Error analyzing data');
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        function populateProteinSelect(proteins) {
+            const proteinSelect = document.getElementById('protein-select');
+            proteinSelect.innerHTML = '';
+            
+            allProteins = proteins;
+            
+            proteins.forEach(protein => {
+
+                const displayText = protein.gene_name && protein.gene_name !== protein.name ? 
+                    `${protein.name} (${protein.gene_name})` : 
+                    protein.name;
+
+                const option = new Option(displayText, protein.name);
+                proteinSelect.add(option);
+            });
+        }
+        
+        function displayResults(results) {
+            updateOverviewTab(results);
+            
+            updateVolcanoPlot(results);
+            
+            updateHeatmap();
+            
+            updateEnrichmentPlots(results);
+
+            document.getElementById('download-pdf-btn').disabled = false;
+            
+            if (results.proteins.length > 0) {
+                document.getElementById('protein-select').value = results.proteins[0].name;
+                showProteinExpression();
+            }
+            setTimeout(resizeAllPlots, 300);
+            
+            document.querySelectorAll('[data-bs-toggle="tab"]').forEach(tab => {
+                tab.addEventListener('shown.bs.tab', function (event) {
+                    resizeAllPlots();
+                });
+            });
+        }
+        
+        function updateOverviewTab(results) {
+            const summaryDiv = document.getElementById('analysis-summary');
+            const targetClusterName = results.target_cluster_name;
+            const controlText = results.control_cluster_name;
+            
+            summaryDiv.innerHTML = `
+                <table class="table table-sm">
+                    <tr>
+                        <th>Target:</th>
+                        <td>${targetClusterName}</td>
+                    </tr>
+                    <tr>
+                        <th>Compared to:</th>
+                        <td>${controlText}</td>
+                    </tr>
+                    <tr>
+                        <th>Total proteins analyzed:</th>
+                        <td>${results.stats.total_proteins}</td>
+                    </tr>
+                    <tr>
+                        <th>Significantly upregulated:</th>
+                        <td>${results.stats.upregulated} proteins</td>
+                    </tr>
+                    <tr>
+                        <th>Significantly downregulated:</th>
+                        <td>${results.stats.downregulated} proteins</td>
+                    </tr>
+                    <tr>
+                        <th>Significance threshold:</th>
+                        <td>adj. p-value < ${results.stats.p_threshold}, |log2FC| > ${results.stats.fc_threshold}</td>
+                    </tr>
+                </table>
+            `;
+            
+            Plotly.newPlot('cluster-plot', JSON.parse(results.plots.cluster_plot));
+       
+            const tableBody = document.getElementById('stats-table').getElementsByTagName('tbody')[0];
+            tableBody.innerHTML = '';
+            
+            results.proteins.slice(0, 100).forEach(protein => {
+                const row = tableBody.insertRow();
+                
+                const nameCell = row.insertCell();
+                nameCell.textContent = protein.name;
+
+                const geneCell = row.insertCell();
+                geneCell.textContent = protein.gene_name || protein.name;
+                
+                const targetCell = row.insertCell();
+                targetCell.textContent = isNaN(protein.mean_target) ? "0.00" : protein.mean_target.toFixed(2);
+                
+                const controlCell = row.insertCell();
+                controlCell.textContent = isNaN(protein.mean_control) ? "0.00" : protein.mean_control.toFixed(2);
+                
+                const fcCell = row.insertCell();
+                fcCell.textContent = isNaN(protein.log2fc) ? "0.00" : protein.log2fc.toFixed(2);
+                if (protein.log2fc > 0) {
+                    fcCell.style.color = 'green';
+                } else if (protein.log2fc < 0) {
+                    fcCell.style.color = 'red';
+                }
+                
+                const pvalCell = row.insertCell();
+                pvalCell.textContent = isNaN(protein.p_value) ? "1.000" : protein.p_value.toExponential(3);
+                
+                const adjPvalCell = row.insertCell();
+                adjPvalCell.textContent = isNaN(protein.adj_p_value) ? "1.000" : protein.adj_p_value.toExponential(3);
+                
+                const sigCell = row.insertCell();
+                if (protein.significant) {
+                    sigCell.innerHTML = '<i class="fas fa-check text-success"></i>';
+                } else {
+                    sigCell.innerHTML = '<i class="fas fa-times text-secondary"></i>';
+                }
+            });
+        }
+ 
+        function updateVolcanoPlot(results) {
+            const plotDiv = document.getElementById('volcano-plot');
+            const plotData = JSON.parse(results.plots.volcano_plot);
+            
+            if (!plotData.layout) plotData.layout = {};
+            plotData.layout.autosize = true;
+            plotData.layout.width = plotDiv.offsetWidth;
+            
+            Plotly.newPlot('volcano-plot', plotData).then(() => {
+                setTimeout(() => {
+                    Plotly.relayout('volcano-plot', {
+                        autosize: true,
+                        width: plotDiv.offsetWidth
+                    });
+                }, 100);
+            });
+        }
+        
+
+        function showProteinExpression() {
+            const proteinName = document.getElementById('protein-select').value;
+            if (!proteinName || !analysisResults) return;
+            
+            const proteinData = analysisResults.proteins.find(p => p.name === proteinName);
+            if (!proteinData) return;
+            
+            const log2fc = isNaN(proteinData.log2fc) ? 0 : proteinData.log2fc;
+            const adjPvalue = isNaN(proteinData.adj_p_value) ? 1 : proteinData.adj_p_value;
+
+            const displayName = proteinData.gene_name && proteinData.gene_name !== proteinData.name ?
+                `${proteinData.name} (${proteinData.gene_name})` :
+                proteinData.name;
+
+            
+            document.getElementById('protein-expression-title').innerText = 
+                `${displayName} Expression (log2FC: ${log2fc.toFixed(2)}, adj. p-value: ${adjPvalue.toExponential(3)})`;
+            
+            const plotDiv = document.getElementById('protein-expression-plot');
+            const plotData = JSON.parse(proteinData.expression_plot);
+            
+            if (!plotData.layout) plotData.layout = {};
+            plotData.layout.autosize = true;
+            plotData.layout.width = plotDiv.offsetWidth;
+            
+            Plotly.newPlot('protein-expression-plot', plotData).then(() => {
+                setTimeout(() => {
+                    Plotly.relayout('protein-expression-plot', {
+                        autosize: true,
+                        width: plotDiv.offsetWidth
+                    });
+                }, 100);
+            });
+        }
+
+        
+        function updateHeatmap() {
+            if (!analysisResults) return;
+            
+            const count = parseInt(document.getElementById('heatmap-proteins-count').value);
+            const plotDiv = document.getElementById('heatmap-plot');
+            
+            fetch('/get_heatmap', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    uuid: uuid,
+                    result_id: analysisResults.result_id,
+                    count: count
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    const plotData = JSON.parse(data.plot);
+                    
+                    if (!plotData.layout) plotData.layout = {};
+                    plotData.layout.autosize = true;
+                    plotData.layout.width = plotDiv.offsetWidth;
+                    
+                    Plotly.newPlot('heatmap-plot', plotData).then(() => {
+                        setTimeout(() => {
+                            Plotly.relayout('heatmap-plot', {
+                                autosize: true,
+                                width: plotDiv.offsetWidth
+                            });
+                        }, 100);
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Error getting heatmap:', error);
+            });
+        }
+
+        function updateEnrichmentPlots(results) {
+            document.getElementById('go-enrichment-plot').innerHTML = '';
+            document.getElementById('pathway-enrichment-plot').innerHTML = '';
+            
+            const significantProteins = results.proteins.filter(p => p.significant);
+            if (significantProteins.length < 5) {
+                const goPlotDiv = document.getElementById('go-enrichment-plot');
+                goPlotDiv.innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i> 
+                        At least 5 significant proteins are required for meaningful enrichment analysis.
+                        Only ${significantProteins.length} significant proteins found.
+                    </div>
+                `;
+                
+                const pathwayPlotDiv = document.getElementById('pathway-enrichment-plot');
+                pathwayPlotDiv.innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i> 
+                        At least 5 significant proteins are required for meaningful enrichment analysis.
+                        Only ${significantProteins.length} significant proteins found.
+                    </div>
+                `;
+                return;
+            }
+            
+            document.getElementById('go-enrichment-plot').innerHTML = `
+                <div class="text-center p-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Generating GO enrichment analysis...</p>
+                </div>
+            `;
+            
+            document.getElementById('pathway-enrichment-plot').innerHTML = `
+                <div class="text-center p-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Generating pathway enrichment analysis...</p>
+                </div>
+            `;
+            
+            fetch('/get_go_enrichment', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    uuid: uuid,
+                    result_id: results.result_id
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success' && data.plot) {
+                    const plotData = JSON.parse(data.plot);
+                    if (plotData.layout.annotations && plotData.layout.annotations.length > 0) {
+                        document.getElementById('go-enrichment-plot').innerHTML = `
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle"></i> 
+                                ${plotData.layout.annotations[0].text}
+                            </div>
+                        `;
+                    } else {
+                        plotData.layout.autosize = true;
+                        plotData.layout.width = document.getElementById('go-enrichment-plot').offsetWidth;
+                        
+                        Plotly.newPlot('go-enrichment-plot', plotData).then(() => {
+                            setTimeout(() => {
+                                Plotly.relayout('go-enrichment-plot', {
+                                    autosize: true,
+                                    width: document.getElementById('go-enrichment-plot').offsetWidth
+                                });
+                            }, 100);
+                        });
+                    }
+                } else {
+                    document.getElementById('go-enrichment-plot').innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle"></i> 
+                            Error generating GO enrichment: ${data.message || 'Unknown error'}
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching GO enrichment:', error);
+                document.getElementById('go-enrichment-plot').innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-circle"></i> 
+                        Error fetching GO enrichment: ${error.message || 'Unknown error'}
+                    </div>
+                `;
+            });
+            
+            fetch('/get_pathway_enrichment', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    uuid: uuid,
+                    result_id: results.result_id
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success' && data.plot) {
+                    const plotData = JSON.parse(data.plot);
+                    
+                    if (plotData.layout.annotations && plotData.layout.annotations.length > 0) {
+                        document.getElementById('pathway-enrichment-plot').innerHTML = `
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle"></i> 
+                                ${plotData.layout.annotations[0].text}
+                            </div>
+                        `;
+                    } else {
+                        plotData.layout.autosize = true;
+                        plotData.layout.width = document.getElementById('pathway-enrichment-plot').offsetWidth;
+                        
+                        Plotly.newPlot('pathway-enrichment-plot', plotData).then(() => {
+                            setTimeout(() => {
+                                Plotly.relayout('pathway-enrichment-plot', {
+                                    autosize: true,
+                                    width: document.getElementById('pathway-enrichment-plot').offsetWidth
+                                });
+                            }, 100);
+                        });
+                    }
+                } else {
+                    document.getElementById('pathway-enrichment-plot').innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle"></i> 
+                            Error generating pathway enrichment: ${data.message || 'Unknown error'}
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching pathway enrichment:', error);
+                document.getElementById('pathway-enrichment-plot').innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-circle"></i> 
+                        Error fetching pathway enrichment: ${error.message || 'Unknown error'}
+                    </div>
+                `;
+            });
+        }
+
+        function resizePlot(plotId) {
+            const plot = document.getElementById(plotId);
+            if (plot && plot.layout) {
+                Plotly.relayout(plotId, {
+                    'xaxis.autorange': true,
+                    'yaxis.autorange': true
+                });
+            }
+        }
+        function resizeAllPlots() {
+            const plotIds = [
+                'volcano-plot', 
+                'protein-expression-plot', 
+                'heatmap-plot', 
+                'cluster-plot', 
+                'go-enrichment-plot', 
+                'pathway-enrichment-plot'
+            ];
+            
+            plotIds.forEach(id => {
+                const container = document.getElementById(id);
+                if (!container || !container._fullLayout) return;
+
+                Plotly.relayout(id, {
+                'width': container.offsetWidth,
+                'height': container.offsetHeight
+                });
+            });
+        }
+
+        function setupTabListeners() {
+            const enrichmentTab = document.getElementById('enrichment-tab');
+            if (enrichmentTab) {
+                enrichmentTab.addEventListener('shown.bs.tab', function() {
+                    if (analysisResults) {
+                        updateEnrichmentPlots(analysisResults);
+                    }
+                });
+            }
+        }
+
+        window.addEventListener('resize', debounce(resizeAllPlots, 250));
+
+        function debounce(func, wait) {
+            let timeout;
+            return function() {
+                const context = this;
+                const args = arguments;
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(context, args), wait);
+            };
+        }
+
+        function downloadPdfReport() {
+            if (!analysisResults || !analysisResults.result_id) {
+                alert('Please run analysis first');
+                return;
+            }
+            
+            showLoading();
+            
+            fetch('/pdf_report1', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    uuid: uuid,
+                    result_id: analysisResults.result_id
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.blob();
+            })
+            .then(blob => {
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                const targetCluster = analysisResults.target_cluster;
+                const controlCluster = analysisResults.control_cluster === 'all' ? 'all_others' : analysisResults.control_cluster;
+                const filename = `diff_analysis_cluster${targetCluster}_vs_${controlCluster}.pdf`;
+                
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+                hideLoading();
+            })
+            .catch(error => {
+                console.error('Error downloading PDF report:', error);
+                alert('Error generating PDF report. Please try again.');
+                hideLoading();
+            });
+        }
+
+        
+        function showLoading() {
+            document.getElementById('loading-overlay').style.display = 'flex';
+        }
+
+        function hideLoading() {
+            document.getElementById('loading-overlay').style.display = 'none';
+        }
+
+        // navTracker
+        document.addEventListener("DOMContentLoaded", function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navTracker = document.getElementById('navTracker');
+            const updateTrackerPosition = (link) => {
+                const position = link.parentElement.getBoundingClientRect();
+                navTracker.style.width = `${position.width}px`;
+                navTracker.style.left = `${position.left}px`;
+                navTracker.style.opacity = 1;
+            };
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    updateTrackerPosition(link);
+                });
+                link.addEventListener('mouseover', () => {
+                    updateTrackerPosition(link);
+                });
+                link.addEventListener('mouseout', () => {
+                    navTracker.style.opacity = 0; 
+                });
+            });
+
+            updateTrackerPosition(navLinks[0]);
+        });
+
+        function ClusterAnalysis() {
+            if (uuid) {
+                    window.location.href = `/result?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+        function ChooseToAnalysis() {
+            if (uuid) {
+                    window.location.href = `/application?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+        function ChooseToType() {
+            if (uuid) {
+                    window.location.href = `/type?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+        function ChooseToDiff() {
+            if (uuid) {
+                    window.location.href = `/application1?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+        function ChooseToTrace() {
+            if (uuid) {
+                    window.location.href = `/application2?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+    </script>
+</body>
+</html>

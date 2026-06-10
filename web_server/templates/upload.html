@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CellScope - Analysis</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3b8680; 
+            --secondary-color: #cff09e; 
+            --hover-color: #a8dba8; 
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, #3b8680, #79bd9a, #b8d940) !important;
+            padding: 1rem 2rem;
+            height: 90px; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .navbar-nav {
+            justify-content: flex-end; 
+            margin-right: 3rem;
+            width: 100%; 
+        }
+
+        .navbar-brand {
+            color:white !important;
+            font-weight: bold; 
+            font-size: 5rem; 
+            transition: color 0.3s ease; 
+            margin-left: 10px;
+        }
+        @font-face {
+        font-family: 'Moghul';
+        src:url('/static/fonts/Moghul.ttf')format('truetype');
+        }
+
+        #title {
+        font-family: 'Moghul'; 
+        font-size: 40px;
+        color: #00ffcc;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5); 
+        letter-spacing: 4px;
+        }
+
+        @-webkit-keyframes maskedAnimation {
+            0% {
+            background-position: 0 0;
+            }
+            100% {
+                background-position: -100% 0;
+            }
+        }
+
+        @keyframes maskedAnimation {
+            0% {
+            background-position: 0 0;
+            }
+            100% {
+                background-position: -100% 0;
+            }
+        }
+        
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            transition: transform 0.3s, color 0.3s;
+            color: white !important; 
+            font-size: 1.1rem; 
+            margin-top: 0.8rem !important; 
+        }
+
+        .nav-item {
+            padding: 0 2px;
+        }
+
+        .nav-link:hover {
+            background-color: rgb(253, 253, 250); 
+            color: var(--hover-color) !important; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            border-radius: 18px;
+        }
+
+        .nav-link.active {
+            background-color:rgb(253, 253, 250);
+            color: var(--hover-color) !important; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            border-radius: 18px;
+        }
+
+        .nav-tracker {
+            position: absolute;
+            bottom: 0;
+            height: 3px;
+            background-color: var(--hover-color);
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .analysis-container {
+            max-width: 76%;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+            margin-left: 22%;
+        }
+
+        .step-title {
+            margin-top: 2rem; 
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+            overflow: hidden;
+        }
+
+        .step-header {
+            background: linear-gradient(to right, #3b8680, #79bd9a, #b8d940) !important;
+            color: white;
+            padding: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .step-content {
+            padding: 2rem;
+        }
+
+        .tab-button {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .tab-button.active {
+            background: linear-gradient(to right,  #79bd9a, #b8d940) !important;
+            color: white;
+        }
+
+        .custom-file-upload {
+            border: 2px dashed #ddd;
+            border-radius: 6px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .custom-file-upload:hover {
+            border-color: var(--primary-color);
+            background-color: #fff8f6;
+        }
+
+        .file-upload-container {
+        width: 100%;
+        margin-bottom: 20px;
+        }
+
+        .custom-file-upload {
+        border: 2px dashed #ddd;
+        border-radius: 4px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        }
+
+        .custom-file-upload i {
+        font-size: 48px;
+        color: #f55423;
+        margin-bottom: 10px;
+        }
+
+        .custom-file-upload:hover {
+        border-color: #f55423;
+        background-color: rgba(255, 87, 34, 0.05);
+        }
+
+        .progress {
+        height: 20px;
+        background-color: #f5f5f5;
+        border-radius: 4px;
+        overflow: hidden;
+        }
+
+        #resertBtn {
+        padding: 6px 12px;
+        transition: all 0.3s ease;
+        }
+
+        .preview-area {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 1rem;
+            min-height: 200px;
+            max-height: 300px; 
+            overflow-y: auto; 
+        }
+
+        .method-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .method-option {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .method-option:hover {
+            border-color: var(--primary-color);
+            background-color: #fff8f6;
+        }
+
+        .method-option.selected {
+            border-color: var(--primary-color);
+            background-color: #fff8f6;
+        }
+
+        .hand-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .hand-option {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .hand-option:hover {
+            border-color: var(--primary-color);
+            background-color: #fff8f6;
+        }
+
+        .hand-option.selected {
+            border-color: var(--primary-color);
+            background-color: #fff8f6;
+        }
+
+        .parameter-group {
+            margin-bottom: 3rem;
+        }
+
+        .parameter-label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+
+        .status-indicator.warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            margin-bottom: 2rem;
+
+        }
+
+        .status-indicator.success {
+            color: #fff;
+            background-color: #4caf50; 
+            padding: 10px;
+            border-radius: 4px;
+            display: none; 
+        }
+
+        .status-indicator.error {
+            color: #fff;
+            background-color: #f44336; 
+            padding: 10px;
+            border-radius: 4px;
+            display: none; 
+        }
+
+        .btn-custom {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .btn-custom:hover {
+            background-color: #79bd9a;
+            color: white;
+            transform: translateY(-2px);
+        }
+		.email-input {
+            margin-bottom: 2rem;
+        }
+
+        .intro-paragraph {
+            text-indent: 2em; 
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .text{
+			font-weight: 600;
+		}
+        .error {
+            background-color: #f44336; 
+            align-items: center;
+            margin-top: 1rem;
+            border-radius: 4px;
+            color: #fff;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            align-items: center;
+            margin-top: 1rem;
+            border-radius: 4px;
+            color: #fff;
+            background-color: #4caf50; 
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .is-invalid {
+            border-color: #dc3545;
+            padding-right: calc(1.5em + 0.75rem);
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right calc(0.375em + 0.1875rem) center;
+            background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+        }
+        .button-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px; 
+        }
+        .mr-1 {
+            margin-right: 0.25rem; 
+        }
+
+        .page-wrapper {
+            display: flex;
+            min-height: calc(100vh - 90px);
+            margin-top: 90px;
+        }
+
+        .workflow-sidebar {
+            width: 20%;
+            background: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+            padding: 20px;
+            position: fixed;
+            height: calc(100vh - 90px);
+            overflow-y: auto;
+            top: 90px;
+        }
+
+        .workflow-steps {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .workflow-step {
+            position: relative;
+            padding: 20px 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .workflow-step:before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 24px;
+            width: 13px;
+            height: 13px;
+            background: #fff;
+            border: 2px solid #dee2e6;
+            border-radius: 50%;
+        }
+
+        .workflow-step.active {
+            border-left-color: var(--primary-color);
+            background-color: rgba(59, 134, 128, 0.1);
+        }
+
+        .workflow-step.active:before {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .workflow-step.completed:before {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .workflow-step-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .workflow-step-description {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+
+        /* Main content area */
+        .main-content {
+            flex: 1;
+            margin-left: 22%;
+            padding: 20px;
+        }
+
+        .workflow-content {
+            display: none;
+        }
+
+        .workflow-content.active {
+            display: block;
+        }
+
+        .workflow-step:hover {
+            background-color: rgba(59, 134, 128, 0.1);
+            color: var(--primary-color);
+            transform: translateX(3px);
+        }
+
+        .workflow-heading {
+            font-family: 'Namaku', sans-serif;
+            color: #547a76; 
+            font-size: 1.15rem;
+            font-weight: 400;
+            margin: 0 0 1.5rem 0;
+            padding-left: 12px;
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+
+        .workflow-heading::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #88c7b5;
+            font-size: 1.8rem;
+            line-height: 1;
+            top: -3px;
+        }
+
+        /* .num-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: #fff;
+            font-weight: bold;
+            font-size: 15px;
+            line-height: 1;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        } */
+
+        .num-tag {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #fff;
+            font-weight: 600;
+            font-size: 13px;     
+            padding: 1px 6px;    
+            border-radius: 5px;  
+            min-width: 20px;     
+            text-align: center;
+            line-height: 1.3;    
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+          <a class="navbar-brand" href="#" id="title"> CellScope 1.0</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/"><i class="fas fa-home"></i> Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="/upload"><i class="fas fa-chart-bar"></i> SCP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/spatial"><i class="fas fa-map-marked-alt"></i> SCPP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/dataset"><i class="fas fa-database"></i> Dataset</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/method"><i class="fas fa-question-circle"></i> Method</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+              </li>
+            </ul>
+            <div class="nav-tracker" id="navTracker"></div>
+          </div>
+        </div>
+    </nav>
+    
+    <div class="page-wrapper">
+        <aside class="workflow-sidebar">
+            <h5 class="workflow-heading">Workflow Steps</h5>
+            <ul class="workflow-steps">
+                <li class="workflow-step active" data-step="embeddings">
+                    <div class="workflow-step-title">
+                        <!-- <i class="fas fa-file-upload mr-2"></i> -->
+                        <span class="num-tag mr-2">1</span>
+                         Generate Embeddings
+                    </div>
+                    <div class="workflow-step-description">
+                        Upload data and select processing method
+                    </div>
+                </li>
+                
+            </ul>
+        </aside>
+
+        <div class="analysis-container">
+            <img src="{{ url_for('static', filename='workflow_image/upload_html.png') }}"  style="width:80%;height:auto;margin-left: 8%;">
+            
+
+            <div class="step-card">
+                <div class="step-header">
+                    Upload your SCP data and choose method
+                </div>
+                <div class="step-content">
+                    <div class="input-tabs mb-4">
+                        <button class="tab-button active" onclick="switchTab('file')"> Upload File</button>
+                        <button class="tab-button" onclick="switchTab('text')">Input Text</button>
+                    </div>
+
+                    <div id="file-upload-section">
+                        <h4 class="mb-3 step-title">
+                            <i class="fas fa-file-alt mr-2"></i>
+                            Step 1: Upload your SCP data
+                        </h4>                    
+                        <p class="intro-paragraph">Dataset format: the first column named ‘Protein’ represents the protein name, while the second column, ‘Peptide’, represents the corresponding constituent peptide sequence. The names of the remaining columns are unlimited, however, preferably please provide numbers of NA if the value is missing.
+                            </p>
+                        <input type="file" id="fileInput" accept=".csv" style="display: none;" >
+                        <div class="custom-file-upload" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-cloud-upload-alt fs-1 mb-3"></i>
+                            <p>Click or drag file to this area to upload</p>
+                        </div>
+
+                        <div class="validation-progress progress progress mt-3" style="display: none;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                role="progressbar" 
+                                style="width: 0%; background-color: #ff5722;"
+                                aria-valuenow="0" 
+                                aria-valuemin="0" 
+                                aria-valuemax="100">0%</div>
+                        </div>
+                        <div class="status-indicator warning" id="status-indicator">
+                            <i class="fas fa-exclamation-triangle"></i> Tip：You must upload a file <=100MB!
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-md-6"> 
+                                <h6>Preview your input:</h6>
+                                <div class="preview-area" id="preview-content">
+                                    No file selected
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Don't know the file format?</h6>
+                                <a href="/download_example" class="btn btn-outline-primary">
+                                    <i class="fas fa-download"></i> Download Example!
+                                </a>
+                            </div>                       
+                        </div>
+                    </div>           
+
+                    <div id="text-input-section" style="display: none;">
+                            <h4 class="mb-3 step-title">
+                                <i class="fas fa-keyboard mr-2"></i>
+                                Step 1: Input your SCP data
+                            </h4>
+                            <p class="intro-paragraph">Enter your SCP data in the below example format, separated by ‘,‘.  Except for the first line, each line represents an entry of SCP data. After you have entered your data, please click "check data format" for validation before proceeding to the next step.</p>
+                            <div class="button-container">
+                                <button class="btn btn-outline-primary mr-1" id="resertBtn"><i class="fas fa-undo">Resert</i> </button>
+                                <button class="btn btn-outline-primary" id="check-format"><i class="fas fa-check-circle">Check Data Format</i></button>
+                            </div>
+                        <textarea class="form-control" id="textInput" rows="10" placeholder="Enter your data here..."></textarea>
+                        <div class="status-indicator warning" id="message">
+                        <i class="fas fa-exclamation-triangle"></i> Tip： You can not input text over 1000 characters!
+                        </div>
+                        <div class="mt-3">
+                            <h6>Example Data:</h6>
+                            <pre class="preview-area" id="example-data">protein,peptide,cell1,cell2,cell3
+    P26447,LLVVTDPR_2,0.8,0.2,0.1
+    Q00610,RNKSELK_3,0.1,NA,0.3
+    P23268,LNGLYPFR_2,NA,0.4,0.8</pre>
+                        </div>
+                    </div>
+
+                    <div id="file-upload-section" class="mb-4">
+                        <h4 class="mb-3 step-title">
+                            <i class="fas fa-cogs mr-2"></i> 
+                            Step 2：Choosing the processing method
+                        </h4>
+                    </div>
+                    <h5 class="mb-3 step-title">
+                        <i class="fas fa-chevron-right mr-2" style="font-size: 0.8em; color: #3b8686;"></i>
+                        Step 2.1: Missing value imputation
+                    </h5>
+                    <p class="intro-paragraph">To ensure the input data meets the requirement of subsequent analysis methods, we provide a data imputation approach where missing values 'NA' are replaced with '0'."</p>
+                    <div class="hand-selector"> 
+                        <div class=" hand-option selected" onclick="selectHand(this)">
+                            <h6>Fill Missing Values with Zero</h6>
+                        </div>
+                        <!-- <div class="hand-option selected" onclick="selectHand(this)">       
+                            <h6>Use SCPROTEIN Stage 1 for Processing</h6>
+                        </div> -->
+                    </div>
+
+                    <!-- <h5 class="mb-3 step-title">
+                        <i class="fas fa-chevron-right mr-2" style="font-size: 0.8em; color: #3b8686;"></i>
+                        Step 2.2: Embedding generation
+                    </h5>
+                    <p class="intro-paragraph">The processed data in Step 2.1 will be used to generate the embedding using one of the following methods.</p>
+                    <div class="method-selector"> 
+                        <div class=" method-option selected" onclick="selectMethod(this)">
+                            <h6>SCPROTEIN</h6>
+                        </div>
+                        <div class=" method-option" onclick="selectMethod(this)">
+                            <h6>MAGIC</h6>
+                        </div>
+                        <div class=" method-option" onclick="selectMethod(this)">
+                            <h6>KNN-combat</h6>
+                        </div>
+                        <div class=" method-option" onclick="selectMethod(this)">
+                            <h6>BBKNN</h6>
+                        </div>
+                        <div class=" method-option" onclick="selectMethod(this)">
+                            <h6>Harmony</h6>
+                        </div>
+                        <div class=" method-option" onclick="selectMethod(this)">
+                            <h6>AutoClass</h6>
+                        </div>
+                        <div class=" method-option" onclick="selectMethod(this)">
+                            <h6>Scanorama</h6>
+                        </div>
+                    </div> -->
+                    <h5 class="mb-3 step-title">
+                        <i class="fas fa-chevron-right mr-2" style="font-size: 0.8em; color: #3b8686;"></i>
+                        Step 2.2: Embedding generation
+                    </h5>
+                    <p class="intro-paragraph">The processed data in Step 2.1 will be used to generate the embedding using one of the following methods.</p>
+                    <div class="method-selector"> 
+                        <div class="method-option selected" onclick="selectMethod(this)" data-time="15-20" data-method="scprotein">
+                            <h6>SCPROTEIN</h6>
+                        </div>
+                        <div class="method-option" onclick="selectMethod(this)" data-time="3-5" data-method="other">
+                            <h6>MAGIC</h6>
+                        </div>
+                        <div class="method-option" onclick="selectMethod(this)" data-time="3-5" data-method="other">
+                            <h6>KNN-combat</h6>
+                        </div>
+                        <div class="method-option" onclick="selectMethod(this)" data-time="3-5" data-method="other">
+                            <h6>BBKNN</h6>
+                        </div>
+                        <div class="method-option" onclick="selectMethod(this)" data-time="3-5" data-method="other">
+                            <h6>Harmony</h6>
+                        </div>
+                        <div class="method-option" onclick="selectMethod(this)" data-time="3-5" data-method="other">
+                            <h6>AutoClass</h6>
+                        </div>
+                        <div class="method-option" onclick="selectMethod(this)" data-time="3-5" data-method="other">
+                            <h6>Scanorama</h6>
+                        </div>
+                    </div>
+                    <div class="time-estimate" id="timeEstimate" style="margin-top: -1.5rem; margin-bottom: 2rem; padding: 0.75rem; background-color: #f0f8ff; border-radius: 4px;">
+                        <i class="fas fa-clock" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
+                        <span style="color: #555; font-size: 0.95rem;">The method involves 500 epochs of training, which will take approximately <strong>15-20 minutes</strong> using the example dataset.</span>
+                    </div>
+                    <!-- <div class="parameter-section step3-section">
+                        <div id="file-upload-section" class="mb-4">
+                            <h4 class="mb-3 step-title">
+                                <i class="fas fa-sliders-h mr-2"></i> 
+                                Step 3：Set parameters
+                            </h4>
+                            <p class="intro-paragraph">This is only for using scPROTEIN Stage 1 to impute missing data. If you select ‘Fill Missing Values with Zero’, you can ignore this step.</p>
+                        </div>
+                        <div class="parameter-group">
+                            <label class="parameter-label">Number of Epochs</label>
+                            <div class="slider-container">
+                                <input type="range" class="slider-input form-range" min="1" max="500" value="90" 
+                                    oninput="updateNumberInput(this, 'epochNumber')">
+                                <input type="number" class="number-input form-control" id="epochNumber" value="90" 
+                                    min="1" max="500" oninput="updateSlider(this)">
+                            </div>
+                        </div>
+
+                        <div class="parameter-group">
+                            <label class="parameter-label">Learning Rate</label>
+                            
+                            <div class="slider-container">
+                                <input type="range" class="slider-input form-range" min="0.0001" max="0.01" step="0.0001" value="0.001" 
+                                    oninput="updateNumberInput(this, 'learningRate')">
+                                <input type="number" class="number-input form-control" id="learningRate" value="0.001" 
+                                    min="0.0001" max="0.01" step="0.0001" oninput="updateSlider(this)">
+                            </div>
+                        </div>
+
+                        <div class="parameter-group">
+                            <label class="parameter-label">Batch Size</label>
+                            <div class="slider-container">
+                                <input type="range" class="slider-input form-range" min="8" max="512" step="8" value="256" 
+                                    oninput="updateNumberInput(this, 'batchSize')">
+                                <input type="number" class="number-input form-control" id="batchSize" value="256" 
+                                    min="8" max="512" step="8" oninput="updateSlider(this)">
+                            </div>
+                        </div>
+                    </div> -->
+                    <div class="email-input step4-section">
+                        <div id="file-upload-section" class="mb-4">
+                            <h4 class="mb-3 step-title">
+                                <i class="fas fa-envelope mr-2"></i> 
+                                Step 3: Enter Your Email (Optional)
+                            </h4>
+                            <p class="text-muted">Leave your email if you want to receive processing results via email</p>
+                        </div>
+                        <input type="email" class="form-control" id="userEmail" placeholder="Your email address (optional)" oninput="validateEmail()">
+                        <div class="invalid-feedback" id="emailFeedback">
+                            Please enter a valid email.
+                        </div>
+                    </div>
+
+                        
+                    <button onclick="startGenerate()" class="btn btn-primary w-100 mt-4">Generate Embeddings</button>
+                </div>
+            </div> 
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.4/axios.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let uploadFileName = '';
+        document.getElementById('fileInput').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                uploadFileName = file.name;
+            }
+        });
+
+        function switchTab(tab) {
+            const fileSection = document.getElementById('file-upload-section');
+            const textSection = document.getElementById('text-input-section');
+            const tabs = document.querySelectorAll('.tab-button');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            if (tab === 'file') {
+                fileSection.style.display = 'block';
+                textSection.style.display = 'none';
+                tabs[0].classList.add('active');
+            } else {
+                fileSection.style.display = 'none';
+                textSection.style.display = 'block';
+                tabs[1].classList.add('active');
+            }
+        }
+
+        function selectHand(option) {
+            const options = document.querySelectorAll('.hand-option');
+            options.forEach(o => o.classList.remove('selected'));
+            option.classList.add('selected');
+        }
+        // function selectMethod(option) {
+        //     const options = document.querySelectorAll('.method-option');
+        //     options.forEach(o => o.classList.remove('selected'));
+        //     option.classList.add('selected');
+        // }、
+        function selectMethod(option) {
+            const options = document.querySelectorAll('.method-option');
+            options.forEach(o => o.classList.remove('selected'));
+            option.classList.add('selected');
+            
+            // Update time estimate
+            const timeEstimate = document.getElementById('timeEstimate');
+            const estimatedTime = option.getAttribute('data-time');
+            const methodType = option.getAttribute('data-method');
+            
+            if (timeEstimate && estimatedTime) {
+                if (methodType === 'scprotein') {
+                    // SCPROTEIN 方法的特殊说明
+                    timeEstimate.innerHTML = `
+                        <i class="fas fa-clock" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
+                        <span style="color: #555; font-size: 0.95rem;">The method involves 500 epochs of training, which will take approximately <strong>${estimatedTime} minutes </strong> using the example dataset.</span>
+                    `;
+                } else {
+                    // 其他方法的通用说明
+                    timeEstimate.innerHTML = `
+                        <i class="fas fa-clock" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
+                        <span style="color: #555; font-size: 0.95rem;">Depending on the method chosen, the embedding generation will take <strong>${estimatedTime} minutes</strong> using the example dataset.</span>
+                    `;
+                }
+            }
+        }
+        function updateNumberInput(slider, inputId) {
+            document.getElementById(inputId).value = slider.value;
+        }
+        function updateSlider(input) {
+            const slider = input.parentElement.querySelector('.slider-input');
+            slider.value = input.value;
+        }
+
+        document.getElementById('resertBtn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to clear all input data?')) {
+                document.getElementById('textInput').value = ''; 
+                document.getElementById('message').style.display = 'none'; 
+        }
+        });
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileInput = document.getElementById('fileInput');
+            const textInput = document.getElementById('textInput');
+            const progressBar = document.querySelector('.progress');
+            const progressBarInner = progressBar.querySelector('.progress-bar');
+            const validationProgress = document.querySelector('.validation-progress');
+            const validationProgressBar = validationProgress.querySelector('.progress-bar');
+            const statusIndicator = document.getElementById('status-indicator');
+            const previewContent = document.getElementById('preview-content');
+            const message = document.getElementById('message');
+            const checkFormatBtn = document.getElementById("check-format");
+            
+            function validateCSVFormat(content, isFile = true) {
+                return new Promise((resolve, reject) => {
+                    try {
+                        const lines = content.split('\n');
+                        const totalLines = lines.length;
+                        let processedLines = 0;
+
+                        if (totalLines < 2) {
+                            reject('File is empty or has no data rows');
+                            return;
+                        }
+
+                        const headers = lines[0].trim().split(',');
+                        if (headers.length < 2) {
+                            reject('CSV must have at least 2 columns');
+                            return;
+                        }
+                        // if (!headers[0].trim().toLowerCase().includes('protein') || 
+                        //     !headers[1].trim().toLowerCase().includes('peptide')) {
+                        //     reject('First two columns must contain "protein" and "peptide"');
+                        //     return;
+                        // }
+                        if (
+                            headers[0].trim() !== 'protein' ||
+                            headers[1].trim() !== 'peptide'
+                        ) {
+                            reject('First two columns must be exactly "protein" and "peptide" (lowercase)');
+                            return;
+                        }
+
+                        const chunkSize = 1000;
+                        let currentChunk = 0;
+
+                        function processChunk() {
+                            const start = currentChunk * chunkSize + 1;
+                            const end = Math.min(start + chunkSize, totalLines);
+                            
+                            for (let i = start; i < end; i++) {
+                                const line = lines[i].trim();
+                                if (!line) continue;
+                                
+                                const values = line.split(',');
+                                
+                                for (let j = 2; j < values.length; j++) {
+                                    const value = values[j].trim();
+                                    if (value === '' || value.toLowerCase() === 'na') continue;
+                                    if (isNaN(value)) {
+                                        reject(`Invalid numeric value found in row ${i + 1}, column ${j + 1}: "${value}"`);
+                                        return;
+                                    }
+                                }
+                                
+                                processedLines++;
+                                if (isFile) {
+                                    const progress = Math.round((processedLines / (totalLines - 1)) * 100);
+                                    validationProgressBar.style.width = `${progress}%`;
+                                    validationProgressBar.textContent = `Validating: ${progress}%`;
+                                }
+                            }
+
+                            if (end < totalLines) {
+                                currentChunk++;
+                                setTimeout(processChunk, 0);
+                            } else {
+                                const preview = lines.slice(0, 5).join('\n');
+                                previewContent.textContent = preview;
+                                resolve(content);
+                            }
+                        }
+
+                        if (isFile) {
+                            validationProgress.style.display = 'block';
+                        }
+                        processChunk();
+
+                    } catch (error) {
+                        reject('Error parsing CSV content: ' + error.message);
+                    }
+                });
+            }
+
+            fileInput.addEventListener('change', async function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                if (file.size > 100 * 1024 * 1024) {
+                    alert('File size exceeds 100MB limit');
+                    return;
+                }
+
+                resetUploadStatus();
+
+                try {
+                    const reader = new FileReader();
+                    reader.onload = async function(event) {
+                        try {
+                            await handleFileValidation(event.target.result);
+                            if (statusIndicator.classList.contains('error')) {
+                                return;
+                            }
+                            console.log("File validation successful, starting upload..."); 
+                            await uploadFile(file);
+                        } catch (error) {
+                            handleValidationError(error);
+                            return;
+                        }
+                    };
+                    reader.readAsText(file);
+                } catch (error) {
+                    handleValidationError(error);
+                }
+            });
+
+            checkFormatBtn.addEventListener("click", async () => {
+                const inputData = textInput.value.trim();
+                
+                if (!inputData) {
+                    message.textContent = "Error: No data provided!";
+                    message.className = "error";
+                    return;
+                }
+                if (inputData.split('\n').length > 100) {
+                    message.textContent = "Error: Input data exceeds 100 lines!";
+                    message.className = "error";
+                    return;
+                }
+
+                try {
+                    await validateCSVFormat(inputData, false);
+                    
+                    const blob = new Blob([inputData], { type: "text/csv;charset=utf-8;" });
+                    const file = new File([blob], 'input_data.csv', { type: 'text/csv' });
+                    
+                    await uploadFile(file);
+                    
+                } catch (error) {
+                    message.textContent = "Error: " + error;
+                    message.className = "error";
+                }
+                
+            });
+
+            async function uploadFile(file) {
+                const formData = new FormData();
+                formData.append('file', file);
+
+                progressBar.style.display = 'block';
+                
+                const xhr = new XMLHttpRequest();
+                xhr.open('POST', '/file', true);
+
+                xhr.upload.onprogress = function(event) {
+                    if (event.lengthComputable) {
+                        const progress = Math.round((event.loaded / event.total) * 100);
+                        progressBarInner.style.width = `${progress}%`;
+                        progressBarInner.textContent = `${progress}%`;
+                    }
+                };
+
+                xhr.onreadystatechange = function() {
+                    if (xhr.readyState === 4) {
+                        handleUploadResponse(xhr);
+                    }
+                };
+
+                console.log("Sending file to server"); 
+                xhr.send(formData);
+            }
+
+            function resetUploadStatus() {
+                progressBar.style.display = 'none';
+                progressBarInner.style.width = '0%';
+                progressBarInner.textContent = '0%';
+                validationProgress.style.display = 'none';
+                validationProgressBar.style.width = '0%';
+                validationProgressBar.textContent = 'Validating: 0%';
+                statusIndicator.style.display = 'block';
+                statusIndicator.className = 'status-indicator warning';
+                statusIndicator.textContent = 'Validating file format...';
+            }
+
+            async function handleFileValidation(content) {
+                try {
+                    await validateCSVFormat(content);
+                    statusIndicator.className = 'status-indicator success';
+                    statusIndicator.textContent = 'File format valid, starting upload...';
+                    progressBar.style.display = 'block';
+                } catch (error) {
+                    console.error("Validation error:", error); 
+                    handleValidationError(error);
+                }
+            }
+
+            function handleValidationError(error) {
+                validationProgress.style.display = 'none';
+                statusIndicator.className = 'status-indicator error';
+                statusIndicator.textContent = 'Validation failed: ' + error;
+                previewContent.textContent = 'No valid file selected';
+                message.textContent = "Validation failed: " + error;
+                message.className = "error"; 
+            }
+
+            function handleUploadResponse(xhr) {
+                if (xhr.status === 200) {
+                    try {
+                        const response = JSON.parse(xhr.responseText);
+                        console.log("Server response:", response);
+                        if (response.fileName) {
+                            uploadFileName = response.fileName;  
+                            statusIndicator.className = 'status-indicator success';
+                            statusIndicator.textContent = `Upload completed successfully! File: ${response.fileName}`;
+                            message.textContent = `Upload completed successfully! File: ${response.fileName}`;
+                            message.className = "success"; 
+                        } else {
+                            throw new Error('missing fileName in response');
+                        }
+                    } catch (error) {
+                        statusIndicator.className = 'status-indicator error';
+                        statusIndicator.textContent = `Upload failed: ${error.message}`;
+                        message.textContent = "Upload failed: " + error.message;
+                        message.className = "error"; 
+                    }
+                } else {
+                    statusIndicator.className = 'status-indicator error';
+                    statusIndicator.textContent = `Upload failed: ${xhr.statusText}`;
+                    message.textContent = `Upload failed: ${xhr.statusText}`; 
+                    message.className = "error"; 
+                }
+            }
+        })
+
+        const dropZone = document.querySelector('.custom-file-upload');
+        
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.style.borderColor = '#ff5722';
+        });
+
+        dropZone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            dropZone.style.borderColor = '#ddd';
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.style.borderColor = '#ddd';
+            
+            const files = e.dataTransfer.files;
+            if (files.length) {
+                fileInput.files = files;
+                fileInput.dispatchEvent(new Event('change'));
+            }
+        });
+
+        function startGenerate() {
+            const method = document.querySelector('.method-option.selected').textContent.replaceAll('\n','').trim();
+            const hand = document.querySelector('.hand-option.selected').textContent.replaceAll('\n','').trim();
+            // const epochNumber = document.getElementById('epochNumber').value;
+            // const learningRate = document.getElementById('learningRate').value;
+            // const batchSize = document.getElementById('batchSize').value;
+            const epochNumber = '90';
+            const learningRate = '0.001';
+            const batchSize = '256';
+            const userEmail = document.getElementById('userEmail').value;
+            if(!uploadFileName){
+                alert('Please upload a file or input your data first！');
+                return;
+            }
+            // if (!method || !hand || !epochNumber || !learningRate || !batchSize ) {
+            //     alert('Please fill in all the required fields.');
+            //     return;
+            // }
+            if (!method || !hand) {
+                alert('Please select processing method and imputation method.');
+                return;
+            }
+
+            if (userEmail && !validateEmailFormat(userEmail)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+
+            if (uploadFileName) {
+                const statusIndicator = document.querySelector('.status-indicator');
+                statusIndicator.classList.remove('success', 'error');
+                statusIndicator.textContent = 'Generating embeddings...';
+                statusIndicator.style.display = 'block'; 
+
+                axios.post('/generate', {
+                    method,
+                    hand,
+                    epochNumber,
+                    learningRate,
+                    batchSize,
+                    userEmail: userEmail || '', // 如果没有邮箱则传空字符串
+                    fileName: uploadFileName
+                }).then(res => {
+                    if (res.status === 200) {
+                        statusIndicator.classList.add('success');
+                        statusIndicator.textContent = 'Embeddings generated successfully!';
+                        console.log('Embeddings generated:', res.data);
+                        // alert('Embeddings generated successfully,wait for result send to your email.');
+
+                        // 根据是否有邮箱显示不同的提示
+                        if (userEmail) {
+                            alert('Embeddings start generate ! results will be sent to your email.');
+                        } else {
+                            alert('Embeddings start generate ! You can view results on the next page.');
+                        }
+                        const uuid = res.data.uuid;
+                        window.location.href = `/result?uuid=${uuid}`;
+                    } else {
+                        statusIndicator.classList.add('error');
+                        statusIndicator.textContent = 'Failed to generate embeddings!';
+                    }
+                }).catch(err => {
+                    statusIndicator.classList.add('error');
+                    statusIndicator.textContent = 'Failed to generate embeddings!';
+                    console.error('Failed to generate embeddings:', err);
+                });
+            } else {
+                const statusIndicator = document.querySelector('.status-indicator');
+                statusIndicator.classList.add('error');
+                statusIndicator.textContent = 'Please input data or upload a file!';
+                statusIndicator.style.display = 'block'; 
+            }
+  
+        }
+        // 新增邮箱格式验证函数
+        function validateEmailFormat(email) {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailPattern.test(email);
+        }
+        function validateEmail() {
+            const emailInput = document.getElementById('userEmail');
+            const emailFeedback = document.getElementById('emailFeedback');
+            const email = emailInput.value.trim();
+            
+            // 如果邮箱为空，不显示错误
+            if (email === '') {
+                emailInput.classList.remove('is-invalid');
+                emailFeedback.style.display = 'none';
+                return;
+            }
+            
+            // 如果有邮箱内容，验证格式
+            if (validateEmailFormat(email)) {
+                emailInput.classList.remove('is-invalid');
+                emailFeedback.style.display = 'none';
+            } else {
+                emailInput.classList.add('is-invalid');
+                emailFeedback.style.display = 'block';
+            }
+        }
+        //nav tracker
+        document.addEventListener("DOMContentLoaded", function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navTracker = document.getElementById('navTracker');
+            const updateTrackerPosition = (link) => {
+                const position = link.parentElement.getBoundingClientRect();
+                navTracker.style.width = `${position.width}px`;
+                navTracker.style.left = `${position.left}px`;
+                navTracker.style.opacity = 1;
+            };
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    updateTrackerPosition(link);
+                });
+                link.addEventListener('mouseover', () => {
+                    updateTrackerPosition(link);
+                });
+                link.addEventListener('mouseout', () => {
+                    navTracker.style.opacity = 0; 
+                });
+            });
+
+            updateTrackerPosition(navLinks[0]);
+        });
+    </script>
+</body>
+</html>

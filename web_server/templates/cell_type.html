@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CellScope - Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3b8680; 
+            --secondary-color: #cff09e; 
+            --hover-color: #a8dba8; 
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, #3b8680, #79bd9a, #b8d940) !important;
+            padding: 1rem 2rem; 
+            height: 90px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .navbar-nav {
+            justify-content: flex-end;
+            margin-right: 3rem;
+            width: 100%;
+        }
+
+        .navbar-brand {
+            color:white !important;
+            font-weight: bold; 
+            font-size: 5rem; 
+            transition: color 0.3s ease; 
+            margin-left: 10px;
+        }
+        @font-face {
+        font-family: 'Moghul';
+        src:url('/static/fonts/Moghul.ttf')format('truetype');
+        }
+
+        #title {
+        font-family: 'Moghul'; 
+        font-size: 40px;
+        color: #00ffcc;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5); 
+		letter-spacing: 4px;
+        }    
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            transition: transform 0.3s, color 0.3s;
+            color: white !important; 
+            font-size: 1.23rem; 
+            margin-top: 0.8rem !important; 
+        }
+
+        .nav-item {
+            padding: 0 2px; 
+        }
+
+        .nav-link:hover {
+            background-color: rgb(253, 253, 250); 
+            color: var(--hover-color) !important; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            border-radius: 18px;
+        }
+
+        .nav-link.active {
+            background-color:rgb(253, 253, 250);
+            color: var(--hover-color) !important; 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            border-radius: 18px;
+        }
+
+        .nav-tracker {
+            position: absolute;
+            bottom: 0;
+            height: 3px;
+            background-color: var(--hover-color);
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .waiting-container{
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          height: 70vh;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .page-wrapper {
+            display: flex;
+            min-height: calc(100vh - 90px);
+            margin-top: 90px;
+        }
+
+        .workflow-sidebar {
+            width: 20%;
+            background: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+            padding: 20px;
+            position: fixed;
+            height: calc(100vh - 90px);
+            overflow-y: auto;
+            top: 90px;
+        }
+
+        .workflow-steps {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .workflow-step {
+            position: relative;
+            padding: 20px 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .workflow-step:hover {
+            background-color: rgba(59, 134, 128, 0.1);
+            color: var(--primary-color);
+            transform: translateX(3px);
+        }
+
+        .workflow-step:before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 24px;
+            width: 13px;
+            height: 13px;
+            background: #fff;
+            border: 2px solid #dee2e6;
+            border-radius: 50%;
+        }
+
+        .workflow-step.active {
+            border-left-color: var(--primary-color);
+            background-color: rgba(59, 134, 128, 0.1);
+        }
+
+        .workflow-step.active:before {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .workflow-step.completed:before {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .workflow-step-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .workflow-step-description {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+
+        .workflow-content {
+            display: none;
+        }
+
+        .workflow-content.active {
+            display: block;
+        }
+
+        .main-content {
+            max-width: 76%;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+            margin-left: 22%;
+        }
+
+        .intro-paragraph {
+            font-size: 1em;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .intro-paragraph ul {
+            margin-left: 20px;
+            padding-left: 10px;
+        }
+
+        .intro-paragraph strong {
+            font-weight: bold;
+            color: #333;
+        }
+        .intro-title {
+            text-indent: 2em;
+            font-size: 1.25rem;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        .analysis-header {
+            margin-bottom: 30px;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .analysis-title {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .analysis-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+		
+		.cluster-summary {
+			display: flex;
+			justify-content: space-between;
+			margin-bottom: 2rem;
+			flex-wrap: wrap;
+		}
+
+		.summary-card {
+			background: white;
+			border-radius: 10px;
+			padding: 1.5rem;
+			width: 23%;
+			box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+			text-align: center;
+			transition: all 0.3s ease;
+		}
+
+		.summary-card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+		}
+
+		.summary-icon {
+			font-size: 2rem;
+			color: var(--primary-color);
+			margin-bottom: 1rem;
+		}
+
+		.summary-value {
+			font-size: 2.2rem;
+			font-weight: bold;
+			color: #333;
+			margin-bottom: 0.5rem;
+		}
+
+		.summary-label {
+			font-size: 0.9rem;
+			color: #666;
+		}
+
+		/* Filter bar styles */
+		.cluster-filter {
+			display: flex;
+			margin-bottom: 2rem;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.filter-input {
+			flex: 1;
+			padding: 12px 16px;
+			border: 1px solid #ddd;
+			border-radius: 6px;
+			font-size: 1rem;
+		}
+
+		.filter-button, .export-button {
+			background-color: var(--primary-color);
+			color: white;
+			border: none;
+			border-radius: 6px;
+			padding: 12px 20px;
+			font-size: 1rem;
+			cursor: pointer;
+			transition: background-color 0.3s;
+		}
+
+		.filter-button:hover, .export-button:hover {
+			background-color: #2a6d68;
+		}
+
+		.export-button {
+			background-color: #4a9d94;
+		}
+
+		/* Loading indicator */
+		.loading-indicator {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			padding: 3rem 0;
+		}
+
+		.spinner {
+			width: 50px;
+			height: 50px;
+			border: 5px solid #f3f3f3;
+			border-top: 5px solid var(--primary-color);
+			border-radius: 50%;
+			animation: spin 1s linear infinite;
+			margin-bottom: 1rem;
+		}
+
+		@keyframes spin {
+			0% { transform: rotate(0deg); }
+			100% { transform: rotate(360deg); }
+		}
+
+		/* Empty state */
+		.empty-state {
+			text-align: center;
+			padding: 3rem 0;
+		}
+
+		.empty-icon {
+			font-size: 4rem;
+			color: #ddd;
+			margin-bottom: 1rem;
+		}
+
+		/* Cluster card styles */
+		.annotations-list {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+			gap: 20px;
+		}
+
+		.cluster-card {
+			background: white;
+			border-radius: 10px;
+			overflow: hidden;
+			box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+			transition: transform 0.3s, box-shadow 0.3s;
+		}
+
+		.cluster-card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+		}
+
+		.cluster-header {
+			background: linear-gradient(to right, #3b8680, #79bd9a);
+			padding: 15px;
+			color: white;
+			position: relative;
+		}
+
+		.cluster-id {
+			font-size: 1.4rem;
+			font-weight: bold;
+			margin: 0;
+		}
+
+		.cell-count {
+			font-size: 0.9rem;
+			opacity: 0.8;
+		}
+
+		.edit-type {
+			position: absolute;
+			top: 15px;
+			right: 15px;
+			background: rgba(255,255,255,0.2);
+			border: none;
+			color: white;
+			width: 30px;
+			height: 30px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			transition: background 0.3s;
+		}
+
+		.edit-type:hover {
+			background: rgba(255,255,255,0.4);
+		}
+
+		.cluster-content {
+			padding: 20px;
+		}
+
+		.cell-type-label {
+			background: var(--secondary-color);
+			color: #333;
+			display: inline-block;
+			padding: 5px 12px;
+			border-radius: 20px;
+			font-weight: 600;
+			margin-bottom: 15px;
+		}
+
+		.proteins-list {
+			margin-top: 15px;
+		}
+
+		.proteins-label {
+			font-weight: 600;
+			color: #555;
+			margin-bottom: 8px;
+		}
+
+		.protein-tag {
+			display: inline-block;
+			background: #f5f5f5;
+			padding: 4px 10px;
+			border-radius: 15px;
+			margin: 0 5px 5px 0;
+			font-size: 0.9rem;
+			color: #666;
+		}
+
+		.confidence-meter {
+			margin-top: 20px;
+		}
+
+		.confidence-label {
+			display: flex;
+			justify-content: space-between;
+			font-size: 0.85rem;
+			color: #777;
+			margin-bottom: 5px;
+		}
+
+		.confidence-bar {
+			height: 8px;
+			background: #eee;
+			border-radius: 4px;
+			overflow: hidden;
+		}
+
+		.confidence-fill {
+			height: 100%;
+			background: linear-gradient(to right, #cff09e, #79bd9a, #3b8680);
+		}
+
+		/* Modal styles */
+		.type-edit-overlay {
+			display: none;
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: rgba(0,0,0,0.5);
+			z-index: 1050;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.type-edit-modal {
+			background: white;
+			border-radius: 10px;
+			width: 90%;
+			max-width: 600px;
+			box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+			overflow: hidden;
+		}
+
+		.modal-header {
+			padding: 15px 20px;
+			background: var(--primary-color);
+			color: white;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.close-modal {
+			background: none;
+			border: none;
+			color: white;
+			font-size: 1.5rem;
+			cursor: pointer;
+		}
+
+		.modal-body {
+			padding: 20px;
+		}
+
+		.protein-suggestions {
+			background: #f9f9f9;
+			padding: 15px;
+			border-radius: 8px;
+			margin-top: 15px;
+		}
+
+		.suggested-cell-type {
+			background: white;
+			padding: 10px;
+			border-radius: 6px;
+			border-left: 4px solid var(--primary-color);
+			margin-top: 10px;
+		}
+
+        .workflow-heading {
+            font-family: 'Namaku', sans-serif;
+            color: #547a76; 
+            font-size: 1.15rem;
+            font-weight: 400;
+            margin: 0 0 1.5rem 0;
+            padding-left: 12px;
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+
+        .workflow-heading::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #88c7b5; 
+            font-size: 1.8rem;
+            line-height: 1;
+            top: -3px;
+        }
+
+		.num-tag {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #fff;
+            font-weight: 600;
+            font-size: 13px;     
+            padding: 1px 6px;    
+            border-radius: 5px;  
+            min-width: 20px;     
+            text-align: center;
+            line-height: 1.3;    
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+          <a class="navbar-brand" href="#" id="title"> CellScope 1.0</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/"><i class="fas fa-home"></i> Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="/upload"><i class="fas fa-chart-bar"></i> SCP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/spatial"><i class="fas fa-map-marked-alt"></i> SCPP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/dataset"><i class="fas fa-database"></i> Dataset</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/method"><i class="fas fa-question-circle"></i> Method</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+              </li>
+            </ul>
+            <div class="nav-tracker" id="navTracker"></div>
+          </div>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <aside class="workflow-sidebar">
+            <h5 class="workflow-heading">Workflow Steps</h5>
+            <ul class="workflow-steps">
+                <li class="workflow-step" data-step="embeddings" onclick="window.location.href='/upload'">
+                    <div class="workflow-step-title">
+                        <!-- <i class="fas fa-file-upload mr-2"></i> -->
+						<span class="num-tag mr-2">1</span>
+						Generate Embeddings
+                    </div>
+                    <div class="workflow-step-description">
+                        Upload data and select processing method
+                    </div>
+                </li>
+                <li class="workflow-step" data-step="clustering" onclick="ClusterAnalysis()">
+                    <div class="workflow-step-title">
+                        <!-- <i class="fas fa-project-diagram mr-2"></i>  -->
+						<span class="num-tag mr-2">2</span>
+						Clustering Analysis
+                    </div>
+                    <div class="workflow-step-description">
+                        Process and analyze NPY file
+                    </div>
+                </li>
+                <li class="workflow-step active" data-step="application">
+                    <div class="workflow-step-title"  onclick="ChooseToType()">
+                        <!-- <i class="fas fa-microscope mr-2"></i>  -->
+						<span class="num-tag mr-2">3</span>
+						Cell Type Annotation
+                    </div>
+                    <div class="workflow-step-description">
+                        Cell type annotation using large models
+                    </div>
+                </li>
+                <li class="workflow-step" data-step="application">
+                    <div class="workflow-step-title"  onclick="ChooseToAnalysis()">
+                        <!-- <i class="fas fa-tools mr-2"></i>  -->
+						<span class="num-tag mr-2">4</span>
+						Choose Application
+                    </div>
+                    <div class="workflow-step-description">
+                        Select analysis type for results
+                    </div>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+			<div class="analysis-header">
+				<h1 class="analysis-title">Cell Type Annotation</h1>
+				<p class="analysis-subtitle">Automatically annotated cell types based on protein expression patterns</p>
+			</div>
+
+			<div class="cluster-summary">
+				<div class="summary-card">
+					<div class="summary-icon"><i class="fas fa-layer-group"></i></div>
+					<div class="summary-value" id="totalClusters">0</div>
+					<div class="summary-label">Total Clusters</div>
+				</div>
+				<div class="summary-card">
+					<div class="summary-icon"><i class="fas fa-vial"></i></div>
+					<div class="summary-value" id="totalCells">0</div>
+					<div class="summary-label">Total Cells</div>
+				</div>
+				<div class="summary-card">
+					<div class="summary-icon"><i class="fas fa-dna"></i></div>
+					<div class="summary-value" id="totalProteins">0</div>
+					<div class="summary-label">Significant Proteins</div>
+				</div>
+				<div class="summary-card">
+					<div class="summary-icon"><i class="fas fa-tags"></i></div>
+					<div class="summary-value" id="annotatedClusters">0</div>
+					<div class="summary-label">Annotated Clusters</div>
+				</div>
+			</div>
+
+			<div class="cluster-filter">
+				<input type="text" class="filter-input" id="clusterFilter" placeholder="Search by cluster ID, cell type or protein...">
+				<button class="filter-button" onclick="filterClusters()">
+					<i class="fas fa-filter"></i> Filter
+				</button>
+				<button class="export-button" onclick="exportAnnotations()">
+					<i class="fas fa-file-export"></i> Export
+				</button>
+			</div>
+
+			<div id="loading" class="loading-indicator">
+				<div class="spinner"></div>
+				<p>Processing cell type annotations...</p>
+			</div>
+
+			<div id="noResults" class="empty-state" style="display: none;">
+				<div class="empty-icon"><i class="fas fa-search"></i></div>
+				<h3>No clusters found</h3>
+				<p>Try adjusting your search criteria or reload the page.</p>
+			</div>
+
+			<div class="annotations-list" id="clustersList">
+				<!-- Cluster cards -->
+			</div>
+		</div>
+	</div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const uuid = urlParams.get('uuid');
+        console.log("UUID from URL:", uuid);
+
+
+		let clusterData = [];
+		let proteinData = {};
+		let cellTypes = {};
+		
+		document.addEventListener('DOMContentLoaded', fetchData);
+		
+		async function fetchData() {
+			if (!uuid) {
+				showError('UUID parameter is missing');
+				return;
+			}
+			
+			document.getElementById('loading').style.display = 'flex';
+			
+			try {
+				// Fetch cluster data
+				const clusterResponse = await fetch(`/clusters/${uuid}`);
+				const clusterResult = await clusterResponse.json();
+				
+				if (!clusterResponse.ok) {
+					throw new Error(clusterResult.message || 'Failed to fetch cluster data');
+				}
+				
+				// Process the data
+				processClusterData(clusterResult.data);
+                const significantProteinsResponse = await fetch(`/significant_protein/${uuid}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        clusters: clusterResult.data
+                    })
+                });
+                
+                const significantProteinsResult = await significantProteinsResponse.json();
+                
+                if (!significantProteinsResponse.ok) {
+                    throw new Error(significantProteinsResult.message || 'Failed to fetch significant proteins');
+                }
+                
+                // Update clusters with significant proteins
+                updateClusterWithSignificantProteins(significantProteinsResult.data);
+                console.log(clusterResult);
+
+				// Analyze and annotate clusters
+				await annotateClusterTypes();
+				updateSummaryStats();
+				renderClusterCards();
+				
+				document.getElementById('loading').style.display = 'none';
+			} catch (error) {
+				console.error('Error fetching data:', error);
+				showError(error.message);
+			}
+		}
+		
+        function processClusterData(data) {
+            // Group cells by cluster
+            const clusters = {};
+            
+            data.forEach(row => {
+                const clusterId = row.cluster;
+                const cellIds = row.cell_ids;
+                
+                if (!clusters[clusterId]) {
+                    clusters[clusterId] = {
+                        id: clusterId,
+                        cells: cellIds,
+                        cellCount: row.cell_count,
+                        significantProteins: [],
+                        cellType: 'Unassigned'
+                    };
+                }
+            });
+            
+            clusterData = Object.values(clusters);
+        }
+		
+
+		function updateClusterWithSignificantProteins(data) {
+			data.forEach(item => {
+				const cluster = clusterData.find(c => c.id === item.cluster_id);
+				if (cluster) {
+					// Store top 5 proteins for UI display
+					cluster.significantProteins = item.significant_proteins;
+					cluster.allSignificantProteins = item.all_significant_proteins || [];
+				}
+			});
+		}
+
+        async function annotateClusterTypes() {
+            for (const cluster of clusterData) {
+                if (!cluster.significantProteins || cluster.significantProteins.length === 0) {
+                    cluster.cellType = 'Unassigned';
+                    cluster.confidence = 0;
+                    cluster.evidence = 'No significant proteins detected';
+                    continue;
+                }
+                
+                try {
+                    const proteinData = {
+                        proteins: cluster.significantProteins.map(p => p.name),
+                        scores: cluster.significantProteins.map(p => p.score),
+                        clusterSize: cluster.cellCount || 0
+                    };
+                    
+                    console.log(`Annotating cluster ${cluster.id} with:`, proteinData);
+                    
+                    const response = await fetch('/annotate', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(proteinData)
+                    });
+                    
+                    let annotation;
+                    try {
+                        annotation = await response.json();
+                    } catch (parseError) {
+                        const rawText = await response.text();
+                        console.error(`Failed to parse annotation response: ${rawText}`);
+                        throw new Error(`Response parsing error: ${parseError.message}`);
+                    }
+                    
+                    console.log(`Received annotation for cluster ${cluster.id}:`, annotation);
+                    
+                    if (!response.ok) {
+                        const errorMsg = annotation.message || `Request failed with status: ${response.status}`;
+                        console.error(errorMsg);
+                        throw new Error(errorMsg);
+                    }
+                    
+                    if (annotation.error) {
+                        throw new Error(annotation.evidence || 'Unknown annotation error');
+                    }
+                    
+                    cluster.cellType = annotation.cellType || 'Unknown';
+                    cluster.confidence = typeof annotation.confidence === 'number' ? annotation.confidence : 0;
+                    cluster.evidence = annotation.evidence || '';
+                    
+                } catch (error) {
+                    console.error(`Error annotating cluster ${cluster.id}:`, error);
+                    cluster.cellType = 'Unknown type';
+                    cluster.confidence = 0;
+                    cluster.evidence = `Error: ${error.message}`;
+                }
+            }
+            try {
+                const response = await fetch('/save_annotations', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        uuid: uuid,
+                        clusters: clusterData
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to save annotation results');
+                }
+                
+            } catch (error) {
+                console.error('Error saving annotations:', error);
+            }
+        }
+
+		
+		function updateSummaryStats() {
+			document.getElementById('totalClusters').textContent = clusterData.length;
+			
+			const totalCells = clusterData.reduce((sum, cluster) => sum + cluster.cells.length, 0);
+			document.getElementById('totalCells').textContent = totalCells;
+			
+			const totalUniqueProteins = new Set(
+				clusterData.flatMap(cluster => cluster.significantProteins.map(p => p.name))
+			).size;
+			document.getElementById('totalProteins').textContent = totalUniqueProteins;
+			
+			const annotatedClusters = clusterData.filter(cluster => cluster.cellType !== 'Unknown' && cluster.cellType !== 'Unassigned').length;
+			document.getElementById('annotatedClusters').textContent = annotatedClusters;
+		}
+		
+		function renderClusterCards() {
+			const container = document.getElementById('clustersList');
+			container.innerHTML = '';
+			
+			clusterData.forEach(cluster => {
+				const card = document.createElement('div');
+				card.className = 'cluster-card';
+				card.dataset.clusterId = cluster.id;
+				
+				card.innerHTML = `
+					<div class="cluster-header">
+						<h3 class="cluster-id">Cluster ${cluster.id}</h3>
+						<div class="cell-count">${cluster.cells.length} cells</div>
+					</div>
+					<div class="cluster-content">
+						<div class="cell-type-label">
+							<i class="fas fa-tag"></i> ${cluster.cellType}
+						</div>
+						
+						<div class="proteins-list">
+							<div class="proteins-label">Significant Proteins:</div>
+							<div class="protein-tags">
+								${cluster.significantProteins.map(protein => 
+									`<span class="protein-tag">${protein.name}</span>`
+								).join('')}
+							</div>
+						</div>
+						
+						<div class="confidence-meter">
+							<div class="confidence-label">
+								<span>Annotation Confidence</span>
+								<span>${Math.round((cluster.confidence || 0)*100)}%</span>
+							</div>
+							<div class="confidence-bar">
+								<div class="confidence-fill" style="width: ${(cluster.confidence || 0)*100}%"></div>
+							</div>
+						</div>
+					</div>
+				`;
+				
+				container.appendChild(card);
+			});
+		}
+		
+		function filterClusters() {
+			const filterText = document.getElementById('clusterFilter').value.toLowerCase();
+			
+			if (!filterText) {
+                document.getElementById('noResults').style.display = 'none';
+				renderClusterCards();
+				return;
+			}
+			
+			const filteredClusters = clusterData.filter(cluster => {
+				if (cluster.id.toString().includes(filterText)) return true;
+				
+				if (cluster.cellType.toLowerCase().includes(filterText)) return true;
+				
+				const hasMatchingProtein = cluster.significantProteins.some(protein => 
+					protein.name.toLowerCase().includes(filterText)
+				);
+				
+				return hasMatchingProtein;
+			});
+			
+			const container = document.getElementById('clustersList');
+			container.innerHTML = '';
+			
+			if (filteredClusters.length === 0) {
+				document.getElementById('noResults').style.display = 'block';
+			} else {
+				document.getElementById('noResults').style.display = 'none';
+				
+				filteredClusters.forEach(cluster => {
+					const card = document.createElement('div');
+					card.className = 'cluster-card';
+					card.dataset.clusterId = cluster.id;
+					
+					card.innerHTML = `
+						<div class="cluster-header">
+							<h3 class="cluster-id">Cluster ${cluster.id}</h3>
+							<div class="cell-count">${cluster.cells.length} cells</div>
+						</div>
+						<div class="cluster-content">
+							<div class="cell-type-label">
+								<i class="fas fa-tag"></i> ${cluster.cellType}
+							</div>
+							
+							<div class="proteins-list">
+								<div class="proteins-label">Significant Proteins:</div>
+								<div class="protein-tags">
+									${cluster.significantProteins.map(protein => 
+										`<span class="protein-tag">${protein.name}</span>`
+									).join('')}
+								</div>
+							</div>
+							
+							<div class="confidence-meter">
+								<div class="confidence-label">
+									<span>Annotation Confidence</span>
+									<span>${Math.round((cluster.confidence || 0)*100)}%</span>
+								</div>
+								<div class="confidence-bar">
+									<div class="confidence-fill" style="width: ${(cluster.confidence || 0)*100}%"></div>
+								</div>
+							</div>
+						</div>
+					`;
+					
+					container.appendChild(card);
+				});
+			}
+		}
+		
+		
+		function exportAnnotations() {
+			const exportData = clusterData.map(cluster => {
+				// Use all significant proteins for export instead of just top 5
+				const allProteinNames = cluster.allSignificantProteins 
+					? cluster.allSignificantProteins.map(p => p.name).join(',')
+					: cluster.significantProteins.map(p => p.name).join(',');
+					
+				return {
+					cluster_id: cluster.id,
+					cell_count: cluster.cells.length,
+					cell_type: cluster.cellType,
+					significant_proteins: allProteinNames,
+					confidence: Math.round((cluster.confidence || 0)*100)
+				};
+			});
+			
+			const headers = Object.keys(exportData[0]);
+			const csvRows = [
+				headers.join(','),
+				...exportData.map(row => 
+					headers.map(header => 
+						JSON.stringify(row[header] || '')
+					).join(',')
+				)
+			];
+			
+			const csvContent = csvRows.join('\n');
+			
+			const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+			const url = URL.createObjectURL(blob);
+			const link = document.createElement('a');
+			link.setAttribute('href', url);
+			link.setAttribute('download', `cluster_annotations_${uuid}.csv`);
+			link.style.visibility = 'hidden';
+			document.body.appendChild(link);
+			link.click();
+			document.body.removeChild(link);
+		}
+		
+		function showError(message) {
+			document.getElementById('loading').style.display = 'none';
+			document.getElementById('noResults').style.display = 'block';
+			document.getElementById('noResults').innerHTML = `
+				<div class="empty-icon"><i class="fas fa-exclamation-circle"></i></div>
+				<h3>Error</h3>
+				<p>${message}</p>
+				<button class="btn btn-primary mt-3" onclick="location.reload()">Retry</button>
+			`;
+		}
+		//nav  tracker
+        document.addEventListener("DOMContentLoaded", function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navTracker = document.getElementById('navTracker');
+            const updateTrackerPosition = (link) => {
+                const position = link.parentElement.getBoundingClientRect();
+                navTracker.style.width = `${position.width}px`;
+                navTracker.style.left = `${position.left}px`;
+                navTracker.style.opacity = 1;
+            };
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    updateTrackerPosition(link);
+                });
+                link.addEventListener('mouseover', () => {
+                    updateTrackerPosition(link);
+                });
+                link.addEventListener('mouseout', () => {
+                    navTracker.style.opacity = 0; 
+                });
+            });
+
+            updateTrackerPosition(navLinks[0]);
+        });
+
+						
+        function ClusterAnalysis() {
+            if (uuid) {
+                    window.location.href = `/result?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+        function ChooseToAnalysis() {
+            if (uuid) {
+                    window.location.href = `/application?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+        function ChooseToType() {
+            if (uuid) {
+                    window.location.href = `/type?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+    </script>
+</body>
+</html>

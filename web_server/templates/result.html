@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CellScope - Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3b8680; 
+            --secondary-color: #cff09e; 
+            --hover-color: #a8dba8;
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, #3b8680, #79bd9a, #b8d940) !important;
+            padding: 1rem 2rem; 
+            height: 90px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .navbar-nav {
+            justify-content: flex-end; 
+            margin-right: 3rem;
+            width: 100%; 
+        }
+
+        .navbar-brand {
+            color:white !important;
+            font-weight: bold; 
+            font-size: 5rem; 
+            transition: color 0.3s ease; 
+            margin-left: 10px;
+        }
+        @font-face {
+        font-family: 'Moghul';
+        src:url('/static/fonts/Moghul.ttf')format('truetype');
+        }
+
+        #title {
+        font-family: 'Moghul'; 
+        font-size: 40px;
+        color: #00ffcc;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5); 
+        letter-spacing: 4px;
+        }
+
+        @-webkit-keyframes maskedAnimation {
+            0% {
+            background-position: 0 0;
+            }
+            100% {
+                background-position: -100% 0;
+            }
+        }
+
+        @keyframes maskedAnimation {
+            0% {
+            background-position: 0 0;
+            }
+            100% {
+                background-position: -100% 0;
+            }
+        }
+        
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            transition: transform 0.3s, color 0.3s;
+            color: white !important;
+            font-size: 1.23rem;
+            margin-top: 0.8rem !important;
+        }
+
+        .nav-item {
+            padding: 0 2px;
+        }
+
+        .nav-link:hover {
+            background-color: rgb(253, 253, 250); 
+            color: var(--hover-color) !important;
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            border-radius: 18px;
+        }
+
+        .nav-link.active {
+            background-color:rgb(253, 253, 250);
+            color: var(--hover-color) !important; 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            border-radius: 18px;
+        }
+
+        .nav-tracker {
+            position: absolute;
+            bottom: 0;
+            height: 3px;
+            background-color: var(--hover-color);
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/api/placeholder/1920/1080');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px; 
+            padding: 2rem; 
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .btn-custom {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-custom:hover {
+            background-color: #79bd9a;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .waiting-container{
+		  display: flex;
+		  flex-direction: column;
+		  align-items: center;
+		  justify-content: center;
+		  height: 70vh;
+		}
+		.download-container{
+		  display: flex;
+		  flex-direction: column;
+		  align-items: center;
+		  justify-content: center;
+		  height: 70vh;
+		  background-color:white!important;
+		}
+		.error-container {
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			height: 100vh; 
+			text-align: center;
+			font-size: 1.2rem;
+			background-color: white;
+			margin-top:180px;
+            max-width: 76%;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+            margin-left: 22%;
+		}
+		        
+        .error-icon {
+            font-size: 3rem;
+            color: #e74c3c; 
+            margin-right: 10px;
+        }
+
+		.loader {
+		  border: 4px solid #f3f3f3;
+		  border-top: 4px solid #3498db;
+		  border-radius: 50%;
+		  width: 30px;
+		  height: 30px;
+		  animation: spin 2s linear infinite;
+          margin: 20px auto;
+		}
+
+        #plotContainer {
+            width: 90%;
+            height: 600px;
+            margin-top: 2rem;
+            margin: 2rem auto;
+            flex: 1;
+        }
+        .control-panel {
+            margin: 2rem 0;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .text{
+			font-weight: 600;
+		}
+		
+		.box {
+			position: relative;
+			width: 90px;
+			height: 20px;
+			margin: 40px auto;
+		}
+
+		.box span {
+			position: absolute;
+			width: 20px;
+			height: 20px;
+			background: #3498db;
+			opacity: 0.5;
+			border-radius: 100%;
+			animation: anim 1s infinite ease-in-out;
+		}
+		.box > :nth-child(1) {
+			left: 0;
+		}
+
+		.box > :nth-child(2) {
+			left: 20px;
+			animation-delay: 0.2s;
+		}
+
+		.box > :nth-child(3) {
+			left: 40px;
+			animation-delay: 0.4s;
+		}
+
+		.box > :nth-child(4) {
+			left: 60px;
+			animation-delay: 0.6s;
+		}
+
+		.box > :nth-child(5) {
+			left: 80px;
+			animation-delay: 0.8s;
+		}
+
+		@keyframes anim {
+			0% {
+				opacity: 0.3;
+				transform: translateY(0px);
+			}
+			50% {
+				opacity: 1;
+				transform: translateY(-10px);
+				background: #f9cdff;
+			}
+			100% {
+				opacity: 0.3;
+				transform: translateY(0px);
+			}
+		}
+		.overlay {
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: rgba(0, 0, 0, 0.4); 
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			z-index: 9999; 
+		}
+
+		.loading-box {
+			background: rgba(255, 255, 255, 0.9); 
+			padding: 30px 40px;
+			border-radius: 12px; 
+			box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); 
+			text-align: center;
+			max-width: 480px;
+			width: 100%;
+			font-family: 'Arial', sans-serif;
+			animation: fadeIn 0.3s ease-out; 
+		}
+
+		.loading-icon {
+			margin-bottom: 20px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.spinner {
+			border: 4px solid rgba(0, 0, 0, 0.1);
+			border-top: 4px solid #3498db;
+			border-radius: 50%;
+			width: 100px;
+			height: 40px;
+			animation: spin 1s linear infinite; 
+		}
+
+		.loading-text {
+			font-size: 18px;
+			color: #333;
+			font-weight: 600;
+			margin: 0;
+			text-align: justify;
+		}
+
+		@keyframes spin {
+			0% { transform: rotate(0deg); }
+			100% { transform: rotate(360deg); }
+		}
+
+		@keyframes fadeIn {
+			0% { opacity: 0; transform: scale(0.8); }
+			100% { opacity: 1; transform: scale(1); }
+		}
+
+        .intro-paragraph {
+            text-indent: 2em; 
+            font-size: 1.15rem;
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+        .separator {
+            width: 100%; 
+            height: 2px; 
+            background: linear-gradient(to right, transparent, var(--primary-color), transparent); 
+            margin: 0 0 5px 0; 
+        }
+        .text-end {
+            text-align: right;
+        }
+
+        #peptideSelect.form-select {
+            border: 2px solid #007bff !important; 
+            border-radius: 0.5rem !important; 
+            padding: 0.5rem 1rem !important; 
+            font-size: 1.1rem !important; 
+            width: 100% !important; 
+            background-color: #f8f9fa !important; 
+            transition: border-color 0.3s ease !important; 
+        }
+
+        #peptideSelect.form-select:focus {
+            border-color: #0056b3 !important; 
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important; 
+        }
+        .page-wrapper {
+            display: flex;
+            min-height: calc(100vh - 90px);
+            margin-top: 90px;
+        }
+
+        .workflow-sidebar {
+            width: 20%;
+            background: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+            padding: 20px;
+            position: fixed;
+            height: calc(100vh - 90px);
+            overflow-y: auto;
+            top: 90px;
+        }
+
+        .workflow-steps {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .workflow-step {
+            position: relative;
+            padding: 20px 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .workflow-step:hover {
+            background-color: rgba(59, 134, 128, 0.1);
+            color: var(--primary-color);
+            transform: translateX(3px);
+        }
+
+        .workflow-step:before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 24px;
+            width: 13px;
+            height: 13px;
+            background: #fff;
+            border: 2px solid #dee2e6;
+            border-radius: 50%;
+        }
+
+        .workflow-step.active {
+            border-left-color: var(--primary-color);
+            background-color: rgba(59, 134, 128, 0.1);
+        }
+
+        .workflow-step.active:before {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .workflow-step.completed:before {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .workflow-step-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .workflow-step-description {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+
+        /* Main content area */
+        .content-container {
+            max-width: 76%;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+            margin-left: 22%;
+        }
+
+        .workflow-content {
+            display: none;
+        }
+
+        .workflow-content.active {
+            display: block;
+        }
+
+        .workflow-heading {
+            font-family: 'Namaku', sans-serif;
+            color: #547a76; 
+            font-size: 1.15rem;
+            font-weight: 400;
+            margin: 0 0 1.5rem 0;
+            padding-left: 12px;
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+
+        .workflow-heading::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #88c7b5; 
+            font-size: 1.8rem;
+            line-height: 1;
+            top: -3px;
+        }
+        
+        .num-tag {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #fff;
+            font-weight: 600;
+            font-size: 13px;     
+            padding: 1px 6px;    
+            border-radius: 5px;  
+            min-width: 20px;     
+            text-align: center;
+            line-height: 1.3;    
+        }
+        /* 针对 plotWrapper 中的 loadingOverlay */
+        .plot-loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* 更改: 使用柔和的半透明白色背景 */
+            background: rgba(255, 255, 255, 0.85); 
+            display: none; 
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10; 
+            border-radius: 5px;
+            transition: opacity 0.3s;
+            /* 增强: 可选的背景模糊效果 (兼容性可能受限) */
+            /* backdrop-filter: blur(2px); */ 
+            /* -webkit-backdrop-filter: blur(2px); */
+        }
+        
+        /* 覆盖动画盒子的颜色，使其在白色背景下可见 */
+        .plot-loading-overlay .box span {
+            /* 更改: 使用您的主色或对比色 */
+            background: var(--primary-color, #3b8680); 
+        }
+
+        /* 确保绘图容器有明确的高度 */
+        #plotContainer {
+            min-height: 400px; 
+        }
+
+        /* 动画效果 */
+        .plot-loading-overlay .box {
+            margin: 0;
+        }
+
+        /* 新增: 提示文本样式 */
+        .loading-text-plot {
+            /* 更改: 使用深色文字在白色背景上形成对比 */
+            color: #333; 
+            font-weight: 700; 
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+          <a class="navbar-brand" href="#" id="title"> CellScope 1.0</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/"><i class="fas fa-home"></i> Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="/upload"><i class="fas fa-chart-bar"></i> SCP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/spatial"><i class="fas fa-map-marked-alt"></i> SCPP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/dataset"><i class="fas fa-database"></i> Dataset</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/method"><i class="fas fa-question-circle"></i> Method</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link " href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+              </li>
+            </ul>
+            <div class="nav-tracker" id="navTracker"></div>
+          </div>
+        </div>
+    </nav>
+    <div id="waiting-container"class="overlay">
+        <div class="loading-box">
+            <div class="box">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <p class="loading-text" id="loading-text">&nbsp;&nbsp;&nbsp;Your file is being processed and will be automatically sent to your email when it is completed. You can also choose to wait for the processing results on this page, and we will provide a download button and data visualization later. Please wait...<br><br><small style="color: #666; font-size: 14px;">Task ID: <span id="uuid-display">Loading...</span></small></p>
+        </div>
+    </div>
+
+    <div class="page-wrapper">
+        <aside class="workflow-sidebar">
+            <h5 class="workflow-heading">Workflow Steps</h5>
+            <ul class="workflow-steps">
+                <li class="workflow-step" data-step="embeddings" onclick="window.location.href='/upload'">
+                    <div class="workflow-step-title">
+                        <!-- <i class="fas fa-file-upload mr-2"></i> -->
+                        <span class="num-tag mr-2">1</span>
+                        Generate Embeddings
+                    </div>
+                    <div class="workflow-step-description">
+                        Upload data and select processing method
+                    </div>
+                </li>
+                <li class="workflow-step active" data-step="clustering">
+                    <div class="workflow-step-title">
+                        <!-- <i class="fas fa-project-diagram mr-2"></i>  -->
+                        <span class="num-tag mr-2">2</span>
+                        Clustering Analysis
+                    </div>
+                    <div class="workflow-step-description">
+                        Process and analyze NPY file
+                    </div>
+                </li>
+                <li class="workflow-step" data-step="application">
+                    <div class="workflow-step-title"  onclick="ChooseToType()">
+                        <!-- <i class="fas fa-microscope mr-2"></i>  -->
+                        <span class="num-tag mr-2">3</span>
+                        Cell Type Annotation
+                    </div>
+                    <div class="workflow-step-description">
+                        Cell type annotation using large models
+                    </div>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="content-container">
+            <div id="result-container" style="display: none;" class="mt-5">
+                <div class="visualization-container">
+                    
+                    <p class="intro-paragraph">You can download your embedding.npy and cluster Results via the Download button. At the same time, we visualized your results using Leiden clustering. In addition, if you want to check the distribution of different proteins on cells, you can select the protein you want to check through select protein. We will also color your selected protein on the result of Leiden clustering.</p>
+                    <img src="{{ url_for('static', filename='workflow_image/result_html.png') }}"  style="width:80%;height:auto;margin-left: 8%;">
+                    <!-- <div id="control-container" class="mb-4">
+                        <label for="peptideSelect">Select Protein:</label>
+                        <select id="peptideSelect" class="form-select">
+                            <option value="">-- Select a protein --</option>
+                        </select>
+                        <div id="plotContainer"></div>
+                    </div> -->
+                    <div id="control-container" class="mb-4">
+                        <label for="peptideSelect">Select Protein:</label>
+                        <select id="peptideSelect" class="form-select">
+                            <option value="">-- Select a protein --</option>
+                        </select>
+                        <div id="plotWrapper" style="position: relative;">
+                            <div id="loadingOverlay" class="plot-loading-overlay">
+                                <div class="box">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                                <p class="loading-text-plot">Updating...</p>
+                            </div>
+                            <div id="plotContainer"></div>
+                        </div>
+                    </div>
+                    <div id="dynamicPlotContainer" class="mt-4"></div>
+                    <div class="text-end">
+                        <a id="downloadButton" class="btn btn-primary" download><i class="fas fa-download"></i>Download Result (.npy)</a>
+                        <a id="downloadclusterButton" class="btn btn-primary" download><i class="fas fa-download"></i>Download Cluster_Result (.csv)</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="error-container" class="error-container"style="display: none;">
+                <i class="fas fa-exclamation-circle error-icon"></i>
+                <h3>Oops, something went wrong.</h3>
+                <p>Please try again later or contact support.</p>
+                <p><small style="color: #666;">Task ID: <span id="error-uuid-display"></span></small></p>
+            </div>
+        </div>
+    </div>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.4/axios.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  
+
+  <script>    
+    const urlParams = new URLSearchParams(window.location.search);
+    const uuid = urlParams.get('uuid');
+    console.log("UUID from URL:", uuid);  
+    function checkTaskStatus() {
+        console.log("Checking task status for UUID:", uuid);  
+        axios.get(`/status/${uuid}`)
+            .then(response => {
+                console.log('Response from /status:', response.data);  
+                const status = response.data.status;
+                const resultLink = response.data.results;
+
+                const waitingContainer = document.getElementById('waiting-container');
+                const resultContainer = document.getElementById('result-container');
+                const errorContainer = document.getElementById('error-container');
+                if (status === 'completed') {
+                        waitingContainer.style.display = 'none';
+                        resultContainer.style.display = 'block';
+                        console.log("Result link:", resultLink); 
+
+                        document.getElementById('downloadButton').href = `/download/${uuid}`;
+                        document.getElementById('downloadclusterButton').href = `/download_cluster/${uuid}`;
+                        
+                        fetchVisualization(); 
+                    } else if (status === 'processing') {
+                        setTimeout(checkTaskStatus, 5000);
+                    } else {
+                        waitingContainer.style.display = 'none';
+                        errorContainer.style.display = 'block';
+                        // errorContainer.innerHTML = "<h3>Error: Task status is unknown. Please try again later.</h3>";
+                        errorContainer.innerHTML = `<i class="fas fa-exclamation-circle error-icon"></i>
+                        <h3>Error: Task status is unknown. Please try again later.</h3>
+                        <p><small style="color: #666;">Task ID: ${uuid || 'Unknown'}</small></p>`;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching task status:', error);
+                    const waitingContainer = document.getElementById('waiting-container');
+                    const errorContainer = document.getElementById('error-container');
+                    waitingContainer.style.display = 'none';
+                    errorContainer.style.display = 'block';
+                });
+        }
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const uuidDisplay = document.getElementById('uuid-display');
+        const errorUuidDisplay = document.getElementById('error-uuid-display');
+        
+        if (uuid) {
+            if (uuidDisplay) uuidDisplay.textContent = uuid;
+            if (errorUuidDisplay) errorUuidDisplay.textContent = uuid;
+        }
+        checkTaskStatus();  
+    });
+    
+    let peptideToOriginal = {};
+
+    // function fetchVisualization(selectedPeptide = "") {
+    //     axios.get(`/visualize/${uuid}`, { params: { peptide: selectedPeptide } })
+    //         .then(response => {
+    //             const graphHtml = response.data.graph_html;
+    //             const peptides = response.data.protein;
+    //             peptideToOriginal = response.data.protein_mapping || {};
+                
+    //             const plotContainer = document.getElementById('plotContainer');
+    //             plotContainer.innerHTML = graphHtml;
+    //             executeScripts(plotContainer);
+                
+    //             const peptideSelect = document.getElementById('peptideSelect');
+    //             if (peptideSelect.options.length === 1) { 
+    //                 peptides.forEach(peptide => {
+    //                     const option = document.createElement('option');
+    //                     option.value = peptide;
+    //                     option.textContent = peptide;
+    //                     peptideSelect.appendChild(option);
+    //                 });
+    //             }
+    //         })
+    //         .catch(error => console.error('Error fetching visualization:', error));
+    // }
+    function fetchVisualization(selectedPeptide = "") {
+        // --- 1. 请求开始时显示加载提示 ---
+        showLoadingOverlay(); 
+
+        axios.get(`/visualize/${uuid}`, { params: { peptide: selectedPeptide } })
+            .then(response => {
+                // --- 2. 请求成功后隐藏加载提示 ---
+                hideLoadingOverlay();
+                
+                const graphHtml = response.data.graph_html;
+                const peptides = response.data.protein;
+                peptideToOriginal = response.data.protein_mapping || {};
+                
+                const plotContainer = document.getElementById('plotContainer');
+                plotContainer.innerHTML = graphHtml;
+                executeScripts(plotContainer);
+                
+                const peptideSelect = document.getElementById('peptideSelect');
+                if (peptideSelect.options.length === 1) { 
+                    peptides.forEach(peptide => {
+                        const option = document.createElement('option');
+                        option.value = peptide;
+                        option.textContent = peptide;
+                        peptideSelect.appendChild(option);
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching visualization:', error);
+                // --- 3. 请求失败时隐藏加载提示 ---
+                hideLoadingOverlay();
+                document.getElementById('plotContainer').innerHTML = "<p class='text-danger'>Error loading visualization data.</p>";
+            });
+    }
+
+    // document.getElementById('peptideSelect').addEventListener('change', function () {
+    //     const selectedPeptideLabel = this.value;
+    //     const originalPeptide = peptideToOriginal[selectedPeptideLabel] || selectedPeptideLabel;
+    //     fetchVisualization(originalPeptide); 
+    // });
+    document.getElementById('peptideSelect').addEventListener('change', function () {
+        const selectedPeptideLabel = this.value;
+        if (selectedPeptideLabel) { // 仅在选择了有效蛋白质时才触发更新
+            const originalPeptide = peptideToOriginal[selectedPeptideLabel] || selectedPeptideLabel;
+            fetchVisualization(originalPeptide); 
+        } else {
+             // 如果选择了 "-- Select a protein --" 则不显示加载
+             document.getElementById('plotContainer').innerHTML = ""; // 清空图表
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        fetchVisualization();
+    });
+
+    function executeScripts(container) {
+        const scripts = container.getElementsByTagName('script');
+        for (let i = 0; i < scripts.length; i++) {
+            const newScript = document.createElement('script');
+            newScript.type = scripts[i].type;
+            if (scripts[i].src) {
+                newScript.src = scripts[i].src;
+            } else {
+                newScript.textContent = scripts[i].textContent;
+            }
+            document.head.appendChild(newScript);
+        }
+    }
+
+    function processEmbeddingData(data) {
+        return [{
+            x: data.x,
+            y: data.y,
+            mode: 'markers',
+            type: 'scatter',
+            marker: { size: 8 }
+        }];
+    }
+        // nav tracker
+        document.addEventListener("DOMContentLoaded", function() {
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navTracker = document.getElementById('navTracker');
+        const updateTrackerPosition = (link) => {
+            const position = link.parentElement.getBoundingClientRect();
+            navTracker.style.width = `${position.width}px`;
+            navTracker.style.left = `${position.left}px`;
+            navTracker.style.opacity = 1;
+        };
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                updateTrackerPosition(link);
+            });
+            link.addEventListener('mouseover', () => {
+                updateTrackerPosition(link);
+            });
+            link.addEventListener('mouseout', () => {
+                navTracker.style.opacity = 0; 
+            });
+        });
+
+        updateTrackerPosition(navLinks[0]);
+    });
+    function ChooseToAnalysis() {
+        if (uuid) {
+                window.location.href = `/application?uuid=${uuid}`;
+            } else {
+                console.error('UUID not found in URL');
+            }
+        }
+    function ChooseToType() {
+        if (uuid) {
+                window.location.href = `/type?uuid=${uuid}`;
+            } else {
+                console.error('UUID not found in URL');
+            }
+        }
+    function showLoadingOverlay() {
+        document.getElementById('loadingOverlay').style.display = 'flex';
+    }
+
+    function hideLoadingOverlay() {
+        document.getElementById('loadingOverlay').style.display = 'none';
+    }
+    </script>
+</body>
+</html>

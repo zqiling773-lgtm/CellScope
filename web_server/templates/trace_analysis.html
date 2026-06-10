@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CellScope - Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style> 
+        :root {
+            --primary-color: #3b8680; 
+            --secondary-color: #cff09e; 
+            --hover-color: #a8dba8;
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, #3b8680, #79bd9a, #b8d940) !important;
+            padding: 1rem 2rem;
+            height: 90px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .navbar-nav {
+            justify-content: flex-end; 
+            margin-right: 3rem;
+            width: 100%; 
+        }
+
+        .navbar-brand {
+            color:white !important;
+            font-weight: bold; 
+            font-size: 5rem; 
+            transition: color 0.3s ease; 
+            margin-left: 10px;
+        }
+        @font-face {
+        font-family: 'Moghul';
+        src:url('/static/fonts/Moghul.ttf')format('truetype');
+        }
+
+        #title {
+        font-family: 'Moghul'; 
+        font-size: 40px;
+        color: #00ffcc;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5); 
+        letter-spacing: 4px;
+        }    
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            transition: transform 0.3s, color 0.3s;
+            color: white !important; 
+            font-size: 1.23rem; 
+            margin-top: 0.8rem !important; 
+        }
+
+        .nav-item {
+            padding: 0 2px; 
+        }
+
+        .nav-link:hover {
+            background-color: rgb(253, 253, 250); 
+            color: var(--hover-color) !important; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 18px;
+        }
+
+        .nav-link.active {
+            background-color:rgb(253, 253, 250);
+            color: var(--hover-color) !important; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 18px;
+        }
+
+        .nav-tracker {
+            position: absolute;
+            bottom: 0;
+            height: 3px;
+            background-color: var(--hover-color);
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .waiting-container{
+		  display: flex;
+		  flex-direction: column;
+		  align-items: center;
+		  justify-content: center;
+		  height: 70vh;
+		}
+
+		@keyframes fadeIn {
+			0% { opacity: 0; transform: scale(0.8); }
+			100% { opacity: 1; transform: scale(1); }
+		}
+
+        .page-wrapper {
+            display: flex;
+            min-height: calc(100vh - 90px);
+            margin-top: 90px;
+        }
+
+        /* Sidebar styles */
+        .workflow-sidebar {
+            width: 20%;
+            background: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+            padding: 20px;
+            position: fixed;
+            height: calc(100vh - 90px);
+            overflow-y: auto;
+            top: 90px;
+        }
+
+        .workflow-steps {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .workflow-step {
+            position: relative;
+            padding: 20px 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .workflow-step:hover {
+            background-color: rgba(59, 134, 128, 0.1);
+            color: var(--primary-color);
+            transform: translateX(3px);
+        }
+
+        .workflow-step:before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 24px;
+            width: 13px;
+            height: 13px;
+            background: #fff;
+            border: 2px solid #dee2e6;
+            border-radius: 50%;
+        }
+
+        .workflow-step.active {
+            border-left-color: var(--primary-color);
+            background-color: rgba(59, 134, 128, 0.1);
+        }
+
+        .workflow-step.active:before {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .workflow-step.completed:before {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .workflow-step-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .workflow-step-description {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+
+        /* Main content area */
+        .content-container {
+            max-width: 76%;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+            margin-left: 22%;
+        }
+
+        .workflow-content {
+            display: none;
+        }
+
+        .workflow-content.active {
+            display: block;
+        }
+
+        .main-content {
+            max-width: 76%;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+            margin-left: 22%;
+        }
+
+        .control-panel {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .form-select, .form-control {
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 8px 12px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--hover-color);
+            border-color: var(--hover-color);
+        }
+
+
+        .analysis-section {
+            margin-bottom: 30px;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .algorithm-section {
+            margin-bottom: 40px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        .algorithm-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .algorithm-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .parameters-form {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #dee2e6;
+        }
+
+        .plot-container {
+            height: 600px;
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+            background-color: #f8f9fa;
+            width: 100% !important;
+        }
+
+        .workflow-heading {
+            font-family: 'Namaku', sans-serif;
+            color: #547a76; 
+            font-size: 1.15rem;
+            font-weight: 400;
+            margin: 0 0 1.5rem 0;
+            padding-left: 12px;
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+
+        .workflow-heading::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #88c7b5;
+            font-size: 1.8rem;
+            line-height: 1;
+            top: -3px;
+        }
+
+        .analysis-tabs {
+            margin-bottom: 20px;
+        }
+
+        .analysis-tabs button {
+            padding: 8px 15px;
+            margin-right: 5px;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            background-color: #f8f9fa;
+            color: #495057;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .analysis-tabs button:hover {
+            background-color: #e9ecef;
+        }
+
+        .analysis-tabs button.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .tab-icon {
+            margin-right: 5px;
+        }
+
+        .parameter-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .parameter-row .form-range::-webkit-slider-runnable-track {
+            flex-grow: 1;
+            background: #e9ecef; 
+            border-radius: 5px;
+            height: 8px;
+        }
+             
+        .parameter-row .form-control {
+            width: 80px;
+        }
+        
+        .parameter-info {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-top: 0.25rem;
+        }
+        .num-tag {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #fff;
+            font-weight: 600;
+            font-size: 13px;     
+            padding: 1px 6px;    
+            border-radius: 5px;  
+            min-width: 20px;     
+            text-align: center;
+            line-height: 1.3;    
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+          <a class="navbar-brand" href="#" id="title"> CellScope 1.0</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/"><i class="fas fa-home"></i> Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="/upload"><i class="fas fa-chart-bar"></i> SCP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/spatial"><i class="fas fa-map-marked-alt"></i> SCPP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/dataset"><i class="fas fa-database"></i> Dataset</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/method"><i class="fas fa-question-circle"></i> Method</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link " href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+              </li>
+            </ul>
+            <div class="nav-tracker" id="navTracker"></div>
+          </div>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <aside class="workflow-sidebar">
+            <h5 class="workflow-heading">Workflow Steps</h5>
+            <ul class="workflow-steps">
+                <li class="workflow-step" data-step="embeddings" onclick="window.location.href='/upload'">
+                    <div class="workflow-step-title">
+                        <!-- <i class="fas fa-file-upload mr-2"></i> -->
+						<span class="num-tag mr-2">1</span>
+						Generate Embeddings
+                    </div>
+                    <div class="workflow-step-description">
+                        Upload data and select processing method
+                    </div>
+                </li>
+                <li class="workflow-step" data-step="clustering" onclick="ClusterAnalysis()">
+                    <div class="workflow-step-title">
+                        <!-- <i class="fas fa-project-diagram mr-2"></i>  -->
+						<span class="num-tag mr-2">2</span>
+						Clustering Analysis
+                    </div>
+                    <div class="workflow-step-description">
+                        Process and analyze NPY file
+                    </div>
+                </li>
+                <li class="workflow-step" data-step="application">
+                    <div class="workflow-step-title"  onclick="ChooseToType()">
+                        <!-- <i class="fas fa-microscope mr-2"></i>  -->
+						<span class="num-tag mr-2">3</span>
+						Cell Type Annotation
+                    </div>
+                    <div class="workflow-step-description">
+                        Cell type annotation using large models
+                    </div>
+                </li>
+                <li class="workflow-step active" data-step="application">
+                    <div class="workflow-step-title"  onclick="ChooseToAnalysis()">
+                        <!-- <i class="fas fa-tools mr-2"></i>  -->
+						<span class="num-tag mr-2">4</span>
+						Choose Application
+                    </div>
+                    <div class="workflow-step-description">
+                        Select analysis type for results
+                    </div>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3>Trajectory Inference Analysis</h3>
+                <div class="btn-group">
+                    <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#helpModal">
+                        <i class="fas fa-question-circle me-1"></i> Help
+                    </button>
+                    <button class="btn btn-outline-primary btn-sm ms-2" id="download-reports-btn">
+                        <i class="fas fa-file-pdf me-1"></i> Download Report
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Analysis Tabs -->
+            <ul class="nav nav-tabs analysis-tabs" id="analysis-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="active" id="paga-tab" data-bs-toggle="tab" data-bs-target="#paga-panel" type="button" role="tab">
+                        <i class="fas fa-project-diagram tab-icon"></i> PAGA+Pseudotime Analysis
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button  id="velocity-tab" data-bs-toggle="tab" data-bs-target="#velocity-panel" type="button" role="tab">
+                        <i class="fas fa-arrow-right tab-icon"></i> Velocity Analysis
+                    </button>
+                </li>
+            </ul>
+            
+            <!-- Tab Content -->
+            <div class="tab-content" id="analysis-content">
+                <!-- PAGA Tab -->
+                <div class="tab-pane fade show active" id="paga-panel" role="tabpanel">
+                    <div class="algorithm-section">
+                        <div class="algorithm-header">
+                            <h4 class="algorithm-title">PAGA+Pseudotime Analysis</h4>
+                            <button class="btn btn-outline-primary" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#pagaParameters">
+                                <i class="fas fa-sliders-h me-1"></i> Adjust Parameters
+                            </button>
+                        </div>
+                        
+                        <div class="collapse" id="pagaParameters">
+                            <div class="parameters-form">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Number of neighbors:
+                                                <span class="info-badge" data-bs-toggle="tooltip" title="Controls connectivity resolution. Higher values create more connections between clusters.">
+                                                    <i class="fas fa-info-circle text-muted"></i>
+                                                </span>
+                                            </label>
+                                            <div class="parameter-row">
+                                                <input type="range" class="form-range" id="paga-neighbors-range" min="5" max="50" step="1" value="15">
+                                                <input type="number" class="form-control" id="paga-neighbors" value="15" min="5" max="50">
+                                            </div>
+                                            <div class="parameter-info">Range: 5-50, Default: 15</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Root Cluster Selection:
+                                                <span class="info-badge" data-bs-toggle="tooltip" title="Select the starting point for pseudotime calculation. By default, the largest cluster is used.">
+                                                    <i class="fas fa-info-circle text-muted"></i>
+                                                </span>
+                                            </label>
+                                            <select class="form-select" id="root-cluster">
+                                                <option value="auto" selected>Auto (Largest Cluster)</option>
+                                                <!-- Will be populated dynamically -->
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" onclick="runPAGAAnalysis()">
+                                    <i class="fas fa-sync-alt tab-icon"></i> Update PAGA+Pseudotime Analysis
+                                </button>
+                            </div>
+                        </div>
+                        <div id="paga-plot" class="plot-container"></div>
+                        <div id="pseudotime-plot" class="plot-container"></div>
+                    </div>
+                </div>
+                
+                <!-- Velocity Tab -->
+                <div class="tab-pane fade" id="velocity-panel" role="tabpanel">
+                    <div class="algorithm-section">
+                        <div class="algorithm-header">
+                            <h4 class="algorithm-title">Velocity Analysis</h4>
+                            <button class="btn btn-outline-primary" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#velocityParameters">
+                                <i class="fas fa-sliders-h tab-icon"></i> Adjust Parameters
+                            </button>
+                        </div>
+
+                        <div class="collapse" id="velocityParameters">
+                            <div class="parameters-form">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Smoothing Factor:
+                                                <span class="info-badge" data-bs-toggle="tooltip" title="Controls the smoothness of the velocity field. Higher values create smoother vector fields.">
+                                                    <i class="fas fa-info-circle text-muted"></i>
+                                                </span>
+                                            </label>
+                                            <div class="parameter-row">
+                                                <input type="range" class="form-range" id="velocity-smoothing-range" min="0.1" max="1" step="0.1" value="0.8">
+                                                <input type="number" class="form-control" id="velocity-smoothing" value="0.8" min="0.1" max="1" step="0.1">
+                                            </div>
+                                            <div class="parameter-info">Range: 0.1-1.0, Default: 0.8</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Arrow Density:
+                                                <span class="info-badge" data-bs-toggle="tooltip" title="Controls how many velocity arrows are displayed. Lower values show more arrows.">
+                                                    <i class="fas fa-info-circle text-muted"></i>
+                                                </span>
+                                            </label>
+                                            <select class="form-select" id="arrow-density">
+                                                <option value="50">High Density</option>
+                                                <option value="100" selected>Medium Density</option>
+                                                <option value="200">Low Density</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Arrow Scale:
+                                                <span class="info-badge" data-bs-toggle="tooltip" title="Adjusts the size of the velocity arrows.">
+                                                    <i class="fas fa-info-circle text-muted"></i>
+                                                </span>
+                                            </label>
+                                            <div class="parameter-row">
+                                                <input type="range" class="form-range" id="arrow-scale-range" min="0.5" max="2" step="0.1" value="1">
+                                                <input type="number" class="form-control" id="arrow-scale" value="1" min="0.5" max="2" step="0.1">
+                                            </div>
+                                            <div class="parameter-info">Range: 0.5-2.0, Default: 1.0</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary " onclick="runVelocityAnalysis()">
+                                    <i class="fas fa-sync-alt tab-icon"></i> Update Velocity Analysis
+                                </button>
+                            </div>
+                        </div>
+                        <div id="velocity-plot" class="plot-container"></div>
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+    
+        <!-- Help Modal -->
+        <div class="modal fade" id="helpModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-question-circle me-2"></i>Trajectory Analysis Help</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <h6>What is Trajectory Analysis?</h6>
+                        <p>Trajectory analysis helps reconstruct developmental processes and lineage relationships between cells based on their expression profiles. It can reveal how cells transition from one state to another.</p>
+                        
+                        <h6>PAGA+Pseudotime Analysis</h6>
+                        <p>PAGA (Partition-based Graph Abstraction) creates a simplified graph representation of the data where nodes are cell clusters and edges represent connections between them. It helps identify potential developmental paths.</p>
+                        <ul>
+                            <li><strong>Number of neighbors</strong>: Controls the resolution of the neighborhood graph. Higher values create more connections.</li>
+                            <li><strong>Root Cluster</strong>: The starting point for pseudotime calculation, typically representing the earliest developmental stage.</li>
+                        </ul>
+                        
+                        <h6>Velocity Analysis</h6>
+                        <p>Velocity analysis estimates the future state of cells based on their current positions in the embedding space. Arrows indicate the predicted direction of cellular development.</p>
+                        <ul>
+                            <li><strong>Smoothing Factor</strong>: Controls how much neighboring information is used to smooth the velocity vectors.</li>
+                            <li><strong>Arrow Density</strong>: Determines how many arrows are displayed in the visualization.</li>
+                            <li><strong>Arrow Scale</strong>: Adjusts the size of the velocity arrows.</li>
+                        </ul>
+                        
+                        <h6>Interpreting Results</h6>
+                        <ul>
+                            <li>In PAGA graphs, thicker edges indicate stronger connections between clusters.</li>
+                            <li>In pseudotime plots, color gradient represents developmental progression.</li>
+                            <li>In velocity plots, arrows show predicted future states of cells.</li>
+                        </ul>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay" style="display: none;">
+            <div class="spinner"></div>
+        </div>
+    
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/3.0.0/plotly.min.js"></script>
+        <!-- <script src="https://cdn.plot.ly/plotly-3.0.0.min.js"></script>  -->
+        <script>
+            const urlParams = new URLSearchParams(window.location.search);
+            const uuid = urlParams.get('uuid');
+            let pagaData = null;
+            let velocityData = null;
+            let clusterInfo = [];
+    
+            // Initialize tooltips
+            document.addEventListener('DOMContentLoaded', () => {
+                const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+                tooltipTriggerList.map(function (tooltipTriggerEl) {
+                    return new bootstrap.Tooltip(tooltipTriggerEl);
+                });
+                
+                // Link range inputs to number inputs
+                document.getElementById('paga-neighbors-range').addEventListener('input', function() {
+                    document.getElementById('paga-neighbors').value = this.value;
+                });
+                
+                document.getElementById('paga-neighbors').addEventListener('input', function() {
+                    document.getElementById('paga-neighbors-range').value = this.value;
+                });
+                
+                document.getElementById('velocity-smoothing-range').addEventListener('input', function() {
+                    document.getElementById('velocity-smoothing').value = this.value;
+                });
+                
+                document.getElementById('velocity-smoothing').addEventListener('input', function() {
+                    document.getElementById('velocity-smoothing-range').value = this.value;
+                });
+                
+                document.getElementById('arrow-scale-range').addEventListener('input', function() {
+                    document.getElementById('arrow-scale').value = this.value;
+                });
+                
+                document.getElementById('arrow-scale').addEventListener('input', function() {
+                    document.getElementById('arrow-scale-range').value = this.value;
+                });
+                
+                // Tab change event
+                document.querySelectorAll('button[data-bs-toggle="tab"]').forEach(tab => {
+                    tab.addEventListener('shown.bs.tab', function (event) {
+                        if (event.target.id === 'combined-tab') {
+                            createCombinedView();
+                        }
+                    });
+                });
+                document.getElementById('download-reports-btn').addEventListener('click', downloadReports);
+                
+                if (!uuid) {
+                    console.error('UUID not found in URL');
+                    return;
+                }
+                
+                // Load initial data
+                initializeAnalysis();
+            });
+    
+            async function initializeAnalysis() {
+                try {
+                    showLoading();
+                    await Promise.all([
+                        runPAGAAnalysis(true),
+                        runVelocityAnalysis(true)
+                    ]);
+                } catch (error) {
+                    console.error('Error during initial analysis:', error);
+                } finally {
+                    hideLoading();
+                }
+            }
+    
+            async function runPAGAAnalysis(isInitial = false) {
+                try {
+                    if (!isInitial) showLoading();
+                    const neighbors = parseInt(document.getElementById('paga-neighbors').value);
+                    const rootCluster = document.getElementById('root-cluster').value;
+                    
+                    const response = await fetch('/run_paga', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            uuid: uuid,
+                            neighbors: neighbors,
+                            root_cluster: rootCluster
+                        })
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    
+                    if (data.status === 'success') {
+                        pagaData = data.plotData;
+                        
+                        if (isInitial && data.clusterInfo) {
+                            populateClusterDropdown(data.clusterInfo);
+                        }
+                        
+                        Plotly.newPlot('paga-plot', JSON.parse(data.plotData.paga));
+                        Plotly.newPlot('pseudotime-plot', JSON.parse(data.plotData.pseudotime));
+                        
+                        window.addEventListener('resize', function() {
+                            Plotly.Plots.resize('paga-plot');
+                            Plotly.Plots.resize('pseudotime-plot');
+                        });
+                    } else {
+                        throw new Error(data.error || 'Unknown error occurred');
+                    }
+                } catch (error) {
+                    console.error('Error running PAGA+Pseudotime analysis:', error);
+                    showErrorMessage('paga-plot', 'Error running PAGA+Pseudotime analysis: ' + error.message);
+                    showErrorMessage('pseudotime-plot', 'Error running pseudotime analysis: ' + error.message);
+                } finally {
+                    if (!isInitial) hideLoading();
+                }
+            }
+    
+            async function runVelocityAnalysis(isInitial = false) {
+                try {
+                    const container = document.getElementById('velocity-plot');
+        
+                    container.style.display = 'none';
+                    await new Promise(resolve => requestAnimationFrame(resolve));
+                    container.style.display = 'block';
+                    if (!isInitial) showLoading();
+                    const smoothing = parseFloat(document.getElementById('velocity-smoothing').value);
+                    const arrowDensity = parseInt(document.getElementById('arrow-density').value);
+                    const arrowScale = parseFloat(document.getElementById('arrow-scale').value);
+                    
+                    const response = await fetch('/run_velocity', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            uuid: uuid,
+                            smoothing: smoothing,
+                            subsample: arrowDensity,
+                            scale: arrowScale
+                        })
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    
+                    if (data.status === 'success') {
+                        velocityData = data.plotData;
+                        
+                        Plotly.newPlot('velocity-plot', JSON.parse(data.plotData.velocity));
+                        
+                        window.addEventListener('resize', function() {
+                            Plotly.Plots.resize('velocity-plot');
+                        });
+                    } else {
+                        throw new Error(data.error || 'Unknown error occurred');
+                    }
+                    Plotly.relayout(container, {
+                        'width': container.offsetWidth,
+                        'height': container.offsetHeight
+                    });
+                    
+                    const ro = new ResizeObserver(entries => {
+                        Plotly.relayout(container, {
+                            'width': entries[0].contentRect.width,
+                            'height': entries[0].contentRect.height
+                        });
+                    });
+                    ro.observe(container);
+                } catch (error) {
+                    console.error('Error running velocity analysis:', error);
+                    showErrorMessage('velocity-plot', 'Error running velocity analysis: ' + error.message);
+                } finally {
+                    if (!isInitial) hideLoading();
+                }
+            }
+
+            document.getElementById('velocity-tab').addEventListener('shown.bs.tab', () => {
+                if (document.getElementById('velocity-plot').data) {
+                    Plotly.relayout('velocity-plot', {
+                        'width': document.getElementById('velocity-plot').offsetWidth,
+                        'height': document.getElementById('velocity-plot').offsetHeight
+                    });
+                }
+            });
+            
+            function populateClusterDropdown(clusters) {
+                clusterInfo = clusters;
+                const dropdown = document.getElementById('root-cluster');
+                
+                while (dropdown.options.length > 1) {
+                    dropdown.remove(1);
+                }
+                
+                clusters.forEach(cluster => {
+                    const option = document.createElement('option');
+                    option.value = cluster.id;
+                    option.textContent = `Cluster ${cluster.id} - ${cluster.cellType} (${cluster.cellCount} cells)`;
+                    dropdown.appendChild(option);
+                });
+            }
+    
+            function downloadReports() {
+                showLoading();
+                
+                fetch('/pdf_report2', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        uuid: uuid,
+                        pagaParams: {
+                            neighbors: parseInt(document.getElementById('paga-neighbors').value),
+                            root_cluster: document.getElementById('root-cluster').value
+                        },
+                        velocityParams: {
+                            smoothing: parseFloat(document.getElementById('velocity-smoothing').value),
+                            subsample: parseInt(document.getElementById('arrow-density').value),
+                            scale: parseFloat(document.getElementById('arrow-scale').value)
+                        }
+                    })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = url;
+                    a.download = `trajectory_report_${uuid}.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    hideLoading();
+                })
+                .catch(error => {
+                    console.error('Error downloading reports:', error);
+                    alert('Error downloading reports: ' + error.message);
+                    hideLoading();
+                });
+            }
+
+
+            function showErrorMessage(containerId, message) {
+                const container = document.getElementById(containerId);
+                container.innerHTML = `
+                    <div class="alert alert-danger m-3">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        ${message}
+                    </div>
+                `;
+            }
+
+            function showLoading() {
+                document.getElementById('loading-overlay').style.display = 'flex';
+            }
+
+            function hideLoading() {
+                document.getElementById('loading-overlay').style.display = 'none';
+            }
+        // nav tracker
+        document.addEventListener("DOMContentLoaded", function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navTracker = document.getElementById('navTracker');
+            const updateTrackerPosition = (link) => {
+                const position = link.parentElement.getBoundingClientRect();
+                navTracker.style.width = `${position.width}px`;
+                navTracker.style.left = `${position.left}px`;
+                navTracker.style.opacity = 1;
+            };
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    updateTrackerPosition(link);
+                });
+                link.addEventListener('mouseover', () => {
+                    updateTrackerPosition(link);
+                });
+                link.addEventListener('mouseout', () => {
+                    navTracker.style.opacity = 0; 
+                });
+            });
+
+            updateTrackerPosition(navLinks[0]);
+        });
+
+        function ClusterAnalysis() {
+            if (uuid) {
+                    window.location.href = `/result?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+        function ChooseToAnalysis() {
+            if (uuid) {
+                    window.location.href = `/application?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+        function ChooseToType() {
+            if (uuid) {
+                    window.location.href = `/type?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+        function ChooseToDiff() {
+            if (uuid) {
+                    window.location.href = `/application1?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+        function ChooseToTrace() {
+            if (uuid) {
+                    window.location.href = `/application2?uuid=${uuid}`;
+                } else {
+                    console.error('UUID not found in URL');
+                }
+            }
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+uuid,status,results
+18263968-12a8-4846-92f0-85324ccf6b8d,completed,/home/chenli/code/upload_result2/18263968-12a8-4846-92f0-85324ccf6b8d.npy
+642f4508-b2b2-4ecf-9bd4-0cdad18e580d,completed,/home/chenli/code/upload_result2/642f4508-b2b2-4ecf-9bd4-0cdad18e580d.npy
+0ed98b3f-1040-4868-88e9-5873a81423f9,completed,/home/chenli/code/upload_result2/0ed98b3f-1040-4868-88e9-5873a81423f9.npy
+e01f9f17-4598-477c-9829-05350d05b2b7,completed,/home/chenli/code/upload_result2/e01f9f17-4598-477c-9829-05350d05b2b7.npy
+901ece85-7104-4f1e-9ab5-39fa49b69456,completed,/home/chenli/code/upload_result2/901ece85-7104-4f1e-9ab5-39fa49b69456.npy
+fdff7dcc-8d6f-472c-aab8-b3ae3268bc26,completed,/home/chenli/code/upload_result2/fdff7dcc-8d6f-472c-aab8-b3ae3268bc26.npy
+af39e5e8-be3b-49ee-b985-d0911a5dadea,error,expected string or bytes-like object
+64b96819-b12c-46a1-b694-959979ffa2d9,completed,/home/chenli/code/upload_result2/64b96819-b12c-46a1-b694-959979ffa2d9.npy
+25b5a5e0-4719-42a4-8824-444957a8adcc,completed,/home/chenli/code/upload_result2/25b5a5e0-4719-42a4-8824-444957a8adcc.npy
+20d127a3-3f73-4788-8df3-fcb2f5850553,completed,/home/chenli/code/upload_result2/20d127a3-3f73-4788-8df3-fcb2f5850553.npy
+9ae1852c-acc9-456a-9063-51f60295b48e,error,unsupported operand type(s) for +: 'float' and 'str'
+840b54d2-0527-4734-83dd-2375b5dbcf5c,completed,/home/chenli/code/upload_result2/840b54d2-0527-4734-83dd-2375b5dbcf5c.npy
+fbf16ae5-80f1-46f1-8d93-f35b068809a6,completed,/home/chenli/code/upload_result2/fbf16ae5-80f1-46f1-8d93-f35b068809a6.npy
+2bfdf3e7-8025-4f28-a9cf-ff3f47ed0783,error,module 'magic' has no attribute 'MAGIC'
+0db4dbc0-7b9c-46db-a032-93e20109b3bf,error,module 'magic' has no attribute 'MAGIC'
+64491f9e-c790-480b-8499-03da67b0cb6f,completed,/home/chenli/code/upload_result2/64491f9e-c790-480b-8499-03da67b0cb6f.npy
+8ba6a5a2-448e-4d8d-ab27-92bd55ec7e7a,completed,/home/chenli/code/upload_result2/8ba6a5a2-448e-4d8d-ab27-92bd55ec7e7a.npy
+859ba318-3052-4819-b491-71a33e0a3da5,completed,/home/chenli/code/upload_result2/859ba318-3052-4819-b491-71a33e0a3da5.npy
+38aaba09-8129-475a-9075-b9a2c4cffbdd,error,No module named 'tensorflow'
+c682748b-d687-4ab7-8e69-5ad928a0bfdf,completed,/home/chenli/code/upload_result2/c682748b-d687-4ab7-8e69-5ad928a0bfdf.npy
+19c4b361-8e34-44e8-87a8-c73fd23f9021,completed,/home/chenli/code/upload_result2/19c4b361-8e34-44e8-87a8-c73fd23f9021.npy
+59bcec5b-aec2-4e54-8358-d0c7710a92ac,completed,/home/chenli/code/upload_result2/59bcec5b-aec2-4e54-8358-d0c7710a92ac.npy
+cd8affca-6a62-4293-b765-562d197b70f0,completed,/home/chenli/code/upload_result2/cd8affca-6a62-4293-b765-562d197b70f0.npy
+6b72a75b-7ad2-481a-821b-1fb482740049,completed,/home/chenli/code/upload_result2/6b72a75b-7ad2-481a-821b-1fb482740049.npy
+4b4a063f-bb6c-4207-854c-76b088b12116,completed,/home/chenli/code/upload_result2/4b4a063f-bb6c-4207-854c-76b088b12116.npy
+7fc6b073-3625-410b-8f8b-3b491a73f666,completed,/home/chenli/code/upload_result2/7fc6b073-3625-410b-8f8b-3b491a73f666.npy
+b5405c26-b31e-4560-bd4f-d7a6d8036596,completed,/home/chenli/code/upload_result2/b5405c26-b31e-4560-bd4f-d7a6d8036596.npy
+8c6cf931-d7c3-4c27-82c3-6a177f2e4c60,completed,/home/chenli/code/upload_result2/8c6cf931-d7c3-4c27-82c3-6a177f2e4c60.npy
+c4a70d6f-62f4-4cbd-a6c9-da794a6e1e94,completed,/home/chenli/code/upload_result2/c4a70d6f-62f4-4cbd-a6c9-da794a6e1e94.npy
+69ed2936-d66e-4e02-b38d-2172246bb0b9,completed,/home/chenli/code/upload_result2/69ed2936-d66e-4e02-b38d-2172246bb0b9.npy
+32ac5a6e-1140-44c2-9116-0b8a9486496b,completed,/home/chenli/code/upload_result2/32ac5a6e-1140-44c2-9116-0b8a9486496b.npy
+888e5c12-defc-4089-806b-c81b79a30b69,completed,/home/chenli/code/upload_result2/888e5c12-defc-4089-806b-c81b79a30b69.npy
+5e4971be-953f-4faf-98cf-887f60bb55e9,completed,/home/chenli/code/upload_result2/5e4971be-953f-4faf-98cf-887f60bb55e9.npy
+3c7e2f46-6778-4ea6-95b1-a6b0830d3a75,completed,/home/chenli/code/upload_result2/3c7e2f46-6778-4ea6-95b1-a6b0830d3a75.npy
+c7ca8ce3-389f-4b72-b962-7dabc99747d0,error,"{'123456': (501, b'Bad address syntax. http://service.mail.qq.com/cgi-bin/help?subtype=1&&id=20022&&no=1000730')}"
+5fab709c-90ef-45b6-8273-f4321f81cd02,completed,/home/chenli/code/upload_result2/5fab709c-90ef-45b6-8273-f4321f81cd02.npy
+ce7463dc-77f6-4bc6-b188-095d519112c9,error,unsupported operand type(s) for +: 'float' and 'str'
+98fe1a39-b3bb-4f51-82a6-4d5be2f252d9,error,unsupported operand type(s) for +: 'float' and 'str'
+a00565ec-f775-4a08-8afc-c3f1d4d25da5,error,unsupported operand type(s) for +: 'float' and 'str'
+bd692787-f311-4c6f-9825-e64a20550a7e,completed,/home/chenli/code/upload_result2/bd692787-f311-4c6f-9825-e64a20550a7e.npy
+a3a4b48c-4ad0-4a34-a670-7c288bde9826,completed,/home/chenli/code/upload_result2/a3a4b48c-4ad0-4a34-a670-7c288bde9826.npy
+13c69635-4095-4d9d-8a42-8a062e5e2586,completed,/home/chenli/code/upload_result2/13c69635-4095-4d9d-8a42-8a062e5e2586.npy
+13f40a02-1d56-44bd-9f2d-86a52db31b73,completed,/home/chenli/code/upload_result2/13f40a02-1d56-44bd-9f2d-86a52db31b73.npy
+4213c2ed-7b35-4090-9cdd-0006b2a9c0de,error,'<=' not supported between instances of 'float' and 'str'
+887c5a3b-9082-4b11-9286-ff2db4b827f2,error,'<=' not supported between instances of 'float' and 'str'
+49ea6057-4665-4704-96ad-523ac034209e,completed,/home/chenli/code/upload_result2/49ea6057-4665-4704-96ad-523ac034209e.npy
+696ac1ce-a427-4926-b772-7a3135bf36fb,completed,/home/chenli/code/upload_result2/696ac1ce-a427-4926-b772-7a3135bf36fb.npy
+52b5b5a2-b82b-4a13-8a82-15f65059ed7c,completed,/home/chenli/code/upload_result2/52b5b5a2-b82b-4a13-8a82-15f65059ed7c.npy
+d13e0814-0f7b-4989-992c-20b6f182b9bd,completed,/home/chenli/code/upload_result2/d13e0814-0f7b-4989-992c-20b6f182b9bd.npy
+3fb035e1-326a-418b-98c5-60486f548f73,completed,/home/chenli/code/upload_result2/3fb035e1-326a-418b-98c5-60486f548f73.npy
+565822a0-61ea-4951-aa08-21bd9491f92f,completed,/home/chenli/code/upload_result2/565822a0-61ea-4951-aa08-21bd9491f92f.npy
+62494499-0f89-48ea-a1e1-3e71e2c6ca0d,completed,/home/chenli/code/upload_result2/62494499-0f89-48ea-a1e1-3e71e2c6ca0d.npy
+a7d65f65-2136-4692-b8dc-537d2e8358f4,completed,/home/chenli/code/upload_result2/a7d65f65-2136-4692-b8dc-537d2e8358f4.npy
+a130e489-0ed6-4eeb-9078-cf45bce6700f,completed,/home/chenli/code/upload_result2/a130e489-0ed6-4eeb-9078-cf45bce6700f.npy
+900e4728-da7a-4c51-8a2f-9ea3fbe0b694,completed,/home/chenli/code/upload_result2/900e4728-da7a-4c51-8a2f-9ea3fbe0b694.npy
+5755bf79-93e3-4cda-b626-ae1e1b9e7337,completed,/home/chenli/code/upload_result2/5755bf79-93e3-4cda-b626-ae1e1b9e7337.npy
+a393a8fd-90f2-425e-9b43-5d8c18fe4614,completed,/home/chenli/code/upload_result2/a393a8fd-90f2-425e-9b43-5d8c18fe4614.npy
+5d13f6b9-d851-4441-9c69-f145935c79bc,completed,/home/chenli/code/upload_result2/5d13f6b9-d851-4441-9c69-f145935c79bc.npy
+f15c9dee-d860-4e31-93ea-afb5e3452721,completed,/home/chenli/code/upload_result2/f15c9dee-d860-4e31-93ea-afb5e3452721.npy
+14bcd0d8-c7ce-411d-be5a-68b1bdc26729,completed,/home/chenli/code/upload_result2/14bcd0d8-c7ce-411d-be5a-68b1bdc26729.npy
+a2bd5905-f2b3-482f-8b3b-94006d8203b7,completed,/home/chenli/code/upload_result2/a2bd5905-f2b3-482f-8b3b-94006d8203b7.npy
+e06b6a39-e9f1-4b5d-aadf-b1bed1c3dd33,completed,/home/chenli/code/upload_result2/e06b6a39-e9f1-4b5d-aadf-b1bed1c3dd33.npy
+8449210f-f534-4d08-bb81-b0438c9fc5fa,completed,/home/chenli/code/upload_result2/8449210f-f534-4d08-bb81-b0438c9fc5fa.npy
+96e6a166-4696-4ed2-869a-6cfa8f0eaaeb,completed,/home/chenli/code/upload_result2/96e6a166-4696-4ed2-869a-6cfa8f0eaaeb.npy
+1bb5a4e0-dd62-424b-912e-af3918691521,processing,
+c851bbb2-7aa8-452e-a2a4-15e6d33a9110,completed,/home/chenli/code/upload_result2/c851bbb2-7aa8-452e-a2a4-15e6d33a9110.npy
+89d63b64-2c5d-4b85-878a-ae4128c23af7,processing,
+01c91bd0-f7de-46b0-839a-403aba4905a9,processing,
+c08bf5c1-e170-4370-80b1-37e663a03f4c,processing,
+fdaa50a7-1794-4f97-8272-5a1bc93eb96d,processing,
+09b0bae6-2bcd-44f0-8a71-c0e64a5e7465,processing,
+a2c34c6e-b561-45f5-a510-e11767d3fb20,processing,
+30f7d6cc-9971-4705-8fdb-78e4b6e54654,processing,
+7e2420c9-d8be-4646-a246-e00dc6103ac1,processing,
+81500f08-c6e3-42ff-a082-d997408e0f2c,completed,/home/chenli/code/upload_result2/81500f08-c6e3-42ff-a082-d997408e0f2c.npy
+5383f1ce-8fd3-45ff-94aa-dc7ded9a3432,completed,/home/chenli/code/upload_result2/5383f1ce-8fd3-45ff-94aa-dc7ded9a3432.npy
+38b432d9-7849-42c9-87a6-3852a13888a8,completed,/home/chenli/code/upload_result2/38b432d9-7849-42c9-87a6-3852a13888a8.npy
+59b6361a-6c97-47cf-9d76-9895d3bb27fc,completed,/home/chenli/code/upload_result2/59b6361a-6c97-47cf-9d76-9895d3bb27fc.npy
+ba374bfb-b2c7-4aef-b4fc-8bf3ac42806a,completed,/home/chenli/code/upload_result2/ba374bfb-b2c7-4aef-b4fc-8bf3ac42806a.npy
+5899e90e-c47a-453a-b0d9-7b95a4a700a3,error,unsupported operand type(s) for +: 'float' and 'str'
+a0f5fbc5-d3a2-4261-aef5-d3bc8125ef26,completed,/home/chenli/code/upload_result2/a0f5fbc5-d3a2-4261-aef5-d3bc8125ef26.npy
+2381a48f-d0b2-4cbd-ae1f-8a6190521796,completed,/home/chenli/code/upload_result2/2381a48f-d0b2-4cbd-ae1f-8a6190521796.npy
+a19db930-2272-4ba8-afb7-b63b5567acf7,completed,/home/chenli/code/upload_result2/a19db930-2272-4ba8-afb7-b63b5567acf7.npy
+1c77ae25-5a80-4ac8-81cd-82f9df9aa6be,completed,/home/chenli/code/upload_result2/1c77ae25-5a80-4ac8-81cd-82f9df9aa6be.npy
+842301b4-a8c9-4ab6-9b89-99f635e045fd,completed,/home/chenli/code/upload_result2/842301b4-a8c9-4ab6-9b89-99f635e045fd.npy
+936a4b82-2b8f-4ead-8969-d3decd2786bc,completed,/home/chenli/code/upload_result2/936a4b82-2b8f-4ead-8969-d3decd2786bc.npy
+11dd772f-5178-4a5a-8f42-32950d9184c0,error,[Errno 2] No such file or directory: '/home/chenli/code/uploads/Peptides-raw.csv'
+1808abe9-0abe-4714-9845-8ac0aeda7aa8,error,[Errno 2] No such file or directory: '/home/chenli/code/uploads/Peptides-raw.csv'
+2767f4a8-c11d-4441-b76b-aae18f2e9cb7,error,[Errno 2] No such file or directory: '/home/chenli/code/uploads/Peptides-raw.csv'
+f5205cf1-3c7e-438d-a430-e7f6c6c1e69d,error,[Errno 2] No such file or directory: '/home/chenli/code/uploads/Peptides-raw.csv'
+f643be9c-a73f-4d47-bfcb-0771258da2c4,completed,/home/chenli/code/web_store/result/f643be9c-a73f-4d47-bfcb-0771258da2c4.npy
+2c0ea361-fd6e-404f-b20a-bf04e830c8e4,error,unsupported operand type(s) for +: 'float' and 'str'
+d4ee9322-c990-4634-9501-681777d1893f,completed,/home/chenli/code/web_store/result/d4ee9322-c990-4634-9501-681777d1893f.npy
+27e5fbce-e6ee-4c8e-aba0-f666d40afd6a,completed,/home/chenli/code/web_store/result/27e5fbce-e6ee-4c8e-aba0-f666d40afd6a.npy
+29bae070-9984-46df-b732-e4b486742679,completed,/home/chenli/code/web_store/result/29bae070-9984-46df-b732-e4b486742679.npy
+0854182f-fc00-40aa-956d-701beb4ac466,completed,/home/chenli/code/web_store/result/0854182f-fc00-40aa-956d-701beb4ac466.npy
+edbe195f-7750-4211-b1c2-99ba886ce573,completed,/home/chenli/code/web_store/result/edbe195f-7750-4211-b1c2-99ba886ce573.npy
+a3a6974f-e74a-4055-8d1e-3be3bfcfc58b,completed,/home/chenli/code/web_store/result/a3a6974f-e74a-4055-8d1e-3be3bfcfc58b.npy
+95fc4d7b-9ae4-4ea6-b72a-1aa0547a0566,completed,/home/chenli/code/web_store/result/95fc4d7b-9ae4-4ea6-b72a-1aa0547a0566.npy
+3a7cd9c2-0edb-49a2-bc8f-92a53fcf950d,completed,/home/chenli/code/web_store/result/3a7cd9c2-0edb-49a2-bc8f-92a53fcf950d.npy
+ac6f0962-e7c6-475b-a55b-0220d6ed1d79,completed,/home/chenli/code/web_store/result/ac6f0962-e7c6-475b-a55b-0220d6ed1d79.npy
+8362becf-bd56-4498-8399-50615beec0f1,completed,/home/chenli/code/web_store/result/8362becf-bd56-4498-8399-50615beec0f1.npy
+ab78786a-a70b-4b62-964a-235d109b4319,completed,/home/chenli/code/web_store/result/ab78786a-a70b-4b62-964a-235d109b4319.npy
+54138336-40da-42b4-ab24-8c4c81eb6783,completed,/home/chenli/code/web_store/result/54138336-40da-42b4-ab24-8c4c81eb6783.npy
+99f7577d-185a-4c37-8bba-006ae82448ec,completed,/home/chenli/code/web_store/result/99f7577d-185a-4c37-8bba-006ae82448ec.npy
+513a644d-992f-461a-ba15-8bbb6e917a6d,completed,/home/chenli/code/web_store/result/513a644d-992f-461a-ba15-8bbb6e917a6d.npy
+b1348207-b6d2-4e0b-9e6c-a375f08c2622,completed,/home/chenli/code/web_store/result/b1348207-b6d2-4e0b-9e6c-a375f08c2622.npy
+2b1ecf87-412c-4442-9ed7-788b5b0aaf65,completed,/home/chenli/code/web_store/result/2b1ecf87-412c-4442-9ed7-788b5b0aaf65.npy
+2b5a6213-bb69-4bdc-91fd-3a8f263ba7e7,completed,/home/chenli/code/web_store/result/2b5a6213-bb69-4bdc-91fd-3a8f263ba7e7.npy
+b51f9f39-a3a6-4f29-b6e3-84b1d056f078,completed,/home/chenli/code/web_store/result/b51f9f39-a3a6-4f29-b6e3-84b1d056f078.npy
+ae48e104-6c15-4505-9ccb-be0b73f1ad18,completed,/home/chenli/code/web_store/result/ae48e104-6c15-4505-9ccb-be0b73f1ad18.npy
+f0a8bea5-2440-4bdd-aa87-997180fd588d,completed,/home/chenli/code/web_store/result/f0a8bea5-2440-4bdd-aa87-997180fd588d.npy
+c879ffff-e72e-4263-b4df-cdab6eedefa8,completed,/home/chenli/code/web_store/result/c879ffff-e72e-4263-b4df-cdab6eedefa8.npy
+4da9b77a-b01b-420b-b5ff-a787c2f3ea04,completed,/home/chenli/code/web_store/result/4da9b77a-b01b-420b-b5ff-a787c2f3ea04.npy
+822f01a8-8072-4cd7-ac3a-471f49111943,completed,/home/chenli/code/web_store/result/822f01a8-8072-4cd7-ac3a-471f49111943.npy
+0871119c-1a1d-4263-83c3-41cd0fd4d137,completed,/home/chenli/code/web_store/result/0871119c-1a1d-4263-83c3-41cd0fd4d137.npy
+cb327d8a-5d90-49c9-96a6-132f5fa67cb8,completed,/home/chenli/code/web_store/result/cb327d8a-5d90-49c9-96a6-132f5fa67cb8.npy
+9ea8a427-6b6b-4d66-93b0-ba0519ae91e2,completed,/home/chenli/code/web_store/result/9ea8a427-6b6b-4d66-93b0-ba0519ae91e2.npy
+5de39db9-2187-4200-8324-5bb4e934d2c4,completed,/home/chenli/code/web_store/result/5de39db9-2187-4200-8324-5bb4e934d2c4.npy
+6bc85c67-6843-4704-be35-f07b9547f74c,completed,/home/chenli/code/web_store/result/6bc85c67-6843-4704-be35-f07b9547f74c.npy
+fed52c5e-c4d8-433b-a792-482c1975279a,completed,/home/chenli/code/web_store/result/fed52c5e-c4d8-433b-a792-482c1975279a.npy
+81afeda7-b1b4-45fe-9414-a9f16e9cfb3a,processing,
+e5824f7e-02cc-4dc9-abc1-ee6d3fc23701,completed,/home/chenli/code/web_store/result/e5824f7e-02cc-4dc9-abc1-ee6d3fc23701.npy
+650564df-be7a-41ca-ab0e-9423684d5cae,completed,/home/chenli/code/web_store/result/650564df-be7a-41ca-ab0e-9423684d5cae.npy
+cc55d9a0-5a70-4612-9cf3-7ca0515176b6,completed,/home/chenli/code/web_store/result/cc55d9a0-5a70-4612-9cf3-7ca0515176b6.npy
+8a4d92d8-463e-404a-9991-4ea4631fcc7a,completed,/home/chenli/code/web_store/result/8a4d92d8-463e-404a-9991-4ea4631fcc7a.npy
+3693989f-e37b-4f6a-9712-1e99898a6d2a,error,"Shape of passed values is (3042, 1490), indices imply (3042, 1491)"
+29040444-e8be-47ff-b5ee-0bfeb9baf5e0,error,"Shape of passed values is (3042, 1490), indices imply (3042, 1491)"
+4e25a4a3-6435-4959-9856-28ec1efd65dc,completed,/home/chenli/code/web_store/result/4e25a4a3-6435-4959-9856-28ec1efd65dc.npy
+31d815cc-7e91-4d5c-b9cc-be51078b9fef,completed,/home/chenli/code/web_store/result/31d815cc-7e91-4d5c-b9cc-be51078b9fef.npy
+03a4d70d-8c0d-4f36-aa3f-c2b3006edd05,completed,/home/chenli/code/web_store/result/03a4d70d-8c0d-4f36-aa3f-c2b3006edd05.npy
+d52363ee-668f-496c-af25-6bd57fd1efb1,completed,/home/chenli/code/web_store/result/d52363ee-668f-496c-af25-6bd57fd1efb1.npy
+6c7829c9-54b5-48da-a596-82ad49603392,completed,/home/chenli/code/web_store/result/6c7829c9-54b5-48da-a596-82ad49603392.npy
+b361c6a0-27b2-4254-bfe6-c6072ea3bd6f,completed,/home/chenli/code/web_store/result/b361c6a0-27b2-4254-bfe6-c6072ea3bd6f.npy
+80f09f47-9394-4123-b64f-59c2a41da72d,completed,/home/chenli/code/web_store/result/80f09f47-9394-4123-b64f-59c2a41da72d.npy
+71e07482-069d-487d-a658-39bfee22a548,error,"one of the variables needed for gradient computation has been modified by an inplace operation: [torch.cuda.FloatTensor [1, 1]], which is output 0 of AsStridedBackward0, is at version 4; expected version 3 instead. Hint: enable anomaly detection to find the operation that failed to compute its gradient, with torch.autograd.set_detect_anomaly(True)."
+78591869-10e0-4291-a0ee-19de2ea5a888,completed,/home/chenli/code/web_store/result/78591869-10e0-4291-a0ee-19de2ea5a888.npy
+99b916d2-d316-4a25-80bc-66083f6b8070,completed,/home/chenli/code/web_store/result/99b916d2-d316-4a25-80bc-66083f6b8070.npy
+31053e2b-6013-4f86-a91c-84ff2511cd3e,completed,/home/chenli/code/web_store/result/31053e2b-6013-4f86-a91c-84ff2511cd3e.npy
+76b7d781-95ef-43a6-ad19-cec1f7135bda,completed,/home/chenli/code/web_store/result/76b7d781-95ef-43a6-ad19-cec1f7135bda.npy
+2a336555-1a25-4565-9857-023b57b458cc,completed,/home/chenli/code/web_store/result/2a336555-1a25-4565-9857-023b57b458cc.npy
+516ce45d-30b9-432f-800d-674b3cc741ad,completed,/home/chenli/code/web_store/result/516ce45d-30b9-432f-800d-674b3cc741ad.npy
+f4ec7ae1-901a-48db-a64b-9b394c6779ef,error,unsupported operand type(s) for +: 'float' and 'str'
+154ea2f9-03c3-453d-960a-6d9f3ac32560,error,unsupported operand type(s) for +: 'float' and 'str'
+99917c8e-72e7-42a7-adc3-6898a37c280b,completed,/home/chenli/code/web_store/result/99917c8e-72e7-42a7-adc3-6898a37c280b.npy
+69eb905a-c368-48ae-8a54-2883e3dacc1b,completed,/home/chenli/code/web_store/result/69eb905a-c368-48ae-8a54-2883e3dacc1b.npy
+432871b1-349a-42e6-8ff7-e4fd2a0da9dd,completed,/home/chenli/code/web_store/result/432871b1-349a-42e6-8ff7-e4fd2a0da9dd.npy
+6517d228-06af-42f7-ad16-bb56db11642e,completed,/home/chenli/code/web_store/result/6517d228-06af-42f7-ad16-bb56db11642e.npy
+1798b55e-3af4-493a-a898-7440c5ff7ead,completed,/home/chenli/code/web_store/result/1798b55e-3af4-493a-a898-7440c5ff7ead.npy
+4e0a4e2b-7a1b-4c98-915d-471987778f0a,completed,/home/chenli/code/web_store/result/4e0a4e2b-7a1b-4c98-915d-471987778f0a.npy
+7dbc99ae-20ca-45e9-8c05-0a87c7cbf8de,completed,/home/chenli/code/web_store/result/7dbc99ae-20ca-45e9-8c05-0a87c7cbf8de.npy
+370fdc4f-523f-4301-ae96-301c67b747b2,completed,/home/chenli/code/web_store/result/370fdc4f-523f-4301-ae96-301c67b747b2.npy
+8b9670aa-cfe0-4b8f-9b6d-a8127945c302,error,No module named 'tensorflow'
+dd67d126-9fde-47e5-8923-9dbbb58ceaf7,error,No module named 'tensorflow'
+e86977ab-fce2-4c32-8a0e-a4fb1614b569,completed,/home/chenli/code/web_store/result/e86977ab-fce2-4c32-8a0e-a4fb1614b569.npy
+3d54ee18-57d6-4a6f-a5ec-7f0e3853ac89,error,No module named 'tensorflow'
+ac39c884-4395-42f7-bdcc-0347b9d2c2b3,completed,/home/chenli/code/web_store/result/ac39c884-4395-42f7-bdcc-0347b9d2c2b3.npy
+da85b8b1-e73b-4864-87dc-01d19b9e9940,error,No module named 'tensorflow'
+5ad7e68b-fe3e-4b89-b90e-e5d05380378b,error,"{{function_node __wrapped__FloorMod_device_/job:localhost/replica:0/task:0/device:GPU:0}} 'cuLaunchKernel(function, gridX, gridY, gridZ, blockX, blockY, blockZ, 0, reinterpret_cast<CUstream>(stream), params, nullptr)' failed with 'CUDA_ERROR_INVALID_HANDLE' [Op:FloorMod] name: "
+d4cf013b-23ad-4738-b670-63e63c711051,completed,/home/chenli/code/web_store/result/d4cf013b-23ad-4738-b670-63e63c711051.npy
+5e0639bf-ce14-4f1f-9687-5f3ac9c53728,completed,/home/chenli/code/web_store/result/5e0639bf-ce14-4f1f-9687-5f3ac9c53728.npy
+ec5dbf1d-927f-45a1-9196-4f134f385b28,completed,/home/chenli/code/web_store/result/ec5dbf1d-927f-45a1-9196-4f134f385b28.npy
+989051b3-9efe-4091-a805-46532ec2691f,error,module 'magic' has no attribute 'MAGIC'
+dbc46ae6-8517-4820-bb7e-2af96efc50e1,completed,/home/chenli/code/web_store/result/dbc46ae6-8517-4820-bb7e-2af96efc50e1.npy
+0016b06f-37dc-4da5-a5cd-4722ca04b6db,completed,/home/chenli/code/web_store/result/0016b06f-37dc-4da5-a5cd-4722ca04b6db.npy
+14a687b6-144e-4e49-95be-736c95be4b2f,error,"{{function_node __wrapped__FloorMod_device_/job:localhost/replica:0/task:0/device:GPU:0}} 'cuLaunchKernel(function, gridX, gridY, gridZ, blockX, blockY, blockZ, 0, reinterpret_cast<CUstream>(stream), params, nullptr)' failed with 'CUDA_ERROR_INVALID_HANDLE' [Op:FloorMod] name: "
+9266cf72-1021-43e2-b8dd-232c587fbcf1,completed,/home/chenli/code/web_store/result/9266cf72-1021-43e2-b8dd-232c587fbcf1.npy
+918c6a22-9c57-4aef-aa68-8aee47a3d6f9,completed,/home/chenli/code/web_store/result/918c6a22-9c57-4aef-aa68-8aee47a3d6f9.npy
+247c89e4-04fb-4c40-9da4-0e7d9bbdc5cb,completed,/home/chenli/code/web_store/result/247c89e4-04fb-4c40-9da4-0e7d9bbdc5cb.npy
+de56f4e1-c27d-44ab-83c5-bb4e41a02262,completed,/home/chenli/code/web_store/result/de56f4e1-c27d-44ab-83c5-bb4e41a02262.npy
+01dbf5d9-4eee-4d79-a989-6e0924cd7389,completed,/home/chenli/code/web_store/result/01dbf5d9-4eee-4d79-a989-6e0924cd7389.npy
+3acca86a-60c5-4a0f-b76f-aa86365b60fd,completed,/home/chenli/code/web_store/result/3acca86a-60c5-4a0f-b76f-aa86365b60fd.npy
+b781b273-27b1-4230-bf2b-5bcd7df2d73d,error,module 'magic' has no attribute 'MAGIC'
+32fab2bc-ccbb-4bd5-9b8c-409248c68877,completed,/home/chenli/code/web_store/result/32fab2bc-ccbb-4bd5-9b8c-409248c68877.npy
+37c4ebe9-0cec-465e-903b-06e089f1ccca,completed,/home/chenli/code/web_store/result/37c4ebe9-0cec-465e-903b-06e089f1ccca.npy
+cf1cb617-f69d-410c-a081-5688e9459ad7,error,Cannot save file into a non-existent directory: '/home/chenli/code/web_store/feature'
+d201fe2d-b9ac-4477-83c6-6b89ff718921,error,[Errno 2] No such file or directory: '/home/chenli/code/web_store/result/d201fe2d-b9ac-4477-83c6-6b89ff718921.npy'
+318c81bf-6094-4f38-946a-672f97a6a32e,completed,/home/chenli/code/web_store/result/318c81bf-6094-4f38-946a-672f97a6a32e.npy
+2b3cbe8a-63db-4c90-b42c-af59299bffc2,completed,/home/chenli/code/web_store/result/2b3cbe8a-63db-4c90-b42c-af59299bffc2.npy
+16306b90-9991-41f7-9af9-3a0c0536cd03,completed,/home/chenli/code/web_store/result/16306b90-9991-41f7-9af9-3a0c0536cd03.npy
+a5f00f6d-9e14-484f-928f-ce78e7ed6162,error,mat1 and mat2 shapes cannot be multiplied (256x2700 and 3100x3000)
+04b97774-4abb-4b31-b0a9-8a702bcf9306,error,[Errno 13] Permission denied: '/04b97774-4abb-4b31-b0a9-8a702bcf9306.npy'
+5aff5652-2f16-4b8d-8fc1-264b348fe6af,error,[Errno 13] Permission denied: '/5aff5652-2f16-4b8d-8fc1-264b348fe6af.npy'
+429ec156-dea5-4d2b-945f-964f9497d3c3,completed,/home/chenli/code/web_store/result/429ec156-dea5-4d2b-945f-964f9497d3c3.npy
+d2fbb952-5fee-4b2f-8f61-d67d6124be57,error,unsupported operand type(s) for +: 'float' and 'str'
+ea406ba1-cb5a-4353-bbe9-8b98c03e3077,error,unsupported operand type(s) for +: 'float' and 'str'
+05522e17-d4e7-48f3-8479-418cf682129b,error,unsupported operand type(s) for +: 'float' and 'str'
+08f3b6a0-6216-4100-8851-1ba5422a8787,completed,/home/chenli/code/web_store/result/08f3b6a0-6216-4100-8851-1ba5422a8787.npy
+b24b70e8-1e99-4f60-a10f-e95b9bc30183,completed,/home/chenli/code/web_store/result/b24b70e8-1e99-4f60-a10f-e95b9bc30183.npy
+9b16e372-9b22-4e46-8b90-97dbc637c0df,completed,/home/chenli/code/web_store/result/9b16e372-9b22-4e46-8b90-97dbc637c0df.npy
+4f860d13-6129-4f43-aa4f-999b127e2720,error,"{{function_node __wrapped__FloorMod_device_/job:localhost/replica:0/task:0/device:GPU:0}} 'cuLaunchKernel(function, gridX, gridY, gridZ, blockX, blockY, blockZ, 0, reinterpret_cast<CUstream>(stream), params, nullptr)' failed with 'CUDA_ERROR_INVALID_HANDLE' [Op:FloorMod] name: "
+ae5864fe-005d-4764-b132-725b96dca9c2,error,module 'magic' has no attribute 'MAGIC'
+aa32f0a5-8d07-486f-836c-cddb0f9b161e,error,[Errno 13] Permission denied: '/aa32f0a5-8d07-486f-836c-cddb0f9b161e.npy'
+2b9d079d-cb30-4c76-8d54-66033d07b81d,error,[Errno 13] Permission denied: '/2b9d079d-cb30-4c76-8d54-66033d07b81d.npy'
+14cb2644-f579-4239-97d2-e685d99ec96c,error,"can't convert np.ndarray of type numpy.object_. The only supported types are: float64, float32, float16, complex64, complex128, int64, int32, int16, int8, uint64, uint32, uint16, uint8, and bool."
+ed601d45-05ff-4337-92e4-c019ea97a812,error,"can't convert np.ndarray of type numpy.object_. The only supported types are: float64, float32, float16, complex64, complex128, int64, int32, int16, int8, uint64, uint32, uint16, uint8, and bool."
+99dd62be-e1ad-441e-b755-6939fb5b54a0,error,"can't convert np.ndarray of type numpy.object_. The only supported types are: float64, float32, float16, complex64, complex128, int64, int32, int16, int8, uint64, uint32, uint16, uint8, and bool."
+82579ccb-dd92-4a6b-9c2d-cdfe0524fe82,error,"can't convert np.ndarray of type numpy.object_. The only supported types are: float64, float32, float16, complex64, complex128, int64, int32, int16, int8, uint64, uint32, uint16, uint8, and bool."
+6aa55861-ab2e-4b6d-b742-855ac312d75d,error,"can't convert np.ndarray of type numpy.object_. The only supported types are: float64, float32, float16, complex64, complex128, int64, int32, int16, int8, uint64, uint32, uint16, uint8, and bool."
+4c8dc6cf-2844-4f21-9316-1655b9c3d219,error,"can't convert np.ndarray of type numpy.object_. The only supported types are: float64, float32, float16, complex64, complex128, int64, int32, int16, int8, uint64, uint32, uint16, uint8, and bool."
+2762dbf1-a541-4aa9-99c3-d41ee08a9030,completed,/home/chenli/code/web_store/result/2762dbf1-a541-4aa9-99c3-d41ee08a9030.npy
+01b3fe7d-4e1c-4bf3-8194-e2c896c5c05d,error,"{{function_node __wrapped__FloorMod_device_/job:localhost/replica:0/task:0/device:GPU:0}} 'cuLaunchKernel(function, gridX, gridY, gridZ, blockX, blockY, blockZ, 0, reinterpret_cast<CUstream>(stream), params, nullptr)' failed with 'CUDA_ERROR_INVALID_HANDLE' [Op:FloorMod] name: "
+9c618cc8-7fed-402a-894b-10c0e4dce978,completed,/home/chenli/code/web_store/result/9c618cc8-7fed-402a-894b-10c0e4dce978.npy
+f295301a-36d3-42e6-80f6-adf7d8b81fce,error,mat1 and mat2 shapes cannot be multiplied (224x2300 and 3100x3000)
+f62b2ae0-7139-44d0-be0a-e961da1f91ba,completed,/home/chenli/code/web_store/result/f62b2ae0-7139-44d0-be0a-e961da1f91ba.npy
+5b00c928-ab48-48c2-b56b-2705bc067e18,error,module 'magic' has no attribute 'MAGIC'
+ecc0e784-a71f-4b3e-aa7e-d59d734d5dfe,completed,/home/chenli/code/web_store/result/ecc0e784-a71f-4b3e-aa7e-d59d734d5dfe.npy
+03f5b89b-014b-4e91-9df0-3ab56651d854,completed,/home/chenli/code/web_store/result/03f5b89b-014b-4e91-9df0-3ab56651d854.npy
+8b736f63-e874-49b0-b58d-7c94e9b78793,completed,/home/chenli/code/web_store/result/8b736f63-e874-49b0-b58d-7c94e9b78793.npy
+f33b98e2-766c-44e1-962c-488fe8d71dde,error,"{{function_node __wrapped__FloorMod_device_/job:localhost/replica:0/task:0/device:GPU:0}} 'cuLaunchKernel(function, gridX, gridY, gridZ, blockX, blockY, blockZ, 0, reinterpret_cast<CUstream>(stream), params, nullptr)' failed with 'CUDA_ERROR_INVALID_HANDLE' [Op:FloorMod] name: "
+07e235a8-f20d-4ea7-9191-b45fe022910f,error,"no supported conversion for types: (dtype('float64'), dtype('O'))"
+2cdc9efa-0651-405e-9fa3-33e5b0fef7f1,completed,/home/chenli/code/web_store/result/2cdc9efa-0651-405e-9fa3-33e5b0fef7f1.npy
+ee9f3407-4876-4b18-be9e-e31830b096d7,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+f57885e0-a79b-48c8-b756-26762fd82ec3,completed,/home/chenli/code/web_store/result/f57885e0-a79b-48c8-b756-26762fd82ec3.npy
+ea767e23-2c57-4526-8da2-3a15fa018ded,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+e1c0485e-ff1b-4196-a585-cdcdd000bdbc,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+4b324055-a006-49a0-b016-02c9a9824ce1,completed,/home/chenli/code/web_store/result/4b324055-a006-49a0-b016-02c9a9824ce1.npy
+04d6c20f-702d-4889-816d-450927a3a88d,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+da214d15-1a53-435a-844c-bcadbe7a4622,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+fa12ce65-2c29-443a-814b-e601d0048b84,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+2c39e009-f751-4f05-8053-a1715bc47c7b,completed,/home/chenli/code/web_store/result/2c39e009-f751-4f05-8053-a1715bc47c7b.npy
+c34ddf7e-8f4b-40f4-93e6-10956fc3ba85,completed,/home/chenli/code/web_store/result/c34ddf7e-8f4b-40f4-93e6-10956fc3ba85.npy
+8347467e-efc4-4cb5-a03b-0916173e9b14,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+2dac0e07-b19a-47f4-b568-6535d7c04722,completed,/home/chenli/code/web_store/result/2dac0e07-b19a-47f4-b568-6535d7c04722.npy
+b68d66d1-772b-4574-b096-6728571143ca,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+13d6f89b-1f49-47ea-9e14-a177894bec1b,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+97a7a745-de62-4751-8814-5c6ebf907ae5,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+7f61fbd3-4db6-485f-817d-1cdd5ecd1ae1,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+7a5f036a-87ba-4fe5-a221-1f5a9a1f44c1,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+591703ca-e748-4cdd-bdbb-2a5e18c55754,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+c91a305b-4357-4cee-aa52-dde8559503af,completed,/home/chenli/code/web_store/result/c91a305b-4357-4cee-aa52-dde8559503af.npy
+9b352f7b-3caf-4bc3-a2d3-a2e1595fa039,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+4a10b454-03d5-4573-8683-10e5c6153dfb,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+cc159a9a-1574-4130-8b31-03d54d15cea3,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+0f2b56f0-6793-47a1-8af2-3100636782d3,completed,/home/chenli/code/web_store/result/0f2b56f0-6793-47a1-8af2-3100636782d3.npy
+0bd0095d-b090-46e8-8d70-0e64cd153b44,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+f2316141-0ab3-4f14-bbb6-2992d3638cee,error,mat1 and mat2 shapes cannot be multiplied (256x2300 and 3100x3000)
+b201bdc1-ceec-4c6f-8e54-8fa82388417a,error,mat1 and mat2 shapes cannot be multiplied (256x2700 and 3100x3000)
+94cd445f-7ee8-47ac-9b6f-857ef083928b,error,expected string or bytes-like object
+c88aaaa3-737f-4d88-8d99-a2e7cb866c11,error,mat1 and mat2 shapes cannot be multiplied (256x2600 and 3100x3000)
+4628fc42-1938-4dda-922e-b6fe9df692ff,completed,/home/chenli/code/web_store/result/4628fc42-1938-4dda-922e-b6fe9df692ff.npy
+5c80cade-fa57-4b8e-852a-87e5c8dedb44,error,expected string or bytes-like object
+c644d497-f485-4d50-a578-f3bf45b7ca89,completed,/home/chenli/code/web_store/result/c644d497-f485-4d50-a578-f3bf45b7ca89.npy
+deb1009c-4d25-495a-9f08-11f56707aab9,completed,/home/chenli/code/web_store/result/deb1009c-4d25-495a-9f08-11f56707aab9.npy
+4c513144-ba1e-4ce4-b43b-c7070858f143,completed,/home/chenli/code/web_store/result/4c513144-ba1e-4ce4-b43b-c7070858f143.npy
+7cdab868-62c5-43a5-b879-1a884889e392,completed,/home/chenli/code/web_store/result/7cdab868-62c5-43a5-b879-1a884889e392.npy
+b6909bc2-9ac7-47bd-acd1-e6f1927c9813,completed,/home/chenli/code/web_store/result/b6909bc2-9ac7-47bd-acd1-e6f1927c9813.npy
+cfd498d4-6538-45c9-9b41-c5b3c207d84a,error,"{{function_node __wrapped__FloorMod_device_/job:localhost/replica:0/task:0/device:GPU:0}} 'cuLaunchKernel(function, gridX, gridY, gridZ, blockX, blockY, blockZ, 0, reinterpret_cast<CUstream>(stream), params, nullptr)' failed with 'CUDA_ERROR_INVALID_HANDLE' [Op:FloorMod] name: "
+b3e76c08-82a3-4fd1-b142-a7f7e7fb4802,error,expected string or bytes-like object
+05bd5e7d-2b7c-453b-8b93-b62a8ec4eb0b,error,expected string or bytes-like object
+dd98df16-3c1f-4972-a97d-e534f3112bc9,error,expected string or bytes-like object
+23bcf343-8e66-4f0b-a548-ce041246478e,completed,/home/chenli/code/web_store/result/23bcf343-8e66-4f0b-a548-ce041246478e.npy
+730ba65e-a24f-4222-9b04-1981018a02ff,completed,/home/chenli/code/web_store/result/730ba65e-a24f-4222-9b04-1981018a02ff.npy
+225b6659-d6ac-4966-9267-18969e709f72,error,expected string or bytes-like object
+efb61764-7cc0-4618-9fd1-b6a660855163,error,expected string or bytes-like object
+2f511d89-d582-4257-ab87-abe2f6615b07,error,expected string or bytes-like object
+6d998497-f8a5-473e-a29d-a1a7281cd80e,completed,/home/chenli/code/web_store/result/6d998497-f8a5-473e-a29d-a1a7281cd80e.npy
+29598624-4897-4499-b1d4-060f16e0aa11,completed,/home/chenli/code/web_store/result/29598624-4897-4499-b1d4-060f16e0aa11.npy
+789cea32-2787-494f-ba59-670d96424093,error,expected string or bytes-like object
+0d78ebb7-22ce-450d-bd82-eef0fd17c6d3,error,expected string or bytes-like object
+39c3028a-16f4-4a9f-9d90-4d53902067a4,error,expected string or bytes-like object
+ce5fec44-9d6c-4be3-8ec5-ee49e20c4bff,completed,/home/chenli/code/web_store/result/ce5fec44-9d6c-4be3-8ec5-ee49e20c4bff.npy
+e04043fa-173f-42df-9c47-f7c703abd29a,completed,/home/chenli/code/web_store/result/e04043fa-173f-42df-9c47-f7c703abd29a.npy
+a2501a42-a4bc-40bb-a64c-6468f1c0e391,completed,/home/chenli/code/web_store/result/a2501a42-a4bc-40bb-a64c-6468f1c0e391.npy
+b0d1f693-7dcf-4b32-8865-763235543e79,error,expected string or bytes-like object
+edc17a69-3f67-4169-a092-ae6a48d17aeb,completed,/home/chenli/code/web_store/result/edc17a69-3f67-4169-a092-ae6a48d17aeb.npy
+7d7e0d8e-e391-4c79-8520-00526b50b53a,completed,/home/chenli/code/web_store/result/7d7e0d8e-e391-4c79-8520-00526b50b53a.npy
+16c87905-bda3-4c38-821c-5858c411869c,error,expected string or bytes-like object
+f535dfd4-bdb6-4378-91de-b5f471ac52f2,completed,/home/chenli/code/web_store/result/f535dfd4-bdb6-4378-91de-b5f471ac52f2.npy
+9db4ac60-34ed-4743-8630-42d9558b39a1,completed,/home/chenli/code/web_store/result/9db4ac60-34ed-4743-8630-42d9558b39a1.npy
+83ac5751-9c47-44c8-a51f-cb04a9fa37eb,completed,/home/chenli/code/web_store/result/83ac5751-9c47-44c8-a51f-cb04a9fa37eb.npy
+d6db7847-cfd3-474f-b5fb-245bfd14ddd9,completed,/home/chenli/code/web_store/result/d6db7847-cfd3-474f-b5fb-245bfd14ddd9.npy
+1a39d8bb-fe1f-44c1-adef-7bd60ee7ab4d,completed,/home/chenli/code/web_store/result/1a39d8bb-fe1f-44c1-adef-7bd60ee7ab4d.npy
+e6a6c16c-548e-4240-9d51-116930737c1e,error,expected string or bytes-like object
+847a3c92-43c2-4071-aef7-22167eff35b6,completed,/home/chenli/code/web_store/result/847a3c92-43c2-4071-aef7-22167eff35b6.npy
+0e65b38e-934b-45ec-83a2-cd148393f468,completed,/home/chenli/code/web_store/result/0e65b38e-934b-45ec-83a2-cd148393f468.npy
+21566644-435e-4952-90c9-e90ef394bf07,completed,/home/chenli/code/web_store/result/21566644-435e-4952-90c9-e90ef394bf07.npy
+92a97fe9-40ad-4472-8033-6a32934dc2e7,completed,/data/singlecell/web_store/result/92a97fe9-40ad-4472-8033-6a32934dc2e7.npy
+8b0d40bf-df25-47a1-a1d3-d6724086dc4e,completed,/data/singlecell/web_store/result/8b0d40bf-df25-47a1-a1d3-d6724086dc4e.npy
+b9bafaa6-fda2-465a-824d-1aba40e876d0,completed,/data/singlecell/web_store/result/b9bafaa6-fda2-465a-824d-1aba40e876d0.npy
+87963b15-00be-4329-ba43-8448b1f2e0ba,completed,/data/singlecell/web_store/result/87963b15-00be-4329-ba43-8448b1f2e0ba.npy
+fd92b0a1-4c5e-4cd2-931c-f3e9a2ff618e,completed,/data/singlecell/web_store/result/fd92b0a1-4c5e-4cd2-931c-f3e9a2ff618e.npy
+149792d7-820f-4560-893f-10b808ad30f6,completed,/data/singlecell/web_store/result/149792d7-820f-4560-893f-10b808ad30f6.npy
+a8f8e70e-d445-4723-a69d-a37f1e753206,completed,/data/singlecell/web_store/result/a8f8e70e-d445-4723-a69d-a37f1e753206.npy
+cb9a18c7-00c3-4301-b3f0-7b93c1842bcf,completed,/data/singlecell/web_store/result/cb9a18c7-00c3-4301-b3f0-7b93c1842bcf.npy
+354f6b41-6ca5-49fb-9b10-bbafe58fa991,completed,/data/singlecell/web_store/result/354f6b41-6ca5-49fb-9b10-bbafe58fa991.npy
+423b8dfa-63df-4607-b726-14a8f731721d,completed,/data/singlecell/web_store/result/423b8dfa-63df-4607-b726-14a8f731721d.npy
+50e3204f-10e4-4962-8501-c8e56d25531c,completed,/data/singlecell/web_store/result/50e3204f-10e4-4962-8501-c8e56d25531c.npy
+95946ef2-009d-4b3f-9cba-c7420dcb84f4,completed,/data/singlecell/web_store/result/95946ef2-009d-4b3f-9cba-c7420dcb84f4.npy
+9b0fb92a-7635-4e32-9e94-701cb3ce7e01,completed,/data/singlecell/web_store/result/9b0fb92a-7635-4e32-9e94-701cb3ce7e01.npy
+b27976d4-e811-4bef-a4ab-ad6df7903b25,completed,/data/singlecell/web_store/result/b27976d4-e811-4bef-a4ab-ad6df7903b25.npy
+a358c3c4-22b9-47c8-80c1-c0fda6e02a18,completed,/data/singlecell/web_store/result/a358c3c4-22b9-47c8-80c1-c0fda6e02a18.npy
+b2e2c34c-e0e8-43ba-a361-6530c990dcdf,completed,/data/singlecell/web_store/result/b2e2c34c-e0e8-43ba-a361-6530c990dcdf.npy
+84918371-15dc-4fc5-88c0-4d78423d9a0c,completed,/data/singlecell/web_store/result/84918371-15dc-4fc5-88c0-4d78423d9a0c.npy
+c8efe214-bea5-4d74-a109-cd3d6fbbdddb,completed,/data/singlecell/web_store/result/c8efe214-bea5-4d74-a109-cd3d6fbbdddb.npy
+979d781e-1405-418d-8ec6-c99a084e6ef8,completed,/data/singlecell/web_store/result/979d781e-1405-418d-8ec6-c99a084e6ef8.npy
+b770f690-88fd-419b-bd57-cbab5df6f34c,error,"one of the variables needed for gradient computation has been modified by an inplace operation: [torch.FloatTensor [1, 1]], which is output 0 of AsStridedBackward0, is at version 622; expected version 621 instead. Hint: enable anomaly detection to find the operation that failed to compute its gradient, with torch.autograd.set_detect_anomaly(True)."
+4230f441-f5b1-4b97-b429-843cd3024360,error,"one of the variables needed for gradient computation has been modified by an inplace operation: [torch.FloatTensor [1, 1]], which is output 0 of AsStridedBackward0, is at version 662; expected version 661 instead. Hint: enable anomaly detection to find the operation that failed to compute its gradient, with torch.autograd.set_detect_anomaly(True)."
+f8996846-4385-463c-99bb-94d0c8e794bd,error,"one of the variables needed for gradient computation has been modified by an inplace operation: [torch.FloatTensor [1, 1]], which is output 0 of AsStridedBackward0, is at version 698; expected version 697 instead. Hint: enable anomaly detection to find the operation that failed to compute its gradient, with torch.autograd.set_detect_anomaly(True)."
+35dddc6d-3cd7-465b-984e-596695e32908,completed,/data/singlecell/web_store/result/35dddc6d-3cd7-465b-984e-596695e32908.npy
+ee9764a1-4008-40cd-8418-86f31fb79241,completed,/data/singlecell/web_store/result/ee9764a1-4008-40cd-8418-86f31fb79241.npy
+e4644083-7d90-4035-9747-c86c0a98bdd0,completed,/data/singlecell/web_store/result/e4644083-7d90-4035-9747-c86c0a98bdd0.npy
+3f807e6d-339f-46b6-b555-55533f5f7641,completed,/data/singlecell/web_store/result/3f807e6d-339f-46b6-b555-55533f5f7641.npy
+b714e429-98a1-4cb8-b3a8-38299e60afce,completed,/data/singlecell/web_store/result/b714e429-98a1-4cb8-b3a8-38299e60afce.npy
+b84655ea-0046-40d2-88f6-ac5009fbb56d,completed,/data/singlecell/web_store/result/b84655ea-0046-40d2-88f6-ac5009fbb56d.npy
+8cf66c67-fc71-4e66-b918-5c0733ffafcd,completed,/data/singlecell/web_store/result/8cf66c67-fc71-4e66-b918-5c0733ffafcd.npy
+50def764-d497-4a4e-bdfc-5fed28cecb7c,completed,/data/singlecell/web_store/result/50def764-d497-4a4e-bdfc-5fed28cecb7c.npy
+0ce7ce90-7384-4d63-b99c-3a3eabf31c02,error,'protein'
+a6b9dda5-a17b-41a5-8f3b-fefa0583835e,error,'protein'
+d48525ab-892e-4c0e-935a-8a1115ad3750,error,"Input X contains NaN.
+KMeans does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values"
+4d662475-beea-4ebb-8b00-7e94f19e159c,completed,/data/singlecell/web_store/result/4d662475-beea-4ebb-8b00-7e94f19e159c.npy
+7cce9d20-66f2-4c18-8487-779e2d371d62,error,'protein'
+b5f313bf-0c69-417a-b6c2-d2e38f252457,error,'protein'
+0cdb62b8-e57e-4286-83d7-b9370b8c8817,error,'protein'
+0dca7594-652e-418d-a628-b1bd95601f24,completed,/data/singlecell/web_store/result/0dca7594-652e-418d-a628-b1bd95601f24.npy
+aafb6915-b9e3-42f3-a411-84b1e4a64ebf,error,"Input X contains NaN.
+KMeans does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values"
+19bc4baf-247f-4006-bd05-b4cc3c538387,error,"Input X contains NaN.
+KMeans does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values"
+a25f5991-2b5a-45ed-ab48-71c09e5b09bc,error,"Input X contains NaN.
+KMeans does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values"
+dbb893ae-91ca-4d2f-b2b7-eeb8c9f92245,completed,/data/singlecell/web_store/result/dbb893ae-91ca-4d2f-b2b7-eeb8c9f92245.npy
+627486bb-b1d4-4c20-bdc1-38e71329f058,completed,/data/singlecell/web_store/result/627486bb-b1d4-4c20-bdc1-38e71329f058.npy
+91732e52-042c-4dda-8865-9cd76d8d9377,completed,/data/singlecell/web_store/result/91732e52-042c-4dda-8865-9cd76d8d9377.npy
+92a31090-6e85-436a-a4ad-4dee13680c17,error,"one of the variables needed for gradient computation has been modified by an inplace operation: [torch.FloatTensor [1, 1]], which is output 0 of AsStridedBackward0, is at version 1503; expected version 1502 instead. Hint: enable anomaly detection to find the operation that failed to compute its gradient, with torch.autograd.set_detect_anomaly(True)."
+ee883ca6-0410-4956-b341-40a502fb060b,completed,/data/singlecell/web_store/result/ee883ca6-0410-4956-b341-40a502fb060b.npy
+89c79272-61f0-46bb-a60c-2cbc8696eccd,completed,/data/singlecell/web_store/result/89c79272-61f0-46bb-a60c-2cbc8696eccd.npy

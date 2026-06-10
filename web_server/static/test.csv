@@ -1,0 +1,401 @@
+method,hand,epochNumber,learningRate,batchSize,userEmail,fileName,uuid
+MAGIC,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,test.csv,0c236c97-0618-4976-a2f3-3850c5685b76
+MAGIC,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,test.csv,a2ca77a7-ca75-48b9-8242-14d70af0523a
+MAGIC,Use SCPROTEIN Stage 1 for Processing,500,0.0056,32,975103187@qq.com,test.csv,247ccaaa-4afb-48be-b134-7d6e39e9924c
+MAGIC,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,test.csv,e2721b41-1182-473a-89aa-a204a90dc0ec
+MAGIC,Use SCPROTEIN Stage 1 for Processing,392,0.001,32,975103187@qq.com,test.csv,bcd1b743-513e-44c3-94ee-6fa15b274413
+MAGIC,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,test.csv,17709f80-0c69-43a6-96d6-1f0fa2cb510c
+MAGIC,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,test.csv,cb8dde0a-2f33-4ddf-9629-4cccea40ec8f
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,test.csv,96af04ce-ef9f-4c69-957a-d659a639a156
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,test.csv,cfd3a188-10bc-4e6e-9ce9-c19b9543506d
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,test.csv,c7b6ca2e-7c54-4a0b-bd60-67d3e7ffe6cc
+MAGIC,Use SCPROTEIN Stage 1 for Processing,461,0.001,32,975103187@qq.com,test.csv,52801b2d-bd94-4bd8-9e73-cf46857a6b20
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,test.csv,d4eeba1b-7e34-46bb-9d0f-3b633707e9aa
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,test.csv,5a02aaa7-9474-4db7-af7f-182d736b6362
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,test.csv,57366fd6-fdf2-437f-88fa-f377874efc1f
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,test.csv,93c1299f-2e88-4f59-8e8f-ebbedb418f15
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,test.csv,4430dbab-5dc1-4c35-b2aa-2e900709d84c
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,test.csv,38817bb8-9ed1-4d2b-acc5-1c6e6cd84f2d
+MAGIC,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,test.csv,8c563be5-3dc2-41f4-ab7e-0dbd98281780
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,test.csv,5ae240e3-7cce-478b-88ac-c3c4c3300149
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,test.csv,23093601-c06e-443a-a9e5-9b3285e6b88c
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,test.csv,43befb5c-752d-44b5-8b17-33e9947ca059
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,test.csv,cf9645eb-d92b-4ab2-825a-bedfc7bb9a10
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,46a36fdd-3935-43fc-84df-1e30cf54edad
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,cfd3dc6f-9e6e-41f0-9893-7eff74ba2c74
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,8dd8674f-dcce-43b4-9f5f-34963cd228b8
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,4663bcb8-dec2-4126-91b5-1bb6b81bacfb
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,8a75545e-e1bd-46cd-a6c8-882bd7f4bf26
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,1e7cc26e-e6e0-491d-8056-178a48c7e794
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,34e4849d-c2c8-45cd-a2e8-91d08fb61d1c
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,9787b473-32cc-4958-9ea8-7e245fef5698
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,3da5aa95-1ec1-4f5e-8fe8-e70627e68173
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,bd288c2d-9d52-41f5-a573-6b14b27b439e
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,b67dca08-ef2c-451a-89cf-5b8ae1507b58
+MAGIC,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,40657c08-b0ea-4ccf-8205-52d8fb4eeca6
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,eb8c5a21-fa46-4374-828b-59c0d6c0cb1d
+MAGIC,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,89be0e12-a4ac-492f-bb55-8744114e2fcb
+KNN-combat,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,dc1cfcc1-a0f1-4eb1-8bf3-2b895e7398a2
+BBKNN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,7d14fb8a-5954-4cd1-94b5-62ecdce2b92b
+Harmony,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,868c44ee-2f2b-472a-a1d5-d4564f7757a7
+AutoClass,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,258e51c8-37ec-40f9-a9e9-5177092c0fb9
+AutoClass,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,9bc8e0bb-4c43-4d37-b6c7-a4a5e8644fe4
+Scanorama,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,4ffdb07d-06f0-4b12-8676-ade598a6545d
+Scanorama,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,d0f427ef-96c1-495e-b4f3-78bfee9bd33c
+Scanorama,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,cea6d18c-bdbb-4d70-8c03-28dbef9da17d
+Harmony,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,dbe2a75d-2142-4c04-bc67-96bbd57bf0a4
+Scanorama,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,b6cec033-45c1-4b03-9f8c-211c4dc198f4
+KNN-combat,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,8166e362-1e3d-4302-b696-c5ebe737689d
+BBKNN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,dc5e149f-95cd-4af9-b98e-bc2455022c31
+Harmony,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,77127736-4ccd-471d-931b-6d0e013a21f5
+Scanorama,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,cf8df333-3894-4be7-9329-b0e5132ec466
+Scanorama,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,6d3b1d9c-b595-4186-a18a-fb0c84031ce5
+Scanorama,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,cd5d0c5d-f94c-4c16-84a1-7c732606af5b
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,5394d427-d26c-4cc0-8489-17ba60fcebcd
+Scanorama,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,9957c638-0614-45c7-b942-fbdafc8c9a58
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,ef28508f-e6de-477e-ad9a-5e81f3fd4c91
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,5de7559f-b7dc-49ee-925c-0beca04b5f5e
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,853cb175-af02-46da-adc7-8865a1f2a0d5
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,e7471e15-aed2-4ac2-ae0d-c22fa8ffabde
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,d4266efa-a704-491c-8069-3fb023b8bb78
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,e1f2af5d-91b8-4044-8a49-b27cfec175b6
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,f748ee12-efc2-4891-9c7d-2239af76dc33
+MAGIC,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,dcf8e485-4bea-45b8-a6a7-2a0bbea56050
+Scanorama,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,0c68d5e4-2e9a-48c2-9adc-1a75204bddbe
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,48e09ee1-69e3-4bd9-a17b-33ebe526b2b6
+BBKNN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,0c5cfc1b-08b5-4c2b-9a07-b7acf9f97b23
+Harmony,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,7b40b42b-602d-4dc2-8131-774a32626755
+AutoClass,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,f62abb3c-f6f1-423b-a83f-c1b5a15daed0
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,6721e65b-42b6-4343-86e8-7559729b1094
+MAGIC,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,c9f8e788-81ae-4823-9d6d-9c3ce4f58df8
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,4ad1a4d1-0d81-442b-a5ec-9fd3df11d42a
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,e4aadc70-32fa-4c58-99b5-92f3cc8c0ac2
+KNN-combat,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,dde542dc-f343-4dcd-8bd3-151bd58c2bfa
+Scanorama,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,430396c5-d236-4c60-bf5d-466e1469d268
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,18263968-12a8-4846-92f0-85324ccf6b8d
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,642f4508-b2b2-4ecf-9bd4-0cdad18e580d
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,0ed98b3f-1040-4868-88e9-5873a81423f9
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,e01f9f17-4598-477c-9829-05350d05b2b7
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,901ece85-7104-4f1e-9ab5-39fa49b69456
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,N2_data.csv,fdff7dcc-8d6f-472c-aab8-b3ae3268bc26
+KNN-combat,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,N2_data.csv,af39e5e8-be3b-49ee-b985-d0911a5dadea
+KNN-combat,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,64b96819-b12c-46a1-b694-959979ffa2d9
+AutoClass,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,25b5a5e0-4719-42a4-8824-444957a8adcc
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,20d127a3-3f73-4788-8df3-fcb2f5850553
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,test.csv,9ae1852c-acc9-456a-9063-51f60295b48e
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,840b54d2-0527-4734-83dd-2375b5dbcf5c
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,fbf16ae5-80f1-46f1-8d93-f35b068809a6
+MAGIC,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,2bfdf3e7-8025-4f28-a9cf-ff3f47ed0783
+MAGIC,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,0db4dbc0-7b9c-46db-a032-93e20109b3bf
+MAGIC,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,64491f9e-c790-480b-8499-03da67b0cb6f
+BBKNN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,8ba6a5a2-448e-4d8d-ab27-92bd55ec7e7a
+Harmony,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,859ba318-3052-4819-b491-71a33e0a3da5
+AutoClass,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,38aaba09-8129-475a-9075-b9a2c4cffbdd
+AutoClass,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,c682748b-d687-4ab7-8e69-5ad928a0bfdf
+Harmony,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,19c4b361-8e34-44e8-87a8-c73fd23f9021
+Scanorama,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,59bcec5b-aec2-4e54-8358-d0c7710a92ac
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,cd8affca-6a62-4293-b765-562d197b70f0
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,6b72a75b-7ad2-481a-821b-1fb482740049
+MAGIC,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,4b4a063f-bb6c-4207-854c-76b088b12116
+BBKNN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,7fc6b073-3625-410b-8f8b-3b491a73f666
+BBKNN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,b5405c26-b31e-4560-bd4f-d7a6d8036596
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,8c6cf931-d7c3-4c27-82c3-6a177f2e4c60
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,c4a70d6f-62f4-4cbd-a6c9-da794a6e1e94
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,69ed2936-d66e-4e02-b38d-2172246bb0b9
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,32ac5a6e-1140-44c2-9116-0b8a9486496b
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,888e5c12-defc-4089-806b-c81b79a30b69
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,input_data.csv,5e4971be-953f-4faf-98cf-887f60bb55e9
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,input_data.csv,3c7e2f46-6778-4ea6-95b1-a6b0830d3a75
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,123456,Peptides-raw.csv,c7ca8ce3-389f-4b72-b962-7dabc99747d0
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,5fab709c-90ef-45b6-8273-f4321f81cd02
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,test.csv,ce7463dc-77f6-4bc6-b188-095d519112c9
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,test.csv,98fe1a39-b3bb-4f51-82a6-4d5be2f252d9
+BBKNN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,test.csv,a00565ec-f775-4a08-8afc-c3f1d4d25da5
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,bd692787-f311-4c6f-9825-e64a20550a7e
+Harmony,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,a3a4b48c-4ad0-4a34-a670-7c288bde9826
+AutoClass,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,13c69635-4095-4d9d-8a42-8a062e5e2586
+Scanorama,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,13f40a02-1d56-44bd-9f2d-86a52db31b73
+SCPROTEIN,Fill Missing Values with Zero,38,0.001,32,975103187@qq.com,Peptides-raw.csv,4213c2ed-7b35-4090-9cdd-0006b2a9c0de
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,15,0.001,32,975103187@qq.com,Peptides-raw.csv,887c5a3b-9082-4b11-9286-ff2db4b827f2
+SCPROTEIN,Fill Missing Values with Zero,9,0.001,32,975103187@qq.com,Peptides-raw.csv,49ea6057-4665-4704-96ad-523ac034209e
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,9,0.001,32,975103187@qq.com,Peptides-raw.csv,696ac1ce-a427-4926-b772-7a3135bf36fb
+MAGIC,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,52b5b5a2-b82b-4a13-8a82-15f65059ed7c
+SCPROTEIN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,d13e0814-0f7b-4989-992c-20b6f182b9bd
+MAGIC,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,3fb035e1-326a-418b-98c5-60486f548f73
+KNN-combat,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,565822a0-61ea-4951-aa08-21bd9491f92f
+BBKNN,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,62494499-0f89-48ea-a1e1-3e71e2c6ca0d
+Harmony,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,a7d65f65-2136-4692-b8dc-537d2e8358f4
+AutoClass,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,a130e489-0ed6-4eeb-9078-cf45bce6700f
+AutoClass,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,900e4728-da7a-4c51-8a2f-9ea3fbe0b694
+AutoClass,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,5755bf79-93e3-4cda-b626-ae1e1b9e7337
+Scanorama,Fill Missing Values with Zero,500,0.001,32,975103187@qq.com,Peptides-raw.csv,a393a8fd-90f2-425e-9b43-5d8c18fe4614
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,5d13f6b9-d851-4441-9c69-f145935c79bc
+MAGIC,Use SCPROTEIN Stage 1 for Processing,500,0.001,32,975103187@qq.com,Peptides-raw.csv,f15c9dee-d860-4e31-93ea-afb5e3452721
+KNN-combat,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,14bcd0d8-c7ce-411d-be5a-68b1bdc26729
+BBKNN,Use SCPROTEIN Stage 1 for Processing,2,0.0015,256,975103187@qq.com,Peptides-raw.csv,a2bd5905-f2b3-482f-8b3b-94006d8203b7
+BBKNN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,e06b6a39-e9f1-4b5d-aadf-b1bed1c3dd33
+Harmony,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,8449210f-f534-4d08-bb81-b0438c9fc5fa
+AutoClass,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,96e6a166-4696-4ed2-869a-6cfa8f0eaaeb
+Scanorama,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,c851bbb2-7aa8-452e-a2a4-15e6d33a9110
+Scanorama,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,1bb5a4e0-dd62-424b-912e-af3918691521
+Scanorama,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,01c91bd0-f7de-46b0-839a-403aba4905a9
+Scanorama,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,c08bf5c1-e170-4370-80b1-37e663a03f4c
+Scanorama,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,89d63b64-2c5d-4b85-878a-ae4128c23af7
+Scanorama,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,fdaa50a7-1794-4f97-8272-5a1bc93eb96d
+Scanorama,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,09b0bae6-2bcd-44f0-8a71-c0e64a5e7465
+Scanorama,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,a2c34c6e-b561-45f5-a510-e11767d3fb20
+Scanorama,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,30f7d6cc-9971-4705-8fdb-78e4b6e54654
+Scanorama,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,7e2420c9-d8be-4646-a246-e00dc6103ac1
+Scanorama,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,81500f08-c6e3-42ff-a082-d997408e0f2c
+Scanorama,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,5383f1ce-8fd3-45ff-94aa-dc7ded9a3432
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,input_data.csv,38b432d9-7849-42c9-87a6-3852a13888a8
+SCPROTEIN,Fill Missing Values with Zero,70,0.001,256,975103187@qq.com,Peptides-raw.csv,59b6361a-6c97-47cf-9d76-9895d3bb27fc
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,ba374bfb-b2c7-4aef-b4fc-8bf3ac42806a
+spatial_test.csv,584349e4-0be8-40ed-9dd9-83fc9756adee
+spatial_test.csv,5339d3b9-fb10-4335-aac5-75a560a47e73
+spatial_test.csv,53d7ff3f-fe00-4640-8731-fe40d6943def
+SCPROTEIN,Fill Missing Values with Zero,4,0.001,256,975103187@qq.com,test.csv,5899e90e-c47a-453a-b0d9-7b95a4a700a3
+SCPROTEIN,Fill Missing Values with Zero,1,0.001,256,975103187@qq.com,Peptides-raw.csv,a0f5fbc5-d3a2-4261-aef5-d3bc8125ef26
+Harmony,Use SCPROTEIN Stage 1 for Processing,7,0.001,256,975103187@qq.com,Peptides-raw.csv,2381a48f-d0b2-4cbd-ae1f-8a6190521796
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,a19db930-2272-4ba8-afb7-b63b5567acf7
+BBKNN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,1c77ae25-5a80-4ac8-81cd-82f9df9aa6be
+BBKNN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,842301b4-a8c9-4ab6-9b89-99f635e045fd
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,936a4b82-2b8f-4ead-8969-d3decd2786bc
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,11dd772f-5178-4a5a-8f42-32950d9184c0
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,1808abe9-0abe-4714-9845-8ac0aeda7aa8
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,2767f4a8-c11d-4441-b76b-aae18f2e9cb7
+Harmony,Fill Missing Values with Zero,374,0.001,256,975103187@qq.com,Peptides-raw.csv,f5205cf1-3c7e-438d-a430-e7f6c6c1e69d
+Harmony,Fill Missing Values with Zero,245,0.001,256,975103187@qq.com,Peptides-raw.csv,f643be9c-a73f-4d47-bfcb-0771258da2c4
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,test.csv,2c0ea361-fd6e-404f-b20a-bf04e830c8e4
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,d4ee9322-c990-4634-9501-681777d1893f
+Harmony,Fill Missing Values with Zero,322,0.001,256,975103187@qq.com,Peptides-raw.csv,27e5fbce-e6ee-4c8e-aba0-f666d40afd6a
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,29bae070-9984-46df-b732-e4b486742679
+Scanorama,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,0854182f-fc00-40aa-956d-701beb4ac466
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,edbe195f-7750-4211-b1c2-99ba886ce573
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,a3a6974f-e74a-4055-8d1e-3be3bfcfc58b
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,95fc4d7b-9ae4-4ea6-b72a-1aa0547a0566
+MAGIC,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,3a7cd9c2-0edb-49a2-bc8f-92a53fcf950d
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,ac6f0962-e7c6-475b-a55b-0220d6ed1d79
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,8362becf-bd56-4498-8399-50615beec0f1
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,ab78786a-a70b-4b62-964a-235d109b4319
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,54138336-40da-42b4-ab24-8c4c81eb6783
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,99f7577d-185a-4c37-8bba-006ae82448ec
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,80,0.001,256,975103187@qq.com,Peptides-raw.csv,513a644d-992f-461a-ba15-8bbb6e917a6d
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,b1348207-b6d2-4e0b-9e6c-a375f08c2622
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,2b1ecf87-412c-4442-9ed7-788b5b0aaf65
+Harmony,Use SCPROTEIN Stage 1 for Processing,5,0.001,256,975103187@qq.com,Peptides-raw.csv,2b5a6213-bb69-4bdc-91fd-3a8f263ba7e7
+Harmony,Use SCPROTEIN Stage 1 for Processing,2,0.001,256,975103187@qq.com,Peptides-raw.csv,b51f9f39-a3a6-4f29-b6e3-84b1d056f078
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,ae48e104-6c15-4505-9ccb-be0b73f1ad18
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,f0a8bea5-2440-4bdd-aa87-997180fd588d
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,c879ffff-e72e-4263-b4df-cdab6eedefa8
+Scanorama,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,4da9b77a-b01b-420b-b5ff-a787c2f3ea04
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,30,0.001,256,975103187@qq.com,Peptides-raw.csv,822f01a8-8072-4cd7-ac3a-471f49111943
+Scanorama,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,0871119c-1a1d-4263-83c3-41cd0fd4d137
+BBKNN,Fill Missing Values with Zero,18,0.0007,152,975103187@qq.com,Peptides-raw.csv,cb327d8a-5d90-49c9-96a6-132f5fa67cb8
+MAGIC,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,9ea8a427-6b6b-4d66-93b0-ba0519ae91e2
+KNN-combat,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,5de39db9-2187-4200-8324-5bb4e934d2c4
+BBKNN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,6bc85c67-6843-4704-be35-f07b9547f74c
+BBKNN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,fed52c5e-c4d8-433b-a792-482c1975279a
+MAGIC,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,81afeda7-b1b4-45fe-9414-a9f16e9cfb3a
+KNN-combat,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,e5824f7e-02cc-4dc9-abc1-ee6d3fc23701
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,650564df-be7a-41ca-ab0e-9423684d5cae
+BBKNN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,cc55d9a0-5a70-4612-9cf3-7ca0515176b6
+BBKNN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,8a4d92d8-463e-404a-9991-4ea4631fcc7a
+MAGIC,Use SCPROTEIN Stage 1 for Processing,11,0.001,256,975103187@qq.com,Peptides-raw.csv,3693989f-e37b-4f6a-9712-1e99898a6d2a
+Harmony,Use SCPROTEIN Stage 1 for Processing,5,0.001,256,975103187@qq.com,Peptides-raw.csv,29040444-e8be-47ff-b5ee-0bfeb9baf5e0
+Harmony,Use SCPROTEIN Stage 1 for Processing,4,0.001,256,975103187@qq.com,Peptides-raw.csv,4e25a4a3-6435-4959-9856-28ec1efd65dc
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,31d815cc-7e91-4d5c-b9cc-be51078b9fef
+Harmony,Use SCPROTEIN Stage 1 for Processing,2,0.001,256,975103187@qq.com,Peptides-raw.csv,03a4d70d-8c0d-4f36-aa3f-c2b3006edd05
+BBKNN,Fill Missing Values with Zero,2,0.001,256,975103187@qq.com,Peptides-raw.csv,d52363ee-668f-496c-af25-6bd57fd1efb1
+Harmony,Fill Missing Values with Zero,3,0.001,256,975103187@qq.com,Peptides-raw.csv,6c7829c9-54b5-48da-a596-82ad49603392
+Harmony,Use SCPROTEIN Stage 1 for Processing,4,0.001,256,975103187@qq.com,Peptides-raw.csv,b361c6a0-27b2-4254-bfe6-c6072ea3bd6f
+Harmony,Fill Missing Values with Zero,1,0.001,256,975103187@qq.com,Peptides-raw.csv,80f09f47-9394-4123-b64f-59c2a41da72d
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,71e07482-069d-487d-a658-39bfee22a548
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,78591869-10e0-4291-a0ee-19de2ea5a888
+Harmony,Fill Missing Values with Zero,1,0.0002,48,975103187@qq.com,Peptides-raw.csv,99b916d2-d316-4a25-80bc-66083f6b8070
+AutoClass,Fill Missing Values with Zero,1,0.001,256,975103187@qq.com,Peptides-raw.csv,31053e2b-6013-4f86-a91c-84ff2511cd3e
+AutoClass,Fill Missing Values with Zero,35,0.0003,256,975103187@qq.com,Peptides-raw.csv,76b7d781-95ef-43a6-ad19-cec1f7135bda
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,2a336555-1a25-4565-9857-023b57b458cc
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,516ce45d-30b9-432f-800d-674b3cc741ad
+Scanorama,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,test.csv,f4ec7ae1-901a-48db-a64b-9b394c6779ef
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,test.csv,154ea2f9-03c3-453d-960a-6d9f3ac32560
+BBKNN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,99917c8e-72e7-42a7-adc3-6898a37c280b
+MAGIC,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,69eb905a-c368-48ae-8a54-2883e3dacc1b
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,432871b1-349a-42e6-8ff7-e4fd2a0da9dd
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,6517d228-06af-42f7-ad16-bb56db11642e
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,1798b55e-3af4-493a-a898-7440c5ff7ead
+Harmony,Fill Missing Values with Zero,150,0.001,256,975103187@qq.com,Peptides-raw.csv,4e0a4e2b-7a1b-4c98-915d-471987778f0a
+BBKNN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,7dbc99ae-20ca-45e9-8c05-0a87c7cbf8de
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,370fdc4f-523f-4301-ae96-301c67b747b2
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,8b9670aa-cfe0-4b8f-9b6d-a8127945c302
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,dd67d126-9fde-47e5-8923-9dbbb58ceaf7
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,e86977ab-fce2-4c32-8a0e-a4fb1614b569
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,3d54ee18-57d6-4a6f-a5ec-7f0e3853ac89
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,ac39c884-4395-42f7-bdcc-0347b9d2c2b3
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,da85b8b1-e73b-4864-87dc-01d19b9e9940
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,5ad7e68b-fe3e-4b89-b90e-e5d05380378b
+BBKNN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,d4cf013b-23ad-4738-b670-63e63c711051
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,5e0639bf-ce14-4f1f-9687-5f3ac9c53728
+KNN-combat,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,ec5dbf1d-927f-45a1-9196-4f134f385b28
+MAGIC,Use SCPROTEIN Stage 1 for Processing,8,0.001,256,975103187@qq.com,Peptides-raw.csv,989051b3-9efe-4091-a805-46532ec2691f
+KNN-combat,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,dbc46ae6-8517-4820-bb7e-2af96efc50e1
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,0016b06f-37dc-4da5-a5cd-4722ca04b6db
+AutoClass,Fill Missing Values with Zero,90,0.001,40,975103187@qq.com,Peptides-raw.csv,14a687b6-144e-4e49-95be-736c95be4b2f
+Harmony,Fill Missing Values with Zero,90,0.001,256,,Peptides-raw.csv,9266cf72-1021-43e2-b8dd-232c587fbcf1
+Harmony,Fill Missing Values with Zero,90,0.001,256,,Peptides-raw.csv,918c6a22-9c57-4aef-aa68-8aee47a3d6f9
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,247c89e4-04fb-4c40-9da4-0e7d9bbdc5cb
+Harmony,Fill Missing Values with Zero,90,0.001,256,,Peptides-raw.csv,de56f4e1-c27d-44ab-83c5-bb4e41a02262
+BBKNN,Fill Missing Values with Zero,90,0.001,256,,Peptides-raw.csv,01dbf5d9-4eee-4d79-a989-6e0924cd7389
+Harmony,Fill Missing Values with Zero,90,0.001,256,,Peptides-raw.csv,3acca86a-60c5-4a0f-b76f-aa86365b60fd
+MAGIC,Fill Missing Values with Zero,90,0.001,256,,Peptides-raw.csv,b781b273-27b1-4230-bf2b-5bcd7df2d73d
+BBKNN,Fill Missing Values with Zero,90,0.001,256,,Peptides-raw.csv,32fab2bc-ccbb-4bd5-9b8c-409248c68877
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,37c4ebe9-0cec-465e-903b-06e089f1ccca
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,cf1cb617-f69d-410c-a081-5688e9459ad7
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,d201fe2d-b9ac-4477-83c6-6b89ff718921
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,318c81bf-6094-4f38-946a-672f97a6a32e
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,2b3cbe8a-63db-4c90-b42c-af59299bffc2
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,16306b90-9991-41f7-9af9-3a0c0536cd03
+Harmony,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,a5f00f6d-9e14-484f-928f-ce78e7ed6162
+Harmony,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,04b97774-4abb-4b31-b0a9-8a702bcf9306
+Harmony,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,5aff5652-2f16-4b8d-8fc1-264b348fe6af
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,429ec156-dea5-4d2b-945f-964f9497d3c3
+MAGIC,Fill Missing Values with Zero,90,0.001,256,008474@yzu.edu.cn,data_example.csv,d2fbb952-5fee-4b2f-8f61-d67d6124be57
+Harmony,Fill Missing Values with Zero,90,0.001,256,008474@yzu.edu.cn,data_example.csv,ea406ba1-cb5a-4353-bbe9-8b98c03e3077
+BBKNN,Fill Missing Values with Zero,90,0.001,256,yanliu@njust.edu.cn,data_example (1).csv,05522e17-d4e7-48f3-8479-418cf682129b
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,08f3b6a0-6216-4100-8851-1ba5422a8787
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,b24b70e8-1e99-4f60-a10f-e95b9bc30183
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,9b16e372-9b22-4e46-8b90-97dbc637c0df
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,4f860d13-6129-4f43-aa4f-999b127e2720
+MAGIC,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw.csv,ae5864fe-005d-4764-b132-725b96dca9c2
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,Peptides-raw.csv,aa32f0a5-8d07-486f-836c-cddb0f9b161e
+AutoClass,Use SCPROTEIN Stage 1 for Processing,10,0.001,256,975103187@qq.com,Peptides-raw.csv,2b9d079d-cb30-4c76-8d54-66033d07b81d
+AutoClass,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,chen.li@monash.edu,data_example.csv,14cb2644-f579-4239-97d2-e685d99ec96c
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example.csv,ed601d45-05ff-4337-92e4-c019ea97a812
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example.csv,99dd62be-e1ad-441e-b755-6939fb5b54a0
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example.csv,82579ccb-dd92-4a6b-9c2d-cdfe0524fe82
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example.csv,6aa55861-ab2e-4b6d-b742-855ac312d75d
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example.csv,4c8dc6cf-2844-4f21-9316-1655b9c3d219
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,Peptides-raw - 副本.csv,2762dbf1-a541-4aa9-99c3-d41ee08a9030
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example.csv,01b3fe7d-4e1c-4bf3-8194-e2c896c5c05d
+BBKNN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example.csv,9c618cc8-7fed-402a-894b-10c0e4dce978
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,5,0.0007,224,975103187@qq.com,data_example.csv,f295301a-36d3-42e6-80f6-adf7d8b81fce
+SCPROTEIN,Fill Missing Values with Zero,6,0.001,256,975103187@qq.com,data_example.csv,f62b2ae0-7139-44d0-be0a-e961da1f91ba
+MAGIC,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example.csv,5b00c928-ab48-48c2-b56b-2705bc067e18
+KNN-combat,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example.csv,ecc0e784-a71f-4b3e-aa7e-d59d734d5dfe
+BBKNN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example.csv,03f5b89b-014b-4e91-9df0-3ab56651d854
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example.csv,8b736f63-e874-49b0-b58d-7c94e9b78793
+AutoClass,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example.csv,f33b98e2-766c-44e1-962c-488fe8d71dde
+MAGIC,Fill Missing Values with Zero,90,0.001,256,,data_example.csv,07e235a8-f20d-4ea7-9191-b45fe022910f
+MAGIC,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example.csv,2cdc9efa-0651-405e-9fa3-33e5b0fef7f1
+MAGIC,Use SCPROTEIN Stage 1 for Processing,7,0.001,256,975103187@qq.com,data_example.csv,ee9f3407-4876-4b18-be9e-e31830b096d7
+MAGIC,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example.csv,f57885e0-a79b-48c8-b756-26762fd82ec3
+Harmony,Use SCPROTEIN Stage 1 for Processing,5,0.001,256,975103187@qq.com,data_example.csv,ea767e23-2c57-4526-8da2-3a15fa018ded
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,10,0.001,256,975103187@qq.com,data_example.csv,e1c0485e-ff1b-4196-a585-cdcdd000bdbc
+MAGIC,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example.csv,4b324055-a006-49a0-b016-02c9a9824ce1
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,3,0.001,256,975103187@qq.com,data_example.csv,04d6c20f-702d-4889-816d-450927a3a88d
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,4,0.001,256,975103187@qq.com,data_example.csv,da214d15-1a53-435a-844c-bcadbe7a4622
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,8,0.001,256,975103187@qq.com,data_example.csv,fa12ce65-2c29-443a-814b-e601d0048b84
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,5,0.001,256,975103187@qq.com,Peptides-raw - 副本 (2).csv,2c39e009-f751-4f05-8053-a1715bc47c7b
+MAGIC,Use SCPROTEIN Stage 1 for Processing,5,0.001,256,975103187@qq.com,Peptides-raw - 副本 (2).csv,c34ddf7e-8f4b-40f4-93e6-10956fc3ba85
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,chen.li@monash.edu,data_example (1).csv,8347467e-efc4-4cb5-a03b-0916173e9b14
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example (3).csv,2dac0e07-b19a-47f4-b568-6535d7c04722
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example (1).csv,b68d66d1-772b-4574-b096-6728571143ca
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example (1).csv,13d6f89b-1f49-47ea-9e14-a177894bec1b
+MAGIC,Use SCPROTEIN Stage 1 for Processing,347,0.001,256,957439124@qq.com,data_example (4).csv,97a7a745-de62-4751-8814-5c6ebf907ae5
+MAGIC,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example (4).csv,7f61fbd3-4db6-485f-817d-1cdd5ecd1ae1
+BBKNN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example (4).csv,7a5f036a-87ba-4fe5-a221-1f5a9a1f44c1
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example (4).csv,591703ca-e748-4cdd-bdbb-2a5e18c55754
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example (4).csv,c91a305b-4357-4cee-aa52-dde8559503af
+MAGIC,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example (3).csv,9b352f7b-3caf-4bc3-a2d3-a2e1595fa039
+BBKNN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example (3).csv,4a10b454-03d5-4573-8683-10e5c6153dfb
+Harmony,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,data_example.csv,cc159a9a-1574-4130-8b31-03d54d15cea3
+Harmony,Use SCPROTEIN Stage 1 for Processing,3,0.001,256,975103187@qq.com,Peptides-raw.csv,0f2b56f0-6793-47a1-8af2-3100636782d3
+Harmony,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,975103187@qq.com,data_example.csv,0bd0095d-b090-46e8-8d70-0e64cd153b44
+Harmony,Use SCPROTEIN Stage 1 for Processing,5,0.001,256,975103187@qq.com,data_example.csv,f2316141-0ab3-4f14-bbb6-2992d3638cee
+Harmony,Use SCPROTEIN Stage 1 for Processing,3,0.001,256,975103187@qq.com,data_example.csv,b201bdc1-ceec-4c6f-8e54-8fa82388417a
+Harmony,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data_example.csv,94cd445f-7ee8-47ac-9b6f-857ef083928b
+Harmony,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data.csv,c88aaaa3-737f-4d88-8d99-a2e7cb866c11
+BBKNN,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,Peptides-raw.csv,4628fc42-1938-4dda-922e-b6fe9df692ff
+Harmony,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data_example.csv,5c80cade-fa57-4b8e-852a-87e5c8dedb44
+Harmony,Use SCPROTEIN Stage 1 for Processing,2,0.001,256,975103187@qq.com,data.csv,c644d497-f485-4d50-a578-f3bf45b7ca89
+Harmony,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data.csv,deb1009c-4d25-495a-9f08-11f56707aab9
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data.csv,4c513144-ba1e-4ce4-b43b-c7070858f143
+BBKNN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data.csv,7cdab868-62c5-43a5-b879-1a884889e392
+KNN-combat,Fill Missing Values with Zero,18,0.001,256,975103187@qq.com,data_example.csv,b6909bc2-9ac7-47bd-acd1-e6f1927c9813
+AutoClass,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data.csv,cfd498d4-6538-45c9-9b41-c5b3c207d84a
+MAGIC,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data_example.csv,b3e76c08-82a3-4fd1-b142-a7f7e7fb4802
+AutoClass,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data_example.csv,05bd5e7d-2b7c-453b-8b93-b62a8ec4eb0b
+Harmony,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data_example.csv,dd98df16-3c1f-4972-a97d-e534f3112bc9
+BBKNN,Use SCPROTEIN Stage 1 for Processing,2,0.001,256,975103187@qq.com,data_example (4).csv,23bcf343-8e66-4f0b-a548-ce041246478e
+Harmony,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data_example (4).csv,730ba65e-a24f-4222-9b04-1981018a02ff
+AutoClass,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data_example.csv,225b6659-d6ac-4966-9267-18969e709f72
+BBKNN,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data_example.csv,efb61764-7cc0-4618-9fd1-b6a660855163
+BBKNN,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data_example.csv,2f511d89-d582-4257-ab87-abe2f6615b07
+Harmony,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data_example (4).csv,6d998497-f8a5-473e-a29d-a1a7281cd80e
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example (1).csv,29598624-4897-4499-b1d4-060f16e0aa11
+KNN-combat,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data_example.csv,789cea32-2787-494f-ba59-670d96424093
+Scanorama,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data_example.csv,0d78ebb7-22ce-450d-bd82-eef0fd17c6d3
+Harmony,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data_example.csv,39c3028a-16f4-4a9f-9d90-4d53902067a4
+Harmony,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data_example (4).csv,ce5fec44-9d6c-4be3-8ec5-ee49e20c4bff
+Harmony,Fill Missing Values with Zero,1,0.001,256,975103187@qq.com,data_example (4).csv,e04043fa-173f-42df-9c47-f7c703abd29a
+Harmony,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,data_example (6).csv,a2501a42-a4bc-40bb-a64c-6468f1c0e391
+Harmony,Use SCPROTEIN Stage 1 for Processing,1,0.001,256,975103187@qq.com,N2.csv,b0d1f693-7dcf-4b32-8865-763235543e79
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,N2.csv,edc17a69-3f67-4169-a092-ae6a48d17aeb
+MAGIC,Fill Missing Values with Zero,1,0.001,256,975103187@qq.com,pSCoPE_Leduc.csv,7d7e0d8e-e391-4c79-8520-00526b50b53a
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example.csv,16c87905-bda3-4c38-821c-5858c411869c
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example.csv,f535dfd4-bdb6-4378-91de-b5f471ac52f2
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example (7).csv,9db4ac60-34ed-4743-8630-42d9558b39a1
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example (8).csv,83ac5751-9c47-44c8-a51f-cb04a9fa37eb
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example.csv,d6db7847-cfd3-474f-b5fb-245bfd14ddd9
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example (8).csv,1a39d8bb-fe1f-44c1-adef-7bd60ee7ab4d
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,101,0.001,256,975103187@qq.com,data_example.csv,e6a6c16c-548e-4240-9d51-116930737c1e
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example.csv,847a3c92-43c2-4071-aef7-22167eff35b6
+Harmony,Use SCPROTEIN Stage 1 for Processing,10,0.001,256,975103187@qq.com,data_example (8).csv,0e65b38e-934b-45ec-83a2-cd148393f468
+SCPROTEIN,Use SCPROTEIN Stage 1 for Processing,90,0.001,256,,data_example (1).csv,21566644-435e-4952-90c9-e90ef394bf07
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example (9).csv,92a97fe9-40ad-4472-8033-6a32934dc2e7
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example (9).csv,8b0d40bf-df25-47a1-a1d3-d6724086dc4e
+BBKNN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,N2.csv,b9bafaa6-fda2-465a-824d-1aba40e876d0
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example (8).csv,87963b15-00be-4329-ba43-8448b1f2e0ba
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example (8).csv,fd92b0a1-4c5e-4cd2-931c-f3e9a2ff618e
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example (8).csv,149792d7-820f-4560-893f-10b808ad30f6
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example (8).csv,a8f8e70e-d445-4723-a69d-a37f1e753206
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,SCoPE2_Specht.csv,cb9a18c7-00c3-4301-b3f0-7b93c1842bcf
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,SCoPE2_Specht.csv,354f6b41-6ca5-49fb-9b10-bbafe58fa991
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example (8).csv,423b8dfa-63df-4607-b726-14a8f731721d
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example (8).csv,50e3204f-10e4-4962-8501-c8e56d25531c
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example (8).csv,95946ef2-009d-4b3f-9cba-c7420dcb84f4
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,SCoPE2_Specht.csv,9b0fb92a-7635-4e32-9e94-701cb3ce7e01
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example (7).csv,b27976d4-e811-4bef-a4ab-ad6df7903b25
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example.csv,a358c3c4-22b9-47c8-80c1-c0fda6e02a18
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example.csv,b2e2c34c-e0e8-43ba-a361-6530c990dcdf
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example.csv,84918371-15dc-4fc5-88c0-4d78423d9a0c
+BBKNN,Fill Missing Values with Zero,90,0.001,256,,data_example.csv,c8efe214-bea5-4d74-a109-cd3d6fbbdddb
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example.csv,979d781e-1405-418d-8ec6-c99a084e6ef8
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example.csv,b770f690-88fd-419b-bd57-cbab5df6f34c
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example.csv,4230f441-f5b1-4b97-b429-843cd3024360
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example.csv,f8996846-4385-463c-99bb-94d0c8e794bd
+Harmony,Fill Missing Values with Zero,90,0.001,256,,data_example.csv,35dddc6d-3cd7-465b-984e-596695e32908
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,data_example.csv,ee9764a1-4008-40cd-8418-86f31fb79241
+MAGIC,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,N2 (1).csv,e4644083-7d90-4035-9747-c86c0a98bdd0
+Harmony,Fill Missing Values with Zero,90,0.001,256,975103187@qq.com,plexDIA.csv,3f807e6d-339f-46b6-b555-55533f5f7641
+MAGIC,Fill Missing Values with Zero,90,0.001,256,,data_example.csv,b714e429-98a1-4cb8-b3a8-38299e60afce
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example.csv,b84655ea-0046-40d2-88f6-ac5009fbb56d
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example.csv,8cf66c67-fc71-4e66-b918-5c0733ffafcd
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example.csv,50def764-d497-4a4e-bdfc-5fed28cecb7c
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,Panc1_test.csv,0ce7ce90-7384-4d63-b99c-3a3eabf31c02
+MAGIC,Fill Missing Values with Zero,90,0.001,256,,Panc1_test.csv,a6b9dda5-a17b-41a5-8f3b-fefa0583835e
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,Panc1_test.csv,d48525ab-892e-4c0e-935a-8a1115ad3750
+Harmony,Fill Missing Values with Zero,90,0.001,256,,Panc1_test.csv,4d662475-beea-4ebb-8b00-7e94f19e159c
+BBKNN,Fill Missing Values with Zero,90,0.001,256,,Panc1_test.csv,7cce9d20-66f2-4c18-8487-779e2d371d62
+KNN-combat,Fill Missing Values with Zero,90,0.001,256,,Panc1_test.csv,b5f313bf-0c69-417a-b6c2-d2e38f252457
+Harmony,Fill Missing Values with Zero,90,0.001,256,,Panc1_test.csv,0cdb62b8-e57e-4286-83d7-b9370b8c8817
+BBKNN,Fill Missing Values with Zero,90,0.001,256,,Panc1_test.csv,0dca7594-652e-418d-a628-b1bd95601f24
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,Panc1_test.csv,aafb6915-b9e3-42f3-a411-84b1e4a64ebf
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example (13).csv,19bc4baf-247f-4006-bd05-b4cc3c538387
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example (13).csv,a25f5991-2b5a-45ed-ab48-71c09e5b09bc
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,Panc1_test.csv,dbb893ae-91ca-4d2f-b2b7-eeb8c9f92245
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,pSCoPE_Leduc.csv,627486bb-b1d4-4c20-bdc1-38e71329f058
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,Panc1_test.csv,91732e52-042c-4dda-8865-9cd76d8d9377
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example_SCP.csv,92a31090-6e85-436a-a4ad-4dee13680c17
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example_SCP.csv,ee883ca6-0410-4956-b341-40a502fb060b
+SCPROTEIN,Fill Missing Values with Zero,90,0.001,256,,data_example.csv,89c79272-61f0-46bb-a60c-2cbc8696eccd

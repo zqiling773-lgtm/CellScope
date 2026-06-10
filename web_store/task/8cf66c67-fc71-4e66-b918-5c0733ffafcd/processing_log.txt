@@ -1,0 +1,11 @@
+[2026-04-22 08:25:58] INFO: Task created - File: data_example.csv, Method: SCPROTEIN, Hand: Fill Missing Values with Zero
+[2026-04-22 08:25:58] INFO: Starting analysis task - File: data_example.csv, Method: SCPROTEIN, Hand: Fill Missing Values with Zero
+[2026-04-22 08:25:58] INFO: Task configuration - Has email: False, Email: None
+[2026-04-22 08:25:58] INFO: Task status updated to 'processing'
+[2026-04-22 08:25:58] INFO: Starting CSV processing and feature extraction
+[2026-04-22 08:25:59] INFO: CSV processing completed successfully
+[2026-04-22 08:25:59] INFO: Starting method processing with method: SCPROTEIN
+[2026-04-22 08:36:04] INFO: Method processing completed - Result path: /data/singlecell/web_store/result/8cf66c67-fc71-4e66-b918-5c0733ffafcd.npy
+[2026-04-22 08:36:04] INFO: Task status updated to 'completed'
+[2026-04-22 08:36:04] INFO: Attempting to send result email
+[2026-04-22 08:36:04] INFO: Task completed successfully, no email configured

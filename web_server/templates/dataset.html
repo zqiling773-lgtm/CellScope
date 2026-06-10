@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CellScope -Datasets</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3b8680; 
+            --secondary-color: #cff09e; 
+            --hover-color: #a8dba8; 
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, #3b8680, #79bd9a, #b8d940) !important;
+            padding: 1rem 2rem; 
+            height: 90px;
+        }
+
+        .navbar-nav {
+            justify-content: flex-end; 
+            margin-right: 3rem;
+            width: 100%; 
+        }
+
+        .navbar-brand {
+            color:white !important;
+            font-weight: bold; 
+            font-size: 5rem; 
+            transition: color 0.3s ease;
+            margin-left: 10px;
+        }
+        @font-face {
+        font-family: 'Moghul';
+        src:url('/static/fonts/Moghul.ttf')format('truetype');
+        }
+
+        #title {
+        font-family: 'Moghul'; 
+        font-size: 40px;
+        color: #00ffcc;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5); 
+        letter-spacing: 4px;
+        }
+
+        @-webkit-keyframes maskedAnimation {
+            0% {
+            background-position: 0 0;
+            }
+            100% {
+                background-position: -100% 0;
+            }
+        }
+
+        @keyframes maskedAnimation {
+            0% {
+            background-position: 0 0;
+            }
+            100% {
+                background-position: -100% 0;
+            }
+        }
+        
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            transition: transform 0.3s, color 0.3s;
+            color: white !important; 
+            font-size: 1.1rem; 
+            margin-top: 0.8rem !important; 
+        }
+
+        .nav-item {
+            padding: 0 2px; 
+        }
+
+        .nav-link:hover {
+            background-color: rgb(253, 253, 250); 
+            color: var(--hover-color) !important; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            border-radius: 18px;
+        }
+
+        .nav-link.active {
+            background-color:rgb(253, 253, 250);
+            color: var(--hover-color) !important; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            border-radius: 18px;
+        }
+
+        .nav-tracker {
+            position: absolute;
+            bottom: 0;
+            height: 3px;
+            background-color: var(--hover-color);
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/api/placeholder/1920/1080');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px; 
+            padding: 2rem; 
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .btn-custom {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-custom:hover {
+            background-color: #79bd9a; 
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .updates-section {
+            padding: 4rem 0;
+            background-color: var(--secondary-color);
+        }
+
+        .update-card {
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .update-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .update-badge {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 2rem 0;
+        }
+
+        .dataset-card h5 {
+            margin-left: 0.1rem;
+        }
+
+		.dataset-card {
+            position: relative;
+            border: 1px solid #dee2e6;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+            min-height: 180px;
+        }
+        
+        .dataset-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+		
+		        .download-icon {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            color: #6c757d;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+        }
+
+        .download-icon:hover {
+            background-color: #f8f9fa;
+            color: #0d6efd;
+        }
+
+        .badge {
+            margin-right: 0.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .experiment-section {
+            margin-top: 3rem;
+            padding: 0; /* 移除内边距 */
+            background-color: transparent; /* 取消背景色 */
+            border-radius: 0; /* 取消圆角 */
+        }
+
+        .result-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            border: 1px solid #dee2e6;
+        }
+
+		
+		.result-image {
+        margin-top: 1rem;
+        max-width: 100%; 
+        border: 1px solid #dee2e6;
+		}	
+	
+		.table {
+			display: table;
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		.table-row {
+			display: table-row;
+		}
+
+		.table-cell {
+			display: table-cell;
+			padding: 1rem;
+			border: 1px solid #dee2e6;
+			vertical-align: top;
+		}
+		
+		.method-select {
+			margin-top: 2rem;
+		}
+		.text{
+			font-weight: 600;
+		}
+
+        .intro-paragraph {
+            text-indent: 2em; 
+            font-size: 1.15rem;
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+        .intro-text { 
+            text-indent: 2em;
+        }
+        .separator {
+            width: 100%; 
+            height: 2px; 
+            background: linear-gradient(to right, transparent, var(--primary-color), transparent); 
+            margin: 0 0 5px 0; 
+        }
+        .text-center {
+        text-align: center;
+        font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+          <a class="navbar-brand" href="#" id="title">CellScope 1.0</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/"><i class="fas fa-home"></i> Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/upload"><i class="fas fa-chart-bar"></i> SCP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/spatial"><i class="fas fa-map-marked-alt"></i> SCPP data analysis</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="/dataset"><i class="fas fa-database"></i> Dataset</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/method"><i class="fas fa-question-circle"></i> Method</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+              </li>
+            </ul>
+            <div class="nav-tracker" id="navTracker"></div>
+          </div>
+        </div>
+    </nav>
+
+
+    <div class="container mt-5">
+        <h2 class="mb-4 text">Single-Cell Proteomics Datasets</h2>
+        <div class="separator"></div>
+            <p class="intro-paragraph">We have shown the information of some commonly used single-cell proteomics datasets, and the cell types corresponding to the single-cell proteomics dataset are also shown in each dataset card. 
+                The download button for some single-cell proteomics datasets is provided to bring convenience for users to use and understand. In addition, we provide five sets of experiments to help users comprehensively understand the methods mentioned in our single-cell proteomics datasets and method section by means of umap visualization.
+            </p>
+            <div style="background-color: #f8f9fa; border-left: 3px solid #6c757d; padding: 0.75rem 1rem; margin-top: 1rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: #495057;">
+                    <i class="fas fa-info-circle" style="color: #6c757d; margin-right: 0.5rem;"></i>
+                    <strong>Important:</strong> Downloaded datasets do not contain peptide-level data. When using them for analysis, please select <strong>"Fill Missing Values with Zero"</strong> in Step 1.
+            </div>
+            
+        <div class="row">
+            <div class="col-md-4">
+                <div class="dataset-card">
+                    <a href="/download_SCoPE2_Specht"><i class="fas fa-download download-icon" onclick="downloadDataset('SCoPE2_Specht')"></i></a>
+                    <div class="p-3">
+						<h5>SCoPE2_Specht</h5>
+                        <p>Single-cell proteomic and transcriptomic analysis of
+                            macrophage heterogeneity using SCoPE2.</p>
+                        <span class="badge bg-primary">Monocytes</span>
+                        <span class="badge bg-secondary">Macrophages</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dataset-card">
+					<a href="/download_N2"><i class="fas fa-download download-icon" onclick="downloadDataset('N2')"></i></a>
+                    <div class="p-3">
+                    <h5>N2</h5>
+                        <p>High-throughput and
+                            high-efficiency sample
+                            preparation for single-cell
+                            proteomics using a
+                            nested nanowell chip.</p>
+                        <span class="badge bg-danger">C10</span>
+                        <span class="badge bg-info text-dark">RAW</span>
+                        <span class="badge bg-success">SVEC</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dataset-card">
+					<a href="/download_nanoPOTS"><i class="fas fa-download download-icon" onclick="downloadDataset('nanoPOTS')"></i></a>
+                    <div class="p-3">
+                    <h5>nanoPOTS</h5>
+                        <p>High-Throughput Single Cell Proteomics Enabled
+                            by Multiplex Isobaric Labeling in a Nanodroplet Sample Preparation Platform.</p>
+                        <span class="badge bg-danger">C10</span>
+                        <span class="badge bg-info text-dark">RAW</span>
+                        <span class="badge bg-success">SVEC</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dataset-card">
+					<a href="/download_plexDIA"><i class="fas fa-download download-icon" onclick="downloadDataset('plexDIA')"></i></a>
+                    <div class="p-3">
+                    <h5>plexDIA</h5>
+                        <p>High-Throughput Single Cell Proteomics Enabled
+                            by Multiplex Isobaric Labeling in a Nanodroplet Sample Preparation Platform.</p>
+                        <span class="badge bg-dark">Melanoma</span>
+                        <span class="badge bg-primary">U-937 cell</span>
+                        <span class="badge bg-success">PDAC(HPAFII)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dataset-card">
+					<a href="/download_SCoPE2_Leduc"><i class="fas fa-download download-icon" onclick="downloadDataset('SCoPE2_Leduc')"></i></a>
+                    <div class="p-3">
+                    <h5>SCoPE2_Leduc</h5>
+                        <p>Droplet sample
+                            preparation for single-cell
+                            proteomics applied to the
+                            cell cycle.</p>
+                        <span class="badge bg-warning text-dark">HeLa cell</span>
+                        <span class="badge bg-primary">U-937 cell</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dataset-card">
+					<a href="/download_pSCoPE_Huffman"><i class="fas fa-download download-icon" onclick="downloadDataset('pSCoPE_Huffman')"></i></a>
+                    <div class="p-3">
+                    <h5>pSCoPE_Huffman</h5>
+                        <p>Prioritized mass
+                            spectrometry increases
+                            the depth, sensitivity and
+                            data completeness of
+                            single-cell proteomics.</p>
+                        <span class="badge bg-secondary">PDAC cell(CFPACI,HPAFII,BxPC3)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dataset-card">
+					<a href="/download_pSCoPE_Leduc"><i class="fas fa-download download-icon" onclick="downloadDataset('pSCoPE_Leduc')"></i></a>
+                    <div class="p-3">
+                    <h5>pSCoPE_Leduc</h5>
+                        <p>Exploring functional
+                            protein covariation across
+                            single cells using nPOP.</p>
+                        <span class="badge bg-dark">Melanoma</span>
+                        <span class="badge bg-primary">U-937 cell</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dataset-card">
+					<a href="/download_ECCITE_seq"><i class="fas fa-download download-icon" onclick="downloadDataset('ECCITE-seq')"></i></a>
+                    <div class="p-3">
+                    <h5>ECCITE-seq</h5>
+                        <p>Multiplexed detection of
+                            proteins, transcriptomes,
+                            clonotypes and CRISPR
+                            perturbations in single
+                            cells.</p>
+                        <span class="badge bg-danger">T cell</span>
+                        <span class="badge bg-info"> B cell</span>
+                        <span class="badge bg-success">NK cell</span>
+                        <span class="badge bg-warning text-dark">Monocytes</span>
+                        <span class="badge bg-dark">Malignant</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dataset-card">
+					<!-- <i class="fas fa-download download-icon" onclick="downloadDataset('BaselTMA')"></i> -->
+                    <div class="p-3">
+                    <h5>BaselTMA</h5>
+                        <p>The single-cell pathology
+                            landscape of breast
+                            cancer.</p>
+                        <span class="badge bg-danger">Epithelial cell</span>
+                        <span class="badge bg-info">stromal</span>
+                        <span class="badge bg-success">Immune cell</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dataset-card">
+					<a href="/download_T_SCP"><i class="fas fa-download download-icon" onclick="downloadDataset('T-SCP')"></i></a>
+                    <div class="p-3">
+                    <h5>T-SCP </h5>
+                        <p>Ultra-high sensitivity
+                            mass spectrometry
+                            quantifies single-cell
+                            proteome changes upon
+                            perturbation.</p>
+                        <span class="badge bg-danger">HeLa cell in different cell cycles</span>
+                        <span class="badge bg-info">G1</span>
+                        <span class="badge bg-success">G1-S</span>
+                        <span class="badge bg-warning text-dark">G2</span>
+                        <span class="badge bg-dark">G2-M</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+		<!-- Experiment Section -->
+		<!-- <div class="experiment-section">
+			<h3 class="mb-4 text-center">Experiment Results</h3>
+            <p class="intro-paragraph">This section provides five experiments to help users get a comprehensive understanding of our single-cell proteomics datasets and the methods mentioned in the method section. Data integration is performed on cells with the same cell type, and umap visualization is performed on different embedding methods.
+                 Here you can view the results of your own favorite experiments and methods.</p>
+			<select class="form-select" id="experimentSelect" onchange="showExperimentResults()">
+				<option value="">Select an experiment</option>
+				<option value="exp1">Experiment 1: nanoPOTS&N2</option>
+				<option value="exp2">Experiment 2: SCoPE2_Leduc&plexDIA</option>
+				<option value="exp3">Experiment 3: pSCoPE_Huffman_plexDIA</option>
+				<option value="exp4">Experiment 4: pSCoPE_Leduc&plexDIA</option>
+				<option value="exp5">Experiment 5: SCoPE2_Leduc&pSCoPE_Leduc</option>
+			</select>
+
+			<div id="experimentResults" class="result-card" style="display: none;">
+				<h4 id="experimentTitle"></h4>
+				        <p class="text" id="experimentDetails" style="color: #333;"></p>
+				<div id="experimentTable" class="table" style="display: none;">
+					<div id="experimentDataRows"></div>
+				</div>
+			</div>
+			<div class="method-select">
+				<select class="form-select" id="methodSelect" onchange="showMethodResult()" style="display: none;">
+					<option value="">Select a method</option>
+					<option value="method1">scPROTEIN</option>
+					<option value="method2">MAGIC</option>
+					<option value="method3">KNN-combat</option>
+					<option value="method4">Harmony</option>
+					<option value="method5">BBKNN</option>
+					<option value="method6">Scanorama</option>
+					<option value="method7">AutoClass</option>
+				</select>
+
+				<div id="methodResult" style="display: none;">
+                    <p class="intro-paragraph">If you would like to obtain the experimental results of this method, we provide the embedding.npy download.</p>
+					<button id="downloadButton" class="btn btn-primary" style="display: none;" onclick="downloadResult()">Download Embeddings</button>
+                    <div>
+                        <img id="resultImage" class="result-image" src="" alt="Result Image">
+                    </div>
+                </div>
+			</div>
+		</div> -->
+        <!-- <div class="experiment-section">
+            <h3 class="mb-4 text">Experiment Results</h3> 
+            <div class="separator"></div> 
+            
+            <p class="intro-paragraph">This section provides five experiments to help users get a comprehensive understanding of our single-cell proteomics datasets and the methods mentioned in the method section. Data integration is performed on cells with the same cell type, and umap visualization is performed on different embedding methods.
+                Here you can view the results of your own favorite experiments and methods.</p>
+            
+            <div id="experimentCardsContainer" class="row">
+                <div class="col-md-4">
+                    <div class="dataset-card" onclick="selectExperiment('exp1')">
+                        <div class="p-3">
+                            <h5>Experiment 1: nanoPOTS & N2</h5>
+                            <p>Data integration for nanoPOTS and N2 datasets.</p>
+                            <span class="badge bg-danger">C10</span>
+                            <span class="badge bg-info text-dark">RAW</span>
+                            <span class="badge bg-success">SVEC</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dataset-card" onclick="selectExperiment('exp2')">
+                        <div class="p-3">
+                            <h5>Experiment 2: SCoPE2_Leduc & plexDIA</h5>
+                            <p>Data integration for SCoPE2_Leduc and plexDIA datasets.</p>
+                            <span class="badge bg-primary">U-937 cell</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dataset-card" onclick="selectExperiment('exp3')">
+                        <div class="p-3">
+                            <h5>Experiment 3: pSCoPE_Huffman & plexDIA</h5>
+                            <p>Data integration for pSCoPE_Huffman and plexDIA datasets.</p>
+                            <span class="badge bg-warning text-dark">HPAFII</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dataset-card" onclick="selectExperiment('exp4')">
+                        <div class="p-3">
+                            <h5>Experiment 4: pSCoPE_Leduc & plexDIA</h5>
+                            <p>Data integration for pSCoPE_Leduc and plexDIA datasets.</p>
+                            <span class="badge bg-dark">Melanoma</span>
+                            <span class="badge bg-primary">U-937 cell</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dataset-card" onclick="selectExperiment('exp5')">
+                        <div class="p-3">
+                            <h5>Experiment 5: SCoPE2_Leduc & pSCoPE_Leduc</h5>
+                            <p>Data integration for SCoPE2_Leduc and pSCoPE_Leduc datasets.</p>
+                            <span class="badge bg-primary">U-937 cell</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="experimentDetailsContainer" style="display: none;">
+                <button class="btn btn-secondary mb-3" onclick="showExperimentCards()">
+                    <i class="fas fa-arrow-left"></i> Back to Experiments
+                </button>
+                <div id="experimentResults" class="result-card">
+                    <h4 id="experimentTitle">Experiment Details</h4>
+                    <p class="text" id="experimentDetails" style="color: #333;"></p>
+                    <div id="experimentTable" class="table">
+                        <div id="experimentDataRows"></div>
+                    </div>
+                </div>
+                <div class="method-select">
+                    <select class="form-select" id="methodSelect" onchange="showMethodResult()">
+                        <option value="">Select a method</option>
+                        <option value="method1">scPROTEIN</option>
+                        <option value="method2">MAGIC</option>
+                        <option value="method3">KNN-combat</option>
+                        <option value="method4">Harmony</option>
+                        <option value="method5">BBKNN</option>
+                        <option value="method6">Scanorama</option>
+                        <option value="method7">AutoClass</option>
+                    </select>
+
+                    <div id="methodResult" style="display: none;">
+                        <p class="intro-paragraph">If you would like to obtain the experimental results of this method, we provide the embedding.npy download.</p>
+                        <button id="downloadButton" class="btn btn-primary" style="display: none;" onclick="downloadResult()">Download Embeddings</button>
+                        <div>
+                            <img id="resultImage" class="result-image" src="" alt="Result Image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+	</div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navTracker = document.getElementById('navTracker');
+            const updateTrackerPosition = (link) => {
+                const position = link.parentElement.getBoundingClientRect();
+                navTracker.style.width = `${position.width}px`;
+                navTracker.style.left = `${position.left}px`;
+                navTracker.style.opacity = 1;
+            };
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    updateTrackerPosition(link);
+                });
+                link.addEventListener('mouseover', () => {
+                    updateTrackerPosition(link);
+                });
+                link.addEventListener('mouseout', () => {
+                    navTracker.style.opacity = 0; 
+                });
+            });
+
+            updateTrackerPosition(navLinks[0]);
+        });
+		
+		const experiments = {
+            exp1: {
+				details: {
+					overlapCellType: "overlap celltype: ['C10', 'RAW', 'SVEC']",
+					overlapProteinNums: "overlap protein nums: 762"
+				},
+				data: [
+					{ Name: "Name", ProteinType: "Protein Type", Tech: "Tech", nCellsSamples: "nCells/Samples", Num: "Num of protein features", type: "Cell type"},
+					{ Name: "nanoPOTS", ProteinType: "global", Tech: "nanoPOTS", nCellsSamples: "61", Num: "1225", type: "C10(19), RAW(22),SVEC(20)" },
+					{ Name: "N2", ProteinType: "global", Tech: "N2", nCellsSamples: "108", Num: "1068", type: "C10(36), RAW(36),SVEC(36)" },
+				],
+				results: {
+					method1: {
+						image: "/static/umap_Results/1_nanoPOTS&N2/scprotein.png",
+						downloadLink: "/static/umap_Results/1_nanoPOTS&N2/scprotein.npy"
+					},
+					method2: {
+                        image: "/static/umap_Results/1_nanoPOTS&N2/MAGIC.png",
+						downloadLink: "/static/umap_Results/1_nanoPOTS&N2/MAGIC.npy"
+                    },
+                    method3: {
+                        image: "/static/umap_Results/1_nanoPOTS&N2/KNN-ComBat.png",
+                        downloadLink: "/static/umap_Results/1_nanoPOTS&N2/KNN-ComBat.npy"
+                    },
+                    method4: {
+                        image: "/static/umap_Results/1_nanoPOTS&N2/Harmony.png",
+                        downloadLink: "/static/umap_Results/1_nanoPOTS&N2/Harmony.npy"
+                    },
+                    method5:{
+                        image: "/static/umap_Results/1_nanoPOTS&N2/BBKNN.png",
+                        downloadLink: "/static/umap_Results/1_nanoPOTS&N2/BBKNN.npy"
+                    },
+                    method6:{
+                        image: "/static/umap_Results/1_nanoPOTS&N2/Scanorama.png",
+                        downloadLink: "/static/umap_Results/1_nanoPOTS&N2/scanorama.npy"
+                    },
+                    method7:{
+                        image: "/static/umap_Results/1_nanoPOTS&N2/AutoClass.png",
+                        downloadLink: "/static/umap_Results/1_nanoPOTS&N2/AutoClass.npy"
+                    }
+                }
+            },
+            exp2: {
+                details: {
+					overlapCellType:"overlap celltype: ['U-937']",
+					overlapProteinNums: "overlap protein nums: 682"
+				},
+				data: [
+					{ Name: "Name", ProteinType: "Protein Type", Tech: "Tech", nCellsSamples: "nCells/nSamples", Num: "Num of protein features", type: "Cell type"},
+					{ Name: "SCoPE2_Leduc", ProteinType: "global", Tech: "SCoPE2", nCellsSamples: "163", Num: "1647", type: "HeLa cell(95), U-937 cell(68)" },
+					{ Name: "plexDIA", ProteinType: "global",Tech: "plexDIA", nCellsSamples: "164", Num: "1242", type: "Melanoma(56), U-937 cell(50),PDAC (HPAFII)(58)" },
+				],
+				results: {
+					method1: {
+						image: "/static/umap_Results/2_SCoPE2_Leduc&plexDIA/scprotein.png",
+						downloadLink: "/static/umap_Results/SCoPE2_Leduc&plexDIA/scprotein.npy"
+					},
+					method2: {
+						image: "/static/umap_Results/2_SCoPE2_Leduc&plexDIA/MAGIC.png",
+						downloadLink: "/static/umap_Results/SCoPE2_Leduc&plexDIA/MAGIC.npy"
+					},
+                    method3: {
+                        image: "/static/umap_Results/2_SCoPE2_Leduc&plexDIA/KNN-ComBat.png",
+                        downloadLink: "/static/umap_Results/SCoPE2_Leduc&plexDIA/KNN-ComBat.npy"
+                    },
+                    method4: {
+                        image: "/static/umap_Results/2_SCoPE2_Leduc&plexDIA/Harmony.png",
+                        downloadLink: "/static/umap_Results/SCoPE2_Leduc&plexDIA/Harmony.npy"
+                    },
+                    method5:{
+                        image: "/static/umap_Results/2_SCoPE2_Leduc&plexDIA/BBKNN.png",
+                        downloadLink: "/static/umap_Results/SCoPE2_Leduc&plexDIA/BBKNN.npy"
+                    },
+                    method6:{
+                        image: "/static/umap_Results/2_SCoPE2_Leduc&plexDIA/Scanorama.png",
+                        downloadLink: "/static/umap_Results/SCoPE2_Leduc&plexDIA/scanorama.npy"
+                    },
+                    method7:{
+                        image: "/static/umap_Results/2_SCoPE2_Leduc&plexDIA/AutoClass.png",
+                        downloadLink: "/static/umap_Results/SCoPE2_Leduc&plexDIA/AutoClass.npy"
+                    }
+				}
+			},
+            exp3: {
+                details: {
+					overlapCellType: "overlap celltype: ['HPAFII']",
+					overlapProteinNums:"overlap protein nums: 947"
+				},
+				data: [
+					{ Name: "Name", ProteinType: "Protein Type", Tech: "Tech", nCellsSamples: "nCells/nSamples", Num: "Num of protein features", type: "Cell type"},
+					{ Name: "pSCoPE_Huffman", ProteinType: "global", Tech: "pSCoPE", nCellsSamples: "206", Num: "1659", type: "PDAC cell(CFPACI(70),HPAFII(65),BxPC3(71))" },
+					{ Name: "plexDIA", ProteinType: "global", Tech: "plexDIA", nCellsSamples: "164", Num: "1242", type: "Melanoma(56), U-937 cell(50),PDAC (HPAFII)(58)" },
+				],
+				results: {
+					method1: {
+						image: "/static/umap_Results/3_pSCoPE_Huffman_plexDIA/scprotein.png",
+						downloadLink: "/static/umap_Results/3_pSCoPE_Huffman_plexDIA/scprotein.npy"
+					},
+					method2: {
+						image: "/static/umap_Results/3_pSCoPE_Huffman_plexDIA/MAGIC.png",
+						downloadLink: "/static/umap_Results/3_pSCoPE_Huffman_plexDIA/MAGIC.npy"
+					},
+                    method3: {
+                        image: "/static/umap_Results/3_pSCoPE_Huffman_plexDIA/KNN-ComBat.png",
+                        downloadLink: "/static/umap_Results/3_pSCoPE_Huffman_plexDIA/KNN-ComBat.npy"
+                    },
+                    method4: {
+                        image: "/static/umap_Results/3_pSCoPE_Huffman_plexDIA/Harmony.png",
+                        downloadLink: "/static/umap_Results/3_pSCoPE_Huffman_plexDIA/Harmony.npy"
+                    },
+                    method5:{
+                        image: "/static/umap_Results/3_pSCoPE_Huffman_plexDIA/BBKNN.png",
+                        downloadLink: "/static/umap_Results/3_pSCoPE_Huffman_plexDIA/BBKNN.npy"
+                    },
+                    method6:{
+                        image: "/static/umap_Results/3_pSCoPE_Huffman_plexDIA/Scanorama.png",
+                        downloadLink: "/static/umap_Results/3_pSCoPE_Huffman_plexDIA/scanorama.npy"
+                    },
+                    method7:{
+                        image: "/static/umap_Results/3_pSCoPE_Huffman_plexDIA/AutoClass.png",
+                        downloadLink: "/static/umap_Results/3_pSCoPE_Huffman_plexDIA/AutoClass.npy"
+                    }
+				}
+			},
+            exp4: {
+                details: {
+					overlapCellType: "overlap celltype: ['U-937', 'Melanoma']",
+					overlapProteinNums: "overlap protein nums: 1075"
+				},
+				data: [
+					{ Name: "Name", ProteinType: "Protein Type", Tech: "Tech", nCellsSamples: "nCells/nSamples", Num: "Num of protein features", type: "Cell type"},
+					{ Name: "pSCoPE_Leduc", ProteinType: "global", Tech: "pSCoPE", nCellsSamples: "209", Num: "1659", type: "Melanoma(768), U-937 cell(775)" },
+					{ Name: "plexDIA", ProteinType: "global", Tech: "plexDIA", nCellsSamples: "164", Num: "1242", type: "Melanoma(56), U-937 cell(50)，PDAC (HPAFII)(58)" },
+				],
+				results: {
+					method1: {
+						image: "/static/umap_Results/4_pSCoPE_Leduc&plexDIA/scprotein.png",
+						downloadLink: "/static/umap_Results/4_pSCoPE_Leduc&plexDIA/scprotein.npy"
+					},
+					method2: {
+						image: "/static/umap_Results/4_pSCoPE_Leduc&plexDIA/MAGIC.png",
+						downloadLink: "/static/umap_Results/4_pSCoPE_Leduc&plexDIA/MAGIC.npy"
+					},
+                    method3: {
+                        image: "/static/umap_Results/4_pSCoPE_Leduc&plexDIA/KNN-ComBat.png",
+                        downloadLink: "/static/umap_Results/4_pSCoPE_Leduc&plexDIA/KNN-ComBat.npy"
+                    },
+                    method4: {
+                        image: "/static/umap_Results/4_pSCoPE_Leduc&plexDIA/Harmony.png",
+                        downloadLink: "/static/umap_Results/4_pSCoPE_Leduc&plexDIA/Harmony.npy"
+                    },
+                    method5:{
+                        image: "/static/umap_Results/4_pSCoPE_Leduc&plexDIA/BBKNN.png",
+                        downloadLink: "/static/umap_Results/4_pSCoPE_Leduc&plexDIA/BBKNN.npy"
+                    },
+                    method6:{
+                        image: "/static/umap_Results/4_pSCoPE_Leduc&plexDIA/Scanorama.png",
+                        downloadLink: "/static/umap_Results/4_pSCoPE_Leduc&plexDIA/scanorama.npy"
+                    },
+                    method7:{
+                        image: "/static/umap_Results/4_pSCoPE_Leduc&plexDIA/AutoClass.png",
+                        downloadLink: "/static/umap_Results/4_pSCoPE_Leduc&plexDIA/AutoClass.npy"
+                    }
+				}
+			},
+            exp5: {
+                details: {
+					overlapCellType: "overlap celltype: ['U-937']",
+					overlapProteinNums: "overlap protein nums: 1000"
+				},
+				data: [
+					{ Name: "Name", ProteinType: "Protein Type", Tech: "Tech", nCellsSamples: "nCells/nSamples", Num: "Num of protein features", type: "Cell type"},
+					{ Name: "pSCoPE_Leduc", ProteinType: "global", Tech: "pSCoPE", nCellsSamples: "209", Num: "1659", type: "Melanoma(768), U-937 cell(775)" },
+					{ Name: "SCoPE2_Leduc", ProteinType: "global", Tech: "SCoPE2", nCellsSamples: "163", Num: "1647", type: "HeLa cell(95),U-937 cell(68)" },
+				],
+				results: {
+					method1: {
+						image: "/static/umap_Results/5_SCoPE2_Leduc&pSCoPE_Leduc/scprotein.png",
+						downloadLink: "/static/umap_Results/5_SCoPE2_Leduc&pSCoPE_Leduc/scprotein.npy"
+					},
+					method2: {
+						image: "/static/umap_Results/5_SCoPE2_Leduc&pSCoPE_Leduc/MAGIC.png",
+						downloadLink: "/static/umap_Results/5_SCoPE2_Leduc&pSCoPE_Leduc/MAGIC.npy"
+					},
+                    method3: {
+                        image: "/static/umap_Results/5_SCoPE2_Leduc&pSCoPE_Leduc/KNN-ComBat.png",
+                        downloadLink: "/static/umap_Results/5_SCoPE2_Leduc&pSCoPE_Leduc/KNN-ComBat.npy"
+                    },
+                    method4: {
+                        image: "/static/umap_Results/5_SCoPE2_Leduc&pSCoPE_Leduc/Harmony.png",
+                        downloadLink: "/static/umap_Results/5_SCoPE2_Leduc&pSCoPE_Leduc/Harmony.npy"
+                    },
+                    method5:{
+                        image: "/static/umap_Results/5_SCoPE2_Leduc&pSCoPE_Leduc/BBKNN.png",
+                        downloadLink: "/static/umap_Results/5_SCoPE2_Leduc&pSCoPE_Leduc/BBKNN.npy"
+                    },
+                    method6:{
+                        image: "/static/umap_Results/5_SCoPE2_Leduc&pSCoPE_Leduc/Scanorama.png",
+                        downloadLink: "/static/umap_Results/5_SCoPE2_Leduc&pSCoPE_Leduc/scanorama.npy"
+                    },
+                    method7:{
+                        image: "/static/umap_Results/5_SCoPE2_Leduc&pSCoPE_Leduc/AutoClass.png",
+                        downloadLink: "/static/umap_Results/5_SCoPE2_Leduc&pSCoPE_Leduc/AutoClass.npy"
+                    }
+				}
+			}
+		};
+        function showExperimentCards() {
+			document.getElementById('experimentCardsContainer').style.display = 'flex';
+			document.getElementById('experimentDetailsContainer').style.display = 'none';
+			// Reset method selection and results when returning
+			document.getElementById('methodSelect').value = '';
+			document.getElementById('methodResult').style.display = 'none';
+			document.getElementById('resultImage').src = '';
+			document.getElementById('downloadButton').style.display = 'none';
+		}
+
+		// New: Function to handle experiment card click
+		function selectExperiment(expKey) {
+			const experiment = experiments[expKey];
+			
+			// Set the current experiment in a hidden element or global variable if needed, 
+			// but for this example, we'll rely on the context.
+			document.getElementById('experimentTitle').textContent = `Experiment: ${expKey.replace('exp', '')}`;
+			
+			// Populate Details
+			const detailsElement = document.getElementById('experimentDetails'); 
+			detailsElement.textContent = `${experiment.details.overlapCellType}, ${experiment.details.overlapProteinNums}`;
+
+			// Populate Table
+			const experimentDataRows = document.getElementById('experimentDataRows');
+			experimentDataRows.innerHTML = experiment.data.map((row, index) => `
+				<div class="table-row" style="background-color: ${index === 0 ? '#d3d3d3' : 'transparent'};"> 
+					<div class="table-cell">${row.Name}</div>
+					<div class="table-cell">${row.ProteinType}</div>
+					<div class="table-cell">${row.Tech}</div>
+					<div class="table-cell">${row.nCellsSamples}</div>
+					<div class="table-cell">${row.Num}</div>
+					<div class="table-cell">${row.type}</div>
+				</div>
+			`).join('');
+			
+			// Show details and hide cards
+			document.getElementById('experimentCardsContainer').style.display = 'none';
+			document.getElementById('experimentDetailsContainer').style.display = 'block';
+
+			// Reset method selection and hide results
+			document.getElementById('methodSelect').value = '';
+			document.getElementById('methodResult').style.display = 'none';
+			document.getElementById('resultImage').src = '';
+			document.getElementById('downloadButton').style.display = 'none';
+		}
+		
+		// Modified: showMethodResult now uses the current experiment from the select container
+		function showMethodResult() {
+			const methodSelect = document.getElementById('methodSelect');
+			const methodResultDiv = document.getElementById('methodResult');
+			const resultImage = document.getElementById('resultImage');
+			const downloadButton = document.getElementById('downloadButton');
+			
+			// Get the current experiment key (e.g., 'exp1') from the title
+			const experimentTitle = document.getElementById('experimentTitle').textContent;
+			const expMatch = experimentTitle.match(/Experiment: (\d)/);
+			const expKey = expMatch ? `exp${expMatch[1]}` : null; 
+
+			if (expKey && methodSelect.value) {
+				const experiment = experiments[expKey];
+				const methodResult = experiment.results[methodSelect.value];
+
+				if (methodResult) {
+					resultImage.src = methodResult.image;
+					downloadButton.style.display = 'inline-block';
+					downloadButton.onclick = () => downloadResult(methodResult.downloadLink);
+					methodResultDiv.style.display = 'block';
+				}
+			} else {
+				methodResultDiv.style.display = 'none';
+			}
+		}
+
+		function downloadResult(link) {
+			window.location.href = link; 
+		}
+
+		function showExperimentResults() {
+			const select = document.getElementById('experimentSelect');
+			const resultsDiv = document.getElementById('experimentResults');
+			const experimentDataRows = document.getElementById('experimentDataRows');
+			const methodSelect = document.getElementById('methodSelect');
+			const detailsElement = document.getElementById('experimentDetails'); 
+
+			methodSelect.value = '';
+			methodSelect.style.display = 'none';
+			document.getElementById('methodResult').style.display = 'none';
+			document.getElementById('resultImage').src = '';
+			document.getElementById('downloadButton').style.display = 'none';
+
+			if (select.value) {
+				const experiment = experiments[select.value];
+				
+				detailsElement.textContent = `${experiment.details.overlapCellType}, ${experiment.details.overlapProteinNums}`;
+
+				experimentDataRows.innerHTML = experiment.data.map((row, index) => `
+					<div class="table-row" style="background-color: ${index === 0 ? '#d3d3d3' : 'transparent'};"> 
+						<div class="table-cell">${row.Name}</div>
+						<div class="table-cell">${row.ProteinType}</div>
+						<div class="table-cell">${row.Tech}</div>
+						<div class="table-cell">${row.nCellsSamples}</div>
+						<div class="table-cell">${row.Num}</div>
+						<div class="table-cell">${row.type}</div>
+					</div>
+				`).join('');
+
+				resultsDiv.style.display = 'block';
+				document.getElementById('experimentTable').style.display = 'block'; 
+				methodSelect.style.display = 'block'; 
+			} else {
+				resultsDiv.style.display = 'none';
+			}
+		}
+
+
+		// function showMethodResult() {
+		// 	const experimentSelect = document.getElementById('experimentSelect');
+		// 	const methodSelect = document.getElementById('methodSelect');
+		// 	const methodResultDiv = document.getElementById('methodResult');
+		// 	const resultImage = document.getElementById('resultImage');
+		// 	const downloadButton = document.getElementById('downloadButton');
+
+		// 	if (experimentSelect.value && methodSelect.value) {
+		// 		const experiment = experiments[experimentSelect.value];
+		// 		const methodResult = experiment.results[methodSelect.value];
+
+		// 		if (methodResult) {
+		// 			resultImage.src = methodResult.image;
+		// 			downloadButton.style.display = 'inline-block';
+		// 			downloadButton.onclick = () => downloadResult(methodResult.downloadLink);
+		// 			methodResultDiv.style.display = 'block';
+		// 		}
+		// 	} else {
+		// 		methodResultDiv.style.display = 'none';
+		// 	}
+		// }
+
+		// function downloadResult(link) {
+		// 	window.location.href = link; 
+		// }
+    </script>
+</body>
+</html>
